@@ -1,0 +1,18 @@
+---
+// 404.astro — any address with no page. ⚠ Staging wording, written for this build, not sfi.ca's copy: the production
+// 404 page's words are to be settled (BUILD-GUIDE §11, point 8).
+import BaseLayout from '../layouts/BaseLayout.astro';
+import { BUILT, SITE } from '../data/site';
+---
+<BaseLayout title="Page not found | Strader-Ferris International" description="This page could not be found." canonical={SITE + '/'} robots="noindex, follow">
+<main id="main">
+  <section class="section">
+    <div class="wrap">
+      <h1>Page not found</h1>
+      <p>The pages built so far:</p>
+      <ul>{[...BUILT].map((p) => <li><a href={p}>{p}</a></li>)}</ul>
+      <p>Everything else is on <a href={SITE + '/'}>sfi.ca</a>.</p>
+    </div>
+  </section>
+</main>
+</BaseLayout>

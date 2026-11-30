@@ -1,0 +1,44 @@
+---
+// BaseLayout.astro — every page's <head>, in BUILD-GUIDE §5's order, and the pieces every page shares.
+// Astro adds the page's stylesheet to the end of the <head> itself (the departure §5 measures at checkpoint (a)).
+import '../styles/global.css';
+import Sprite from '../components/site/Sprite.astro';
+import Header from '../components/site/Header.astro';
+import Footer from '../components/site/Footer.astro';
+import { THEME } from '../data/site';
+
+interface Props {
+  title: string;
+  description: string;
+  canonical: string;
+  robots: string;
+  og?: Record<string, string>;
+  lang?: string;
+}
+const { title, description, canonical, robots, og = {}, lang = 'en-US' } = Astro.props;
+---
+<!doctype html>
+<html lang={lang} data-theme={THEME}>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{title}</title>
+<link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="icon" href="/icons/sfi-icon.png" sizes="192x192">
+<link rel="apple-touch-icon" href="/icons/sfi-icon.png">
+<meta name="description" content={description}>
+<link rel="canonical" href={canonical}>
+<meta name="robots" content={robots}>
+{Object.entries(og).map(([k, v]) => (k.startsWith('twitter:') ? <meta name={k} content={v}> : <meta property={k} content={v}>))}
+<slot name="head" />
+</head>
+<body>
+<Sprite />
+<Header />
+<slot />
+<Footer />
+<script>
+  import '../scenes/site.js';
+</script>
+</body>
+</html>

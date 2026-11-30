@@ -1,0 +1,12 @@
+# sfi-public-site — for Claude Code sessions
+
+1. **Read `BUILD-GUIDE.md` in full before changing anything.** It is this repository's authority. Where it and the
+   code disagree, say so; don't guess.
+2. **Words come from sfi.ca, design from the accepted mock-up, engineering from the guide.** A value none of them
+   states does not exist: ask.
+3. **Never commit or push without Kaden's word.** A push deploys.
+4. **A page is done only when the guide's §3 holds**, measured, not judged by eye. Report scores with the machine's
+   `benchmarkIndex`; local numbers find problems, staging's decide.
+5. **Commands handed to Kaden are PowerShell**, one per line, with absolute paths (`npm.cmd --prefix`, `git -C`).
+6. **Ports in use on this machine belong to other sessions.** Check before starting a server; this repository uses
+   5190 (dev) and 5199 (measuring).

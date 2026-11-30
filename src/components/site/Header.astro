@@ -1,0 +1,81 @@
+---
+// Header.astro — from the mock-ups' partial, `sfi-prototype-public` at `6bea5f3`.
+import { Image } from 'astro:assets';
+import { link } from '../../data/site';
+import logoDark from '../../assets/images/brand/sfi-logo-dark.png';
+import logoLight from '../../assets/images/brand/sfi-logo-light.png';
+const here = Astro.url.pathname;
+const cur = (p: string) => (p === here ? 'page' : undefined);
+const within = (ps: string[]) => ps.includes(here);
+---
+<header class="site-header" id="site-header" itemscope itemtype="http://schema.org/WPHeader">
+  <div class="util">
+    <a href={link('/contact/')} aria-current={cur('/contact/')}>contact us</a>
+    <a href={link('/about/')} aria-current={cur('/about/')}>about us</a>
+    <a href={link('/login')} aria-current={cur('/login')}>LOGIN</a>
+    <a class="talk" href={link('/contact/')} aria-current={cur('/contact/')}>Let’s Talk <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
+  </div>
+  <div class="bar">
+    <a class="logo" href={link('/')} aria-current={cur('/')}>
+      <Image class="on-dark" src={logoDark} widths={[200, 400]} sizes="200px" loading="eager" alt="Strader-Ferris International" />
+      <Image class="on-light" src={logoLight} widths={[200, 400]} sizes="200px" loading="eager" alt="Strader-Ferris International" />
+    </a>
+    <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Menu"><svg aria-hidden="true"><use href="#i-menu"/></svg></button>
+    <nav class="nav" id="site-nav" aria-label="Main" itemscope itemtype="http://schema.org/SiteNavigationElement">
+      <ul>
+        <li class={within(['/customs-broker/', '/customs-broker/us-customs-brokerage/', '/customs-broker/canada-customs-brokerage/', '/customs-broker/nri/']) ? 'current' : undefined}>
+          <a class="top" href={link('/customs-broker/')} aria-current={cur('/customs-broker/')}>Customs <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <ul class="sub">
+            <li><a href={link('/customs-broker/us-customs-brokerage/')} aria-current={cur('/customs-broker/us-customs-brokerage/')}>US Customs Brokerage</a></li>
+            <li><a href={link('/customs-broker/canada-customs-brokerage/')} aria-current={cur('/customs-broker/canada-customs-brokerage/')}>Canada Customs Brokerage</a></li>
+            <li><a href={link('/customs-broker/nri/')} aria-current={cur('/customs-broker/nri/')}>Non-Resident Importer</a></li>
+          </ul>
+        </li>
+        <li class={within(['/logistics/', '/logistics/shipping-canada-to-us-guide/', '/logistics/shipping-us-to-canada-guide/']) ? 'current' : undefined}>
+          <a class="top" href={link('/logistics/')} aria-current={cur('/logistics/')}>Shipping &amp; Logistics <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <ul class="sub">
+            <li><a href={link('/logistics/shipping-canada-to-us-guide/')} aria-current={cur('/logistics/shipping-canada-to-us-guide/')}>Canada to the US</a></li>
+            <li><a href={link('/logistics/shipping-us-to-canada-guide/')} aria-current={cur('/logistics/shipping-us-to-canada-guide/')}>US to the Canada</a></li>
+          </ul>
+        </li>
+        <li class={within(['/ecommerce-fulfillment/']) ? 'current' : undefined}><a class="top" href={link('/ecommerce-fulfillment/')} aria-current={cur('/ecommerce-fulfillment/')}>E-Commerce Fulfillment</a></li>
+        <li class={within(['/section-321-fulfillment/', '/section-321-fulfillment/duty-drawback-deferral/']) ? 'current' : undefined}>
+          <button class="top" type="button">Section 321 <svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <ul class="sub">
+            <li><a href={link('/section-321-fulfillment/')} aria-current={cur('/section-321-fulfillment/')}>How Section 321 Works</a></li>
+            <li><a href={link('/section-321-fulfillment/duty-drawback-deferral/')} aria-current={cur('/section-321-fulfillment/duty-drawback-deferral/')}>Duty Drawback &amp; Deferral</a></li>
+          </ul>
+        </li>
+        <li class={within(['/our-locations/', '/our-locations/ogdensburg/', '/our-locations/prescott/', '/our-locations/brockville/', '/our-locations/ottawa/', '/our-locations/kanata/', '/our-locations/perth/', '/our-locations/smith-falls/', '/our-locations/carleton-place/']) ? 'current' : undefined}>
+          <a class="top" href={link('/our-locations/')} aria-current={cur('/our-locations/')}>Our Locations <svg aria-hidden="true"><use href="#i-chev"/></svg></a>
+          <ul class="sub">
+            <li><a href={link('/our-locations/ogdensburg/')} aria-current={cur('/our-locations/ogdensburg/')}>Ogdensburg – Office Location</a></li>
+            <li><a href={link('/our-locations/prescott/')} aria-current={cur('/our-locations/prescott/')}>Prescott – Office Location</a></li>
+            <li><a href={link('/our-locations/brockville/')} aria-current={cur('/our-locations/brockville/')}>Brockville – Office Location</a></li>
+            <li><a href={link('/our-locations/ottawa/')} aria-current={cur('/our-locations/ottawa/')}>Ottawa</a></li>
+            <li><a href={link('/our-locations/kanata/')} aria-current={cur('/our-locations/kanata/')}>Kanata</a></li>
+            <li><a href={link('/our-locations/perth/')} aria-current={cur('/our-locations/perth/')}>Perth</a></li>
+            <li><a href={link('/our-locations/smith-falls/')} aria-current={cur('/our-locations/smith-falls/')}>Smith Falls</a></li>
+            <li><a href={link('/our-locations/carleton-place/')} aria-current={cur('/our-locations/carleton-place/')}>Carleton Place</a></li>
+          </ul>
+        </li>
+        <li class={within(['/industries/apparel-and-footwear/', '/industries/automotive/', '/industries/building-materials/', '/industries/consumer-goods/', '/industries/health-and-beauty/', '/industries/pharmaceutical/', '/industries/electronics/', '/industries/industrial-equipment/']) ? 'current' : undefined}>
+          <button class="top" type="button">Industries <svg aria-hidden="true"><use href="#i-chev"/></svg></button>
+          <ul class="sub">
+            <li><a href={link('/industries/apparel-and-footwear/')} aria-current={cur('/industries/apparel-and-footwear/')}>Apparel &amp; Footwear</a></li>
+            <li><a href={link('/industries/automotive/')} aria-current={cur('/industries/automotive/')}>Automotive</a></li>
+            <li><a href={link('/industries/building-materials/')} aria-current={cur('/industries/building-materials/')}>Building Materials</a></li>
+            <li><a href={link('/industries/consumer-goods/')} aria-current={cur('/industries/consumer-goods/')}>Consumer Goods</a></li>
+            <li><a href={link('/industries/health-and-beauty/')} aria-current={cur('/industries/health-and-beauty/')}>Health &amp; Beauty</a></li>
+            <li><a href={link('/industries/pharmaceutical/')} aria-current={cur('/industries/pharmaceutical/')}>Pharmaceutical</a></li>
+            <li><a href={link('/industries/electronics/')} aria-current={cur('/industries/electronics/')}>Electronics</a></li>
+            <li><a href={link('/industries/industrial-equipment/')} aria-current={cur('/industries/industrial-equipment/')}>Industrial Equipment</a></li>
+          </ul>
+        </li>
+        <li class={within(['/warehousing/']) ? 'current' : undefined}><a class="top" href={link('/warehousing/')} aria-current={cur('/warehousing/')}>Warehousing</a></li>
+        <li class={within(['/integrations/']) ? 'current' : undefined}><a class="top" href={link('/integrations/')} aria-current={cur('/integrations/')}>Integrations</a></li>
+        <li class={within(['/blogs/']) ? 'current' : undefined}><a class="top" href={link('/blogs/')} aria-current={cur('/blogs/')}>Blog</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>

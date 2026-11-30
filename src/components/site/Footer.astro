@@ -1,0 +1,38 @@
+---
+// Footer.astro — from the mock-ups' partial, `sfi-prototype-public` at `6bea5f3`.
+import { Image } from 'astro:assets';
+import { link } from '../../data/site';
+import flagCa from '../../assets/images/flags/flag-canada.png';
+import flagUs from '../../assets/images/flags/flag-us.png';
+---
+<footer class="site-footer" itemscope itemtype="http://schema.org/WPFooter">
+  <div class="wrap">
+    <div class="offices">
+      <div class="office">
+        <p class="name"><Image src={flagCa} alt="" width={35} height={20} /><a href={link('/our-locations/prescott/')}>SFI CANADA - PRESCOTT</a></p>
+        <p>850 Sophia Street<br>Prescott, Ontario<br>CA. K0E 1T0</p>
+        <p class="row"><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:1-613-925-4271">613.925.4271</a></p>
+        <p class="row"><svg aria-hidden="true"><use href="#i-fax"/></svg>(613) 925-4537</p>
+        <p class="row hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Hours of Operation<br><span class="mono" style="color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:.85rem">Monday-Friday<br>8:30am-5:00pm</span></span></p>
+      </div>
+      <div class="office">
+        <p class="name"><Image src={flagCa} alt="" width={35} height={20} /><a href={link('/our-locations/brockville/')}>SFI CANADA - BROCKVILLE</a></p>
+        <p>198 Pearl St E<br>Brockville, Ontario<br>CA</p>
+        <p class="row"><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:1-613-925-4271">613.925.4271</a></p>
+        <p class="row"><svg aria-hidden="true"><use href="#i-fax"/></svg>(613) 925-4537</p>
+        <p class="row hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>Hours of Operation<br><span class="mono" style="color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:.85rem">Monday-Friday<br>8:30am-4:00pm</span></span></p>
+      </div>
+      <div class="office">
+        <p class="name"><Image src={flagUs} alt="" width={35} height={20} /><a href={link('/our-locations/ogdensburg/')}>SFI USA</a></p>
+        <p>808 Commerce Park<br>Ogdensburg, New York<br>USA 13669</p>
+        <p class="row"><svg aria-hidden="true"><use href="#i-phone"/></svg><a href="tel:1-613-925-4271">613.925.4271</a></p>
+        <p class="row"><svg aria-hidden="true"><use href="#i-fax"/></svg>(315) 394-0052</p>
+        <p class="row hours"><svg aria-hidden="true"><use href="#i-clock"/></svg><span>US Hours of Operation<br><span class="mono" style="color:var(--muted);letter-spacing:.06em;text-transform:none;font-size:.85rem">Monday-Friday<br>9:00am-5:30pm</span></span></p>
+      </div>
+    </div>
+    <div class="legal">
+      <p><strong>Copyright © 2026 Strader-Ferris International.</strong> All Rights Reserved</p>
+      <p><a href={link('/docs/sfi_terms_and_conditions.pdf')}>Terms and Conditions</a> | <a href={link('/privacy-policy/')}>Privacy Policy</a></p>
+    </div>
+  </div>
+</footer>

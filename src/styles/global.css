@@ -1,0 +1,874 @@
+/* global.css — the fonts (self-hosted, Latin subset, BUILD-GUIDE §6), their fallback faces, and the shared styles.
+   The fallback faces stretch a local font to each web font's measurements, so the swap when the web font arrives
+   moves almost nothing (CLS). Values from @capsizecss/metrics 4.5.0, against Arial and Courier New.
+   Below them: the mock-ups' site.css, from `sfi-prototype-public` at `6bea5f3`, with the fallback faces added to the two font stacks.
+   ⚠ Pass one: site.css arrives whole. Moving each component's styles into its own component (BUILD-GUIDE §4) is pass two. */
+
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-600-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/space-grotesk-latin-700-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-400-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'IBM Plex Mono';
+  font-style: normal;
+  font-weight: 500;
+  font-display: swap;
+  src: url('/fonts/ibm-plex-mono-latin-500-normal.woff2') format('woff2');
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: 'Space Grotesk Fallback';
+  src: local('Arial'), local('ArialMT');
+  ascent-override: 89.7072%;
+  descent-override: 26.6204%;
+  line-gap-override: 0%;
+  size-adjust: 109.6903%;
+}
+@font-face {
+  font-family: 'IBM Plex Mono Fallback';
+  src: local('Courier New'), local('CourierNewPSMT');
+  ascent-override: 102.5167%;
+  descent-override: 27.5045%;
+  line-gap-override: 0%;
+  size-adjust: 99.9837%;
+}
+
+
+/* ---------- Tokens ---------- */
+:root,
+:root[data-theme="dark"] {
+  --bg: #04060D;
+  --band: #070B16;
+  --surface: #0B1120;
+  --surface-2: #101829;
+  --line: rgba(226, 234, 250, .12);
+  --line-strong: rgba(226, 234, 250, .24);
+  --fg: #F3F7FF;
+  --body: #D3DBEA;          /* 14.6 : 1 on --bg */
+  --muted: #9AA6BC;         /* 8.3 : 1 on --bg, 7.7 : 1 on --surface */
+  --accent: #38BDF8;        /* cyan — 9.5 : 1 on --bg */
+  --accent-soft: rgba(56, 189, 248, .10);
+  --accent-line: rgba(56, 189, 248, .55);
+  --link: #38BDF8;
+  --return: #9AA6BC;        /* the second route line */
+  --red: #E42C24;           /* SFI red — graphics, the maple leaf, rules */
+  --action: #D0261F;        /* buttons — 5.3 : 1 with white text (#E42C24 is 4.48 : 1) */
+  --action-hover: #B8221B;
+  --on-action: #FFFFFF;
+  --dot: rgba(226, 234, 250, .09);
+  --header-bg: rgba(4, 6, 13, .86);
+  --footer-bg: #02040A;
+  --cta-bg: #0A1426;
+  --cta-fg: #F3F7FF;
+  --cta-body: #D3DBEA;
+  --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset;
+  --card-hover: rgba(56, 189, 248, .45);
+  color-scheme: dark;
+}
+
+:root[data-theme="light"] {
+  --bg: #FFFFFF;
+  --band: #F3F6FA;
+  --surface: #FFFFFF;
+  --surface-2: #F3F6FA;
+  --line: #DCE3EC;
+  --line-strong: #B9C6D6;
+  --fg: #0B1B33;            /* 17.2 : 1 on white */
+  --body: #2B3B53;          /* 11.3 : 1 */
+  --muted: #56657C;         /* 5.9 : 1 on white, 5.5 : 1 on --band */
+  --accent: #0053A0;        /* SFI blue — 7.65 : 1 on white */
+  --accent-soft: rgba(0, 83, 160, .07);
+  --accent-line: rgba(0, 83, 160, .5);
+  --link: #0053A0;
+  --return: #E42C24;
+  --red: #E42C24;
+  --action: #D0261F;
+  --action-hover: #B8221B;
+  --on-action: #FFFFFF;
+  --dot: rgba(0, 83, 160, .12);
+  --header-bg: rgba(255, 255, 255, .9);
+  --footer-bg: #F3F6FA;
+  --cta-bg: #0053A0;
+  --cta-fg: #FFFFFF;
+  --cta-body: #E8F0F9;      /* 6.6 : 1 on the blue */
+  --shadow: 0 1px 2px rgba(11, 27, 51, .05), 0 8px 24px -12px rgba(11, 27, 51, .12);
+  --card-hover: rgba(0, 83, 160, .45);
+  color-scheme: light;
+}
+
+/* The drawing tokens — the travel paths, hubs, lights, small maps and the dot grid, taken from the fly-over */
+:root,
+:root[data-theme="dark"] {
+  --map-bg: #050A16; --map-grid: rgba(150, 200, 255, .07);
+  --river: #0A1C33; --river-edge: rgba(56, 189, 248, .32); --bridge: #6F8299;
+  --rt-core: #EAF6FF; --rt-glow: #38BDF8; --rt-glow-a: .42; --rt-halo-a: .09;
+  --hub: #38BDF8; --hub-ring: rgba(56, 189, 248, .30); --hub-glow: rgba(56, 189, 248, .6);
+  --tip-core: #FFFFFF; --vein: rgba(190, 228, 255, .45); --lights: #FFE7A8;
+  --label: #E6F7FF; --label-halo: #050A16;
+  --clear-bg: #4ADE80; --clear-fg: #06240F;
+  --idle: rgba(226, 234, 250, .26);
+  --trailer: #F4F6F9; --trailer-edge: rgba(0, 0, 0, .55);
+  --grid-dot: rgba(56, 189, 248, .22); --ping-rgb: 56, 189, 248;
+}
+:root[data-theme="light"] {
+  --map-bg: #F2F7FC; --map-grid: rgba(0, 83, 160, .09);
+  --river: #CFE4F6; --river-edge: rgba(0, 83, 160, .3); --bridge: #8A99AD;
+  --rt-core: #0053A0; --rt-glow: #38BDF8; --rt-glow-a: .34; --rt-halo-a: .1;
+  --hub: #0053A0; --hub-ring: rgba(0, 83, 160, .2); --hub-glow: rgba(0, 83, 160, .28);
+  --tip-core: #0053A0; --vein: rgba(0, 83, 160, .38); --lights: rgba(11, 27, 51, .32);
+  --label: #0B1B33; --label-halo: #F2F7FC;
+  --clear-bg: #15803D; --clear-fg: #FFFFFF;
+  --idle: #B9C6D6;
+  --trailer: #FFFFFF; --trailer-edge: rgba(11, 27, 51, .4);
+  --grid-dot: rgba(0, 83, 160, .2); --ping-rgb: 0, 83, 160;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; scroll-padding-top: 100px; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--body);
+  font-family: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-size: 18px;
+  line-height: 1.65;
+  text-rendering: optimizeLegibility;
+  transition: background-color .25s ease, color .25s ease;
+}
+@media (min-width: 1024px) { body { font-size: 19px; } }
+
+h1, h2, h3 { color: var(--fg); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 0; }
+h1 { font-size: clamp(2.15rem, 1.4rem + 3vw, 3.5rem); letter-spacing: -.03em; }
+h2 { font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.4rem); }
+h3 { font-size: 1.18rem; letter-spacing: -.01em; line-height: 1.3; }
+p { margin: 0 0 1em; }
+p:last-child { margin-bottom: 0; }
+a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+img { max-width: 100%; height: auto; }
+ul { margin: 0; padding: 0; }
+b, strong { color: var(--fg); font-weight: 600; }
+
+.mono {
+  font-family: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: .72rem;
+  letter-spacing: .12em;
+  text-transform: uppercase;
+}
+.wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+@media (min-width: 720px) { .wrap { width: min(1200px, 100% - 64px); } }
+.skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 14px; background: var(--surface); color: var(--fg); }
+.skip:focus { left: 16px; }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex; align-items: center; gap: .6em;
+  min-height: 48px; padding: .7em 1.35em;
+  border-radius: 999px; border: 1px solid transparent;
+  font: 600 1rem/1.2 'Space Grotesk', system-ui, sans-serif;
+  letter-spacing: -.005em; text-decoration: none; cursor: pointer;
+  transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+}
+.btn svg { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
+.btn:hover svg { transform: translateX(3px); }
+.btn-action { background: var(--action); color: var(--on-action); }
+.btn-action:hover { background: var(--action-hover); }
+.btn-line { border-color: var(--line-strong); color: var(--fg); background: transparent; }
+.btn-line:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- The logo and the menu ---------- */
+.logo { display: block; width: 188px; flex: none; }
+.logo img { display: block; width: 100%; height: auto; }
+.logo .on-light { display: none; }
+:root[data-theme="light"] .logo .on-dark { display: none; }
+:root[data-theme="light"] .logo .on-light { display: block; }
+
+.nav { display: flex; align-items: center; }
+.nav > ul { display: flex; list-style: none; gap: 4px; }
+.nav li { position: relative; list-style: none; }
+.nav .top {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 10px 12px; border-radius: 8px; border: 0; background: none; cursor: pointer;
+  color: var(--fg); font: 500 .95rem/1.4 'Space Grotesk', system-ui, sans-serif; text-decoration: none; white-space: nowrap;
+}
+.nav .top svg { width: 14px; height: 14px; opacity: .6; transition: transform .2s ease; }
+.nav .top:hover, .nav li:focus-within > .top { background: var(--accent-soft); }
+.nav .current > .top { color: var(--accent); }
+.nav .current > .top::after {
+  content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent);
+}
+.nav .sub {
+  position: absolute; top: calc(100% + 6px); left: 0; min-width: 260px;
+  padding: 8px; border-radius: 12px; list-style: none;
+  background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45);
+  opacity: 0; visibility: hidden; transform: translateY(-4px);
+  transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+}
+/* An invisible bridge across the gap between a top item and its panel, so the pointer stays inside the menu item all the
+   way down; hidden with the panel, so it catches nothing while the panel is closed */
+.nav .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 9px; }
+.nav > ul > li:nth-last-child(-n+3) > .sub { left: auto; right: 0; }
+.nav li:hover > .sub, .nav li:focus-within > .sub {
+  opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .16s ease;
+}
+.nav li:hover > .top svg, .nav li:focus-within > .top svg { transform: rotate(180deg); }
+.nav .sub a {
+  display: block; padding: 9px 12px; border-radius: 8px;
+  color: var(--body); font-size: .93rem; line-height: 1.35; text-decoration: none;
+}
+.nav .sub a:hover { background: var(--accent-soft); color: var(--fg); }
+.menu-btn {
+  display: none; width: 44px; height: 44px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer;
+}
+.menu-btn svg { width: 20px; height: 20px; }
+
+@media (max-width: 1080px) {
+  .menu-btn { display: inline-grid; place-items: center; }
+  .nav {
+    position: absolute; top: 100%; left: 0; right: 0;
+    max-height: calc(100vh - 72px); overflow: auto;
+    background: var(--bg); border-bottom: 1px solid var(--line);
+    display: none;
+  }
+  .nav.open { display: block; }
+  .nav > ul { flex-direction: column; gap: 0; padding: 8px 16px 20px; }
+  .nav .top { padding: 14px 4px; font-size: 1.05rem; width: 100%; }
+  .nav .top svg { display: none; }
+  .nav .current > .top::after { display: none; }
+  .nav .sub {
+    position: static; opacity: 1; visibility: visible; transform: none; min-width: 0;
+    padding: 0 0 10px 12px; border: 0; border-left: 1px solid var(--line); border-radius: 0;
+    background: none; box-shadow: none; margin-left: 4px;
+  }
+  .nav .sub a { padding: 7px 10px; }
+}
+@media (max-width: 560px) {
+  .logo { width: 150px; }
+}
+
+/* ---------- The header — one for every page (partials/header.html). sfi.ca's top-bar links on a slim line, the
+   logo and the nine menu items on the bar beneath it, edge to edge; fixed, clear at the top of the page, solid once
+   the page scrolls — the slim line folding away and the bar growing taller (site.js) ---------- */
+:root { --header-h: 98px; }   /* the header's height while clear — the slim line (34 px) and the bar (64 px); pages start beneath it */
+.site-header {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+  border-bottom: 1px solid transparent;
+  transition: background-color .3s ease, border-color .3s ease;
+}
+.site-header.solid {
+  background: var(--header-bg); border-bottom-color: var(--line);
+  -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
+}
+.site-header .util {
+  display: flex; justify-content: flex-end; align-items: center; gap: 22px;
+  height: 34px; padding: 0 48px; font-size: 13.5px; overflow: hidden;
+  transition: height .3s ease, opacity .25s ease;
+}
+.site-header.solid .util { height: 0; opacity: 0; }
+.site-header .util a { color: var(--muted); text-decoration: none; }
+.site-header .util a:hover { color: var(--fg); }
+.site-header .util .talk {
+  display: inline-flex; align-items: center; gap: 6px; padding: 3px 12px; border-radius: 999px;
+  background: var(--action); color: #fff; font-weight: 600; text-shadow: none;
+}
+.site-header .util .talk:hover { background: var(--action-hover); color: #fff; }
+.site-header .util .talk svg { width: 12px; height: 12px; }
+.site-header .bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 48px;
+  transition: height .3s ease;
+}
+.site-header.solid .bar { height: 80px; }
+.site-header .logo { width: clamp(156px, 10.5vw, 200px); }
+.site-header .nav > ul { gap: 0; }
+.site-header .nav .top {
+  font-size: clamp(13px, .36vw + 8.4px, 15px); padding: 9px clamp(7px, .55vw, 12px);
+}
+.site-header .nav .top svg { width: 13px; height: 13px; }
+.site-header .nav .sub { min-width: 240px; }
+.site-header .nav .current > .top::after { left: clamp(7px, .55vw, 12px); right: clamp(7px, .55vw, 12px); }
+@media (max-width: 1279px) {
+  .site-header .menu-btn { display: inline-grid; place-items: center; }
+  .site-header .nav {
+    position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - var(--header-h)); overflow: auto;
+    background: var(--bg); border-bottom: 1px solid var(--line); display: none;
+  }
+  .site-header .nav.open { display: block; }
+  .site-header .nav > ul { flex-direction: column; padding: 8px 24px 20px; }
+  .site-header .nav .top { padding: 14px 4px; font-size: 1.05rem; width: 100%; }
+  .site-header .nav .top svg { display: none; }
+  .site-header .nav .current > .top::after { display: none; }
+  .site-header .nav .sub {
+    position: static; opacity: 1; visibility: visible; transform: none; min-width: 0;
+    padding: 0 0 10px 12px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; margin-left: 4px;
+  }
+  .site-header .nav .sub::before { display: none; }
+}
+@media (max-width: 640px) {
+  .site-header .util, .site-header .bar { padding: 0 16px; }
+  .site-header .util { gap: 14px; font-size: 12.5px; }
+}
+/* Over a dark picture (<body data-header="over-dark">, the homepage's fly-over): while clear, the header keeps the
+   dark version's colours in both themes, with a shadow under its words */
+[data-header="over-dark"] .site-header:not(.solid) {
+  --fg: #F3F7FF; --body: #D3DBEA; --muted: #B4BFD2; --accent: #38BDF8; --accent-soft: rgba(56, 189, 248, .14);
+  --surface: #0B1120; --line: rgba(226, 234, 250, .14); --line-strong: rgba(226, 234, 250, .3); color-scheme: dark;
+}
+[data-header="over-dark"] .site-header:not(.solid) .logo img.on-dark { display: block; }
+[data-header="over-dark"] .site-header:not(.solid) .logo img.on-light { display: none; }
+[data-header="over-dark"] .site-header .util a:not(.talk) { text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+[data-header="over-dark"] .site-header:not(.solid) .nav .top { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+@media (max-width: 1279px) { [data-header="over-dark"] .site-header:not(.solid) .nav { background: #04060D; } }
+
+/* ---------- Breadcrumbs ---------- */
+.crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; color: var(--muted); }
+.crumbs li { display: inline-flex; align-items: center; gap: 8px; }
+.crumbs li + li::before { content: "/"; opacity: .5; }
+.crumbs a { color: var(--muted); text-decoration: none; }
+.crumbs a:hover { color: var(--fg); }
+.crumbs [aria-current] { color: var(--accent); }
+
+/* ---------- Sections ---------- */
+.section { padding-block: clamp(64px, 5vw + 40px, 112px); position: relative; }
+.section > .wrap { position: relative; }
+.section.band { background: var(--band); }
+/* A 1 px line along the top of each darker section that follows another; none on the lighter bands or the closing
+   band, whose change of colour is their edge. .flush runs on from the section before it with no line */
+.section + .section:not(.band):not(.flush):not(.closing) { border-top: 1px solid var(--line); }
+.idx { display: flex; align-items: center; gap: 14px; color: var(--muted); margin-bottom: 22px; }
+.idx::after { content: ""; height: 1px; flex: 0 1 72px; background: var(--accent-line); }
+.lede { font-size: 1.12em; color: var(--fg); }
+.measure { max-width: 680px; }
+
+/* The blue dot grid behind every darker section (.grid), softened over 160 px at its top and bottom edges so no seam
+   shows where one section meets the next */
+.section.grid::before {
+  content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.4px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+  mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+}
+
+/* ---------- The card — a surface with a faint top edge and a light running along it; it lifts on hover ---------- */
+.c3 {
+  position: relative; overflow: hidden;
+  border: 1px solid var(--line); border-radius: 16px;
+  background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: var(--shadow);
+  transition: translate .3s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
+}
+.c3::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+}
+.c3::after {
+  content: ""; position: absolute; top: 0; left: -35%; width: 35%; height: 2px; pointer-events: none;
+  background: linear-gradient(90deg, transparent, var(--accent), transparent); filter: drop-shadow(0 0 6px var(--accent));
+  animation: c3-run 6s linear infinite; animation-delay: calc(var(--i, 0) * .9s);
+}
+@keyframes c3-run { 0% { left: -35%; } 55%, 100% { left: 100%; } }
+.c3:hover { translate: 0 -5px; border-color: var(--card-hover); box-shadow: 0 24px 60px -30px var(--accent-line); }
+.js:not(.reduce) [data-reveal="stagger"] > .c3 {
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1), translate .3s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
+  transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s;
+}
+/* its icon, in a tile */
+.c3 .ic {
+  width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
+  color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line);
+}
+.c3 .ic svg { width: 26px; height: 26px; margin: 0; }
+.reduce .c3::after { display: none; }
+
+/* ---------- The reasons panel — a card whose list's ticks are stops on one travel path. The path draws the first
+   time the list is in view, then a light runs down it every five seconds, each tick pinging as it passes (site.js
+   works out when the light reaches each tick) ---------- */
+.reasons { padding: 28px; }
+.reasons > p:first-child { color: var(--muted); margin: 0 0 14px; }
+.ticks { position: relative; list-style: none; display: grid; gap: 2px; margin: 0; padding: 0; }
+.ticks li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--fg); }
+.ticks li:last-child { border-bottom: 0; }
+.ticks svg { width: 22px; height: 22px; margin-top: 3px; color: var(--accent); }
+.ticks::before {
+  content: ""; position: absolute; left: 10px; width: 2px; top: var(--rail-a, 24px); bottom: var(--rail-b, 24px); border-radius: 2px;
+  background: var(--rt-core); box-shadow: 0 0 0 1px rgba(56, 189, 248, .14), 0 0 10px var(--hub-glow); transform-origin: top center;
+}
+.ticks::after {
+  content: ""; position: absolute; left: 11px; top: var(--rail-a, 24px); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, var(--tip-core) 0 2.4px, rgba(56, 189, 248, .95) 3.6px, rgba(56, 189, 248, 0) 9px);
+}
+.ticks li svg { position: relative; z-index: 1; border-radius: 50%; background: var(--surface); }
+.js:not(.reduce) .ticks:not(.on)::before { transform: scaleY(0); }
+.js:not(.reduce) .ticks.on::before { transform: scaleY(1); transition: transform var(--rail-t, 1800ms) linear .15s; }
+.js:not(.reduce) .ticks li svg { transition: color .35s ease calc(var(--t, 0ms) + 150ms); }
+.js:not(.reduce) .ticks:not(.on) li svg { color: var(--idle); }
+.js:not(.reduce) .ticks.on::after { animation: c3-rail 5s linear .15s infinite; }
+.js:not(.reduce) .ticks.on li svg { animation: c3-ping 5s ease-out calc(var(--t, 0ms) + 150ms) infinite; }
+@keyframes c3-rail { 0% { top: var(--rail-a, 24px); opacity: 0; } 2% { opacity: 1; } 34% { opacity: 1; } 36%, 100% { top: calc(100% - var(--rail-b, 24px)); opacity: 0; } }
+@keyframes c3-ping { 0% { box-shadow: 0 0 0 0 var(--hub-glow); } 18%, 100% { box-shadow: 0 0 0 14px rgba(56, 189, 248, 0); } }
+.reduce .ticks::after { display: none; }
+
+/* ---------- The closing band — the page's last call to talk. Behind it, six flight arcs (partials/closing-arcs.html),
+   dashed and flowing, with two lights travelling along them (site.js); its paragraphs on glass cards; one large
+   button. In the light version it is SFI blue, and everything on it turns white ---------- */
+.closing { position: relative; overflow: hidden; background: var(--cta-bg); color: var(--cta-body); }
+:root[data-theme="dark"] .closing { --label-halo: #0A1426; }
+:root[data-theme="light"] .closing {
+  --accent: #FFFFFF; --link: #FFFFFF; --line: rgba(255, 255, 255, .22); --accent-soft: rgba(255, 255, 255, .1); --accent-line: rgba(255, 255, 255, .45);
+  --rt-core: #FFFFFF; --rt-glow: #7DD3FC; --rt-glow-a: .5; --rt-halo-a: .16;
+  --hub: #FFFFFF; --hub-ring: rgba(255, 255, 255, .3); --hub-glow: rgba(255, 255, 255, .45);
+  --tip-core: #FFFFFF; --vein: rgba(255, 255, 255, .45); --lights: rgba(255, 255, 255, .6);
+  --label: #FFFFFF; --label-halo: #0053A0; --idle: rgba(255, 255, 255, .35); --map-bg: #0053A0;
+}
+.closing .arcs { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); pointer-events: none; }
+.closing .arcs > path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3 11; opacity: .5; }
+:root[data-theme="light"] .closing .arcs > path { opacity: .3; }
+.js:not(.reduce) .closing .arcs > path { animation: arc-flow 7s linear infinite; }
+@keyframes arc-flow { to { stroke-dashoffset: -280; } }
+.closing .arcs .fx { filter: drop-shadow(0 0 5px var(--rt-glow)); }
+.closing .arcs .fx path { fill: none; stroke: var(--rt-core); stroke-linecap: round; stroke-linejoin: round; }
+.closing .arcs .comet-head { fill: var(--tip-core); }
+.closing .glass p {
+  margin: 0; padding: 28px 28px 30px; border-radius: 18px; border: 1px solid var(--line); line-height: 1.6;
+  background: rgba(255, 255, 255, .035); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+}
+:root[data-theme="light"] .closing .glass p { background: rgba(255, 255, 255, .08); }
+.closing .btn { min-height: 56px; padding-inline: 1.8em; font-size: 1.08rem; box-shadow: 0 14px 40px -12px rgba(228, 44, 36, .55); }
+
+/* ---------- The SFI mark (the sprite's mk-*). Large and in outline behind a lighter band (partials/mark-bg.html):
+   its four strokes draw themselves in, then a light runs along each arrow to its point — the right-hand pair together,
+   then the left-hand pair — every eight seconds. Each page places it (left/right/top/bottom and --mk-h) ---------- */
+.mk .mk-o { fill: currentColor; stroke: currentColor; stroke-linejoin: miter; }
+.mk .mk-l { fill: none; stroke: currentColor; stroke-width: 7; stroke-dasharray: .18 1.5; stroke-dashoffset: .18; }
+@keyframes mk-run { 0% { stroke-dashoffset: .18; } 24%, 100% { stroke-dashoffset: -1; } }
+.reduce .mk .mk-l { display: none; }
+
+.mark-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+.mark-bg + .wrap { position: relative; z-index: 1; }
+.mark-bg .mk {
+  --mk-h: 600px; --mk-sw: .22; --mk-fill: .035; --mk-line: .28; --mk-light: .34;
+  position: absolute; display: block; height: var(--mk-h); width: calc(var(--mk-h) * .795); overflow: visible; color: var(--accent);
+}
+:root[data-theme="light"] .mark-bg .mk { --mk-fill: .04; --mk-line: .22; --mk-light: .26; }
+.mark-bg .mk-o { fill-opacity: var(--mk-fill); stroke-opacity: var(--mk-line); stroke-width: var(--mk-sw); }
+.mark-bg .mk-l { opacity: var(--mk-light); }
+.mark-bg .mk-glow { filter: drop-shadow(0 0 10px var(--hub-glow)); }
+.js:not(.reduce) .mark-bg .mk-o {
+  stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0;
+  transition: stroke-dashoffset 1.8s cubic-bezier(.45, .05, .25, 1), fill-opacity 1s ease 1.2s;
+}
+.js:not(.reduce) .mark-bg .mk-in { transition-delay: .35s, 1.55s; }
+.js:not(.reduce) .mark-bg .mk.in .mk-o { stroke-dashoffset: 0; fill-opacity: var(--mk-fill); }
+.js:not(.reduce) .mark-bg .mk.in .mk-l { animation: mk-run 8s linear infinite; animation-delay: calc(2.2s + var(--k, 0s)); }
+/* Solid (.mk-solid) — a hub, a warehouse, a route's start: filled, no outline, its lights hidden until the page runs
+   them with mk-run */
+.mk-solid { --mk-run: #FFFFFF; }
+:root[data-theme="light"] .mk-solid { --mk-run: #7DD3FC; }
+.mk-solid .mk-o { stroke: none; }
+.mk-solid .mk-l { stroke: var(--mk-run); opacity: 0; }
+
+/* ---------- Footer ---------- */
+.site-footer { background: var(--footer-bg); border-top: 1px solid var(--line); padding: 64px 0 28px; font-size: .95rem; }
+.offices { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.office .name { font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+.office .name a { color: var(--fg); text-decoration: none; }
+.office .name a:hover { color: var(--accent); }
+.office .name img { width: 28px; height: 16px; border-radius: 2px; flex: none; }
+.office p { margin: 0 0 10px; color: var(--body); }
+.office .row { display: flex; gap: 10px; align-items: baseline; }
+.office .row svg { width: 15px; height: 15px; color: var(--red); flex: none; transform: translateY(2px); }
+.office .hours { color: var(--muted); }
+.office .hours span { color: var(--fg); display: block; }
+.legal {
+  margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted);
+}
+.legal a { color: var(--muted); }
+.legal p { margin: 0; }
+
+/* ---------- Motion — one animation per section, once, short, none for reduced motion ---------- */
+.js:not(.reduce) [data-reveal="fade"] { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+.js:not(.reduce) [data-reveal="fade"].in { opacity: 1; transform: none; }
+.js:not(.reduce) [data-reveal="stagger"] > * { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+.js:not(.reduce) [data-reveal="stagger"].in > * { opacity: 1; transform: none; }
+.js:not(.reduce) [data-reveal="draw"] .draw { transition: stroke-dashoffset 1.5s cubic-bezier(.45, .05, .25, 1); transition-delay: calc(var(--d, 0) * 1ms); }
+.js:not(.reduce) [data-reveal="draw"] .after { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .4s ease, transform .4s cubic-bezier(.2, .9, .3, 1.4); transition-delay: calc(var(--d, 0) * 1ms); }
+.js:not(.reduce) [data-reveal="draw"].in .after { opacity: 1; transform: none; }
+
+/* ---------- Mock-up switch (not part of the page) ---------- */
+.mockbar {
+  position: fixed; right: 16px; bottom: 16px; z-index: 90;
+  display: flex; align-items: center; gap: 4px; padding: 4px 4px 4px 12px;
+  border-radius: 999px; background: #111827; color: #E5E7EB;
+  border: 1px solid rgba(255, 255, 255, .16); box-shadow: 0 10px 30px -10px rgba(0, 0, 0, .5);
+  font: 500 12px/1 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .06em;
+}
+.mockbar span { padding-right: 6px; opacity: .7; text-transform: uppercase; }
+.mockbar button {
+  border: 0; border-radius: 999px; padding: 8px 12px; cursor: pointer;
+  background: transparent; color: #E5E7EB; font: inherit; text-transform: uppercase;
+}
+.mockbar button[aria-pressed="true"] { background: #F9FAFB; color: #111827; }
+@media print { .mockbar { display: none; } }
+
+/* ======================================================================================================================
+   The pieces an inner page builds its sections from — first written for /customs-broker/, kept here once so every page
+   that uses them shares them. A page uses them by class; what is only its own stays in its own <style>.
+   ====================================================================================================================== */
+
+/* ---------- The inner-page hero — the intro set large beside the page's one big picture, on the blue dot grid, which
+   ends with the hero. The header is fixed, so the hero starts beneath it (--header-h) ---------- */
+.page-hero { position: relative; overflow: hidden; padding: calc(28px + var(--header-h)) 0 0; }
+.page-hero::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.4px); background-size: 28px 28px;
+  -webkit-mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0%, #000 55%, transparent 100%);
+}
+.page-hero .wrap { position: relative; }
+.hero-grid { display: grid; gap: 40px; align-items: start; padding: 44px 0 56px; }
+@media (min-width: 980px) { .hero-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, .8fr); gap: 56px; padding: 52px 0 72px; } .hero-grid .crossing { margin-top: 6px; } }
+.page-hero h1 { max-width: 20ch; }
+.page-hero .intro { margin-top: 18px; max-width: 620px; }
+.page-hero .intro p:first-child { font-size: 1.12em; color: var(--fg); }
+.page-hero .pair { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+
+/* ---------- The map card — a small night map (a pale day map in the light version) with its own finer grid and edges
+   that dissolve into the page: the river, its banks, the border, the bridge ---------- */
+.crossing {
+  position: relative; border-radius: 20px; border: 1px solid var(--line);
+  background: var(--map-bg); box-shadow: var(--shadow);
+  aspect-ratio: 1 / 1; overflow: hidden;
+}
+@media (min-width: 980px) { .crossing { aspect-ratio: 1 / 1.08; } }
+.crossing::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(var(--map-grid) 1px, transparent 1.3px); background-size: 14px 14px;
+}
+.crossing::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; box-shadow: inset 0 0 56px 8px var(--map-bg); }
+.crossing svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.crossing .river { fill: var(--river); }
+.crossing .bank { fill: none; stroke: var(--river-edge); stroke-width: 1.2; }
+.crossing .border { fill: none; stroke: var(--red); stroke-width: 1.6; stroke-dasharray: 2 7; stroke-linecap: round; opacity: .9; }
+.crossing .bridge { fill: none; stroke: var(--bridge); stroke-width: 8; }
+.crossing .deck { fill: none; stroke: var(--map-bg); stroke-width: 3.6; opacity: .8; }
+
+/* ---------- Stop cards — a sequence (duties, steps) as cards, each with its icon in a tile ---------- */
+.duties { list-style: none; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); margin: 8px 0 26px; }
+.duties li { display: flex; gap: 14px; align-items: flex-start; padding: 16px; color: var(--fg); line-height: 1.4; }
+.duties svg { width: 26px; height: 26px; flex: none; color: var(--accent); }
+
+/* ---------- A small network of systems — data travelling in to SFI's hub and out again ---------- */
+.flow { border-radius: 20px; box-shadow: var(--shadow); padding: 12px; }
+.flow .chip rect { fill: var(--surface-2); stroke: var(--hub); stroke-width: 1.2; }
+.js .flow .chip.idle rect { stroke: var(--line-strong); }
+.flow .chip text { font: 500 12.5px 'IBM Plex Mono', monospace; letter-spacing: .1em; fill: var(--fg); }
+.flow .sfi .core { fill: var(--hub); }
+.flow .sfi .ring2 { fill: none; stroke: var(--hub-ring); stroke-width: 1; stroke-dasharray: 2 5; }
+.flow .sfi text { font: 700 15px 'Space Grotesk', sans-serif; fill: var(--map-bg); letter-spacing: .04em; }
+.js .flow .sfi.idle .core { fill: var(--idle); }
+.js .flow .sfi.idle .ring2 { opacity: 0; }
+.flow .end text { font: 400 15px 'Space Grotesk', sans-serif; fill: var(--body); }
+.js .flow .end.idle text { fill: var(--muted); }
+
+/* ---------- In-sentence pills — a sentence's own links as pills, so no word moves ---------- */
+.chips { font-size: 1.15em; line-height: 2.35; color: var(--fg); }
+.chips a {
+  display: inline-block; line-height: 1.4; padding: 5px 14px; margin: 0 2px; border-radius: 999px;
+  border: 1px solid var(--line-strong); background: var(--surface); color: var(--fg); text-decoration: none; white-space: nowrap;
+}
+.chips a:hover { border-color: var(--accent); color: var(--accent); }
+
+/* ---------- The notice — a dated notice or a programme that ended: a card with a red edge, beside a route that stops at
+   a red barrier ---------- */
+.notice { display: grid; gap: 24px; padding: clamp(26px, 4vw, 44px); }
+@media (min-width: 900px) { .notice { grid-template-columns: 230px minmax(0, 1fr); gap: 36px; align-items: center; } }
+.stopmap { max-width: 260px; border-radius: 14px; }
+.notice h2 { margin-bottom: 16px; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+.notice mark { background: none; color: var(--fg); font-weight: 600; box-shadow: inset 0 -.42em 0 rgba(228, 44, 36, .28); }
+
+/* ---------- Questions and answers — the heading beside an accordion of question cards ---------- */
+.faq { display: grid; gap: 32px; }
+@media (min-width: 980px) { .faq { grid-template-columns: minmax(0, .7fr) minmax(0, 1.3fr); gap: 64px; align-items: start; } .faq .side { position: sticky; top: 108px; } }
+.qa { border-top: 1px solid var(--line); }
+.qa summary { list-style: none; cursor: pointer; display: grid; grid-template-columns: 1fr 32px; gap: 16px; align-items: center; padding: 22px 0; }
+.qa summary::-webkit-details-marker { display: none; }
+.qa summary h3 { font-size: 1.12rem; }
+.qa summary h4 { margin: 0; color: var(--fg); font-weight: 600; letter-spacing: -.01em; line-height: 1.3; font-size: 1.12rem; }
+.qa summary h3 strong, .qa summary h4 strong { color: inherit; font-weight: inherit; }
+.qa .pm { width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line-strong); display: grid; place-items: center; color: var(--accent); transition: transform .25s ease, background-color .2s ease; }
+.qa .pm svg { width: 16px; height: 16px; }
+.qa details[open] .pm { transform: rotate(45deg); background: var(--accent-soft); }
+.qa summary:hover h3, .qa summary:hover h4 { color: var(--accent); }
+.qa .ans { padding: 0 48px 26px 0; }
+
+/* ---------- The small night maps a section's picture sits on ---------- */
+.mapbox { position: relative; overflow: hidden; border: 1px solid var(--line); background: var(--map-bg); border-radius: 16px; }
+.mapbox::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+  background-image: radial-gradient(var(--map-grid) 1px, transparent 1.3px); background-size: 14px 14px;
+}
+.mapbox > svg { position: relative; display: block; width: 100%; height: auto; }
+.mapbox.fill > svg { position: absolute; inset: 0; height: 100%; }
+
+/* ---------- The drawing language of every picture (.v2s), taken from the fly-over's route shader and labels: routes
+   (a core over a glow over a halo), their tip, comets, hubs that light when a route reaches them, trucks, the border,
+   the "customs cleared" flash, a barrier ---------- */
+.v2s { overflow: visible; }
+.v2s .rt, .v2s .rt-glow, .v2s .rt-halo, .v2s .vein, .v2s .comet, .v2s .ghost, .v2s .bline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+.v2s .rt { stroke: var(--rt-core); stroke-width: var(--cw, 1.6); }
+.v2s .rt-glow { stroke: var(--rt-glow); stroke-opacity: var(--rt-glow-a); stroke-width: var(--gw, 4); }
+.v2s .rt-halo { stroke: var(--rt-glow); stroke-opacity: var(--rt-halo-a); stroke-width: var(--hw, 10); }
+.v2s .vein { stroke: var(--vein); stroke-width: var(--vw, 1); }
+.v2s .comet { stroke: var(--rt-core); }
+.v2s .comet-head, .v2s .t-core { fill: var(--tip-core); }
+.v2s .t-halo { fill: url(#v2-tip); }
+.v2s .bline { stroke: var(--red); stroke-width: 1.4; stroke-dasharray: 2 6; opacity: .9; }
+.v2s .ghost { stroke: var(--idle); stroke-width: 1.4; stroke-dasharray: 3 5; }
+.v2s .h-glow { fill: url(#v2-hubglow); }
+.v2s .h-ring { fill: none; stroke: var(--hub-ring); stroke-width: 3; }
+.v2s .h-dot { fill: var(--hub); }
+.v2s .hub circle, .v2s .hub rect, .v2s .hub path, .v2s .hub text, .v2s .pass circle, .v2s .pass rect, .v2s .pass use {
+  transition: opacity .35s ease, fill .35s ease, stroke .35s ease, color .35s ease;
+}
+.js .v2s .hub.idle .h-dot { fill: var(--idle); }
+.js .v2s .hub.idle .h-ring, .js .v2s .hub.idle .h-glow { opacity: 0; }
+.v2s .wh .h-box { fill: var(--map-bg); stroke: var(--hub); stroke-width: 1.4; }
+.v2s .wh .h-roof { fill: none; stroke: var(--hub); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+.js .v2s .wh.idle .h-box, .js .v2s .wh.idle .h-roof { stroke: var(--idle); }
+.v2s .pass .c { fill: var(--map-bg); stroke: var(--hub); stroke-width: 1.4; }
+.v2s .pass use { color: var(--hub); }
+.v2s .pass.node rect { fill: var(--hub); }
+.js .v2s .pass.idle .c { stroke: var(--line-strong); }
+.js .v2s .pass.idle use { color: var(--idle); }
+.js .v2s .pass.idle.node rect { fill: var(--idle); }
+.v2s .pulse { fill: none; stroke: var(--hub); stroke-width: 1.6; }
+.v2s .pulse.red { stroke: var(--red); stroke-width: 2; }
+.v2s .lbl {
+  font: 500 11px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .12em; fill: var(--label);
+  paint-order: stroke; stroke: var(--label-halo); stroke-width: 4px; stroke-linejoin: round;
+}
+.v2s .region { font: 400 11px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .42em; fill: var(--muted); }
+.v2s .region.sm { font-size: 9.5px; letter-spacing: .3em; }
+.v2s .lights circle { fill: var(--lights); }
+.v2s .lights circle.glow { fill: url(#v2-lightglow); }
+.v2s .ok circle { fill: var(--clear-bg); }
+.v2s .ok .okt { fill: none; stroke: var(--clear-fg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.v2s .clear rect { fill: var(--clear-bg); }
+.v2s .clear text { font: 600 10px 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .14em; fill: var(--clear-fg); }
+.v2s .clear { filter: drop-shadow(0 0 8px rgba(74, 222, 128, .5)); }
+.v2s .tr-trailer { fill: var(--trailer); stroke: var(--trailer-edge); stroke-width: .5; }
+.v2s .tr-cab { fill: var(--red); }
+.v2s .truck { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+.v2s .bar circle { fill: var(--map-bg); stroke: var(--red); stroke-width: 2.2; }
+.v2s .bar path { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; }
+
+/* Stop cards in the site's card */
+.duties { grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 14px; margin: 8px 0 30px; }
+.duties li.c3 { flex-direction: column; gap: 16px; padding: 22px 22px 24px; line-height: 1.4; }
+
+/* In-sentence pills take the homepage's pill, and the dot before each pings in the sentence's order */
+.chips a { border-color: var(--accent-line); background: var(--accent-soft); }
+.chips a:hover { background: var(--surface); }
+.chips a::before {
+  content: ""; display: inline-block; width: 7px; height: 7px; margin-right: 9px; vertical-align: 2px; border-radius: 50%;
+  background: var(--hub); box-shadow: 0 0 0 3px var(--hub-ring), 0 0 10px var(--hub-glow);
+}
+.js:not(.reduce) .chips a::before { animation: c3-dot 6s ease-out infinite; }
+.chips a:nth-of-type(2)::before { animation-delay: .45s; }
+.chips a:nth-of-type(3)::before { animation-delay: .9s; }
+.chips a:nth-of-type(4)::before { animation-delay: 1.35s; }
+.chips a:nth-of-type(5)::before { animation-delay: 1.8s; }
+.chips a:nth-of-type(6)::before { animation-delay: 2.25s; }
+.chips a:nth-of-type(7)::before { animation-delay: 2.7s; }
+.chips a:nth-of-type(8)::before { animation-delay: 3.15s; }
+@keyframes c3-dot { 0% { box-shadow: 0 0 0 0 var(--hub-glow), 0 0 10px var(--hub-glow); } 14%, 100% { box-shadow: 0 0 0 10px rgba(56, 189, 248, 0), 0 0 10px var(--hub-glow); } }
+
+/* The notice in the site's card, its red edge kept (on hover too), its top light red */
+.notice.c3 { border-left: 4px solid var(--red); }
+.notice.c3::after { background: linear-gradient(90deg, transparent, var(--red), transparent); filter: drop-shadow(0 0 6px var(--red)); }
+
+/* Each question a card; the open one's top light runs */
+.qa { border-top: 0; display: grid; gap: 12px; }
+.qa details.c3 { padding: 0 24px; }
+.qa details.c3:not([open])::after { animation: none; opacity: 0; }
+.qa details.c3[open] { border-color: var(--card-hover); }
+.qa summary { padding: 20px 0; }
+.qa .ans { padding: 0 40px 24px 0; }
+.qa .pm { border-color: var(--accent-line); }
+.qa details[open] .pm { box-shadow: 0 0 0 3px var(--accent-soft), 0 0 16px var(--accent-line); }
+
+.notice.c3:hover { border-left-color: var(--red); }
+
+/* Stop cards on a rail — the rail drawn from the cards' own places (site.js, the "duties" scene): across their tops on
+   wide screens, down their left on narrow ones; each card lights as the light passes */
+.dutyrail { --rail: across; position: relative; padding-top: 34px; margin: 4px 0 30px; }
+.dutyrail > svg.rail { position: absolute; left: 0; top: 0; pointer-events: none; overflow: visible; }
+.dutyrail .duties { margin: 0; grid-template-columns: 1fr; }
+@media (min-width: 860px) { .dutyrail .duties { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 859px) {
+  .dutyrail { --rail: down; padding: 0 0 36px 34px; }
+  .duties li.c3 { flex-direction: row; align-items: center; padding: 16px 18px; }
+}
+.duties li.c3 .ic { transition: box-shadow .35s ease; }
+.duties li.c3.lit { border-color: var(--hub); box-shadow: 0 0 0 1px var(--hub-ring), 0 16px 36px -18px var(--hub-glow); }
+.duties li.c3.lit .ic { box-shadow: 0 0 0 4px var(--hub-ring), 0 0 18px var(--hub-glow); }
+.v2s .tie { fill: none; stroke: var(--hub-ring); stroke-width: 1.2; stroke-dasharray: 2 4; }
+.v2s .pulse.okp { stroke: var(--clear-bg); stroke-width: 2; }
+
+/* A route between a heading and its cards, drawn by the scroll (site.js, the "band" scene): a faint dashed way, the
+   route drawn over it, two lights running along it once it is whole */
+.svc-route { position: relative; height: 84px; margin: 0 0 26px; }
+.svc-route > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+@media (max-width: 719px) { .svc-route { height: 60px; } }
+
+/* A tiny network in an icon tile — one route; a hub with three; a trunk feeding five — a light running each route */
+.ic.net4 svg { width: 40px; height: 40px; overflow: visible; }
+.net4 .nd { fill: var(--hub); }
+.net4 .pk { fill: var(--tip-core); filter: drop-shadow(0 0 2px var(--rt-glow)) drop-shadow(0 0 4px var(--rt-glow)); }
+.js:not(.reduce) .net4 .pk { transition: opacity .6s ease .8s; }
+.js:not(.reduce) [data-reveal]:not(.in) .net4 .pk { opacity: 0; }
+.reduce .net4 .pk { display: none; }
+
+/* In-sentence pills on a picture's travel path: each dot lights as its route first arrives, then pings each time the
+   light comes back to it (the script sets --pk from 0 to 1; at 1 the ring is spent and invisible) */
+.chips a { --pk: 1; }
+.chips a::before {
+  box-shadow: 0 0 0 3px var(--hub-ring), 0 0 0 calc(3px + var(--pk) * 12px) rgba(var(--ping-rgb), calc((1 - var(--pk)) * .55)), 0 0 10px var(--hub-glow);
+  transition: background-color .3s ease;
+}
+.js:not(.reduce) .chips a::before { animation: none; }
+.js:not(.reduce) .chips a:not(.lit)::before { background: var(--idle); box-shadow: none; }
+
+/* The open question grows a route down its edge, and a light keeps running down it */
+.qa details.c3 .ans { position: relative; }
+.qa details.c3[open] .ans::before {
+  content: ""; position: absolute; left: -13px; top: -6px; bottom: 26px; width: 2px; border-radius: 2px;
+  background: var(--rt-core); box-shadow: 0 0 0 1px rgba(56, 189, 248, .14), 0 0 10px var(--hub-glow); transform-origin: top center;
+}
+.qa details.c3[open] .ans::after {
+  content: ""; position: absolute; left: -12px; top: -6px; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle, var(--tip-core) 0 2.4px, rgba(56, 189, 248, .95) 3.6px, rgba(56, 189, 248, 0) 9px);
+}
+.js:not(.reduce) .qa details.c3[open] .ans::before { animation: c4-grow .7s cubic-bezier(.45, .05, .25, 1) both; }
+.js:not(.reduce) .qa details.c3[open] .ans::after { animation: c4-down 3.6s linear .7s infinite; }
+@keyframes c4-grow { from { transform: scaleY(0); } to { transform: none; } }
+@keyframes c4-down { 0% { top: -6px; opacity: 0; } 4% { opacity: 1; } 46% { opacity: 1; } 50%, 100% { top: calc(100% - 26px); opacity: 0; } }
+.reduce .qa .ans::after { display: none; }
+
+/* Two sections that belong together: a .flush section runs on from the one before it with no line and no gap; on the
+   dot grid, with no fade where they meet, and its dots set on the first one's rows (--grid-y, from site.js) */
+.section.flush { padding-top: 0; }
+.section.grid:has(+ .section.grid.flush)::before {
+  -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 100%);
+          mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 100%);
+}
+.section.grid.flush::before {
+  background-position: 0 var(--grid-y, 0px);
+  -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 160px), transparent 100%);
+          mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 160px), transparent 100%);
+}
+
+/* Every card lifts on hover (.c3); a stop card lights as it lifts */
+.duties li.c3:hover { border-color: var(--hub); box-shadow: 0 0 0 1px var(--hub-ring), 0 16px 36px -18px var(--hub-glow), 0 24px 60px -30px var(--accent-line); }
+.duties li.c3:hover .ic { box-shadow: 0 0 0 4px var(--hub-ring), 0 0 18px var(--hub-glow); }
+
+/* The scroll-drawn route's lights fade in once it is whole, as the homepage's do, and out if it is scrolled back */
+.svc-route .rides { opacity: 0; transition: opacity .6s ease; }
+.svc-route.done .rides { opacity: 1; }
+
+/* Buttons that fade in keep their hover's colour change, with no delay on it */
+.js:not(.reduce) [data-reveal="stagger"] > .btn {
+  transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1), background-color .2s ease, border-color .2s ease, color .2s ease;
+  transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s;
+}
+.js:not(.reduce) .btn[data-reveal="fade"] {
+  transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), background-color .2s ease, border-color .2s ease, color .2s ease;
+}
+
+/* The SFI mark solid at the start of the scroll-drawn route, which leaves its right-hand side. It appears as the route
+   begins to draw, and its lights run once the route is whole */
+.svc-route .at-mark { display: none; }
+.svc-route .mk { color: var(--hub); overflow: visible; }
+.svc-route .mk-at { filter: drop-shadow(0 0 8px var(--hub-glow)); }
+.js:not(.reduce) .svc-route .mk-at { opacity: 0; transition: opacity .6s ease; }
+.js:not(.reduce) .svc-route.started .mk-at { opacity: 1; }
+.js:not(.reduce) .svc-route.done .mk .mk-l { opacity: 1; animation: mk-run 4s linear infinite; animation-delay: calc(.4s + var(--k, 0s)); }
+
+/* The SFI mark in a network's SFI hub — in the hub's own dark, where a label would be */
+.flow .sfi .mk { color: var(--map-bg); }
+.js:not(.reduce) .flow .sfi:not(.idle) .mk .mk-l { opacity: 1; animation: mk-run 4s linear infinite; animation-delay: calc(.6s + var(--k, 0s)); }
+
+/* ---------- Benefits as ticked pills (the homepage's) ---------- */
+.benefits { list-style: none; display: flex; flex-wrap: wrap; gap: 10px; margin: 26px 0 0; }
+.benefits > li {
+  list-style: none; display: inline-flex; align-items: center; gap: 9px; padding: 9px 16px 9px 11px; border-radius: 999px;
+  border: 1px solid var(--accent-line); background: var(--accent-soft); color: var(--fg); font-weight: 500; font-size: .95em;
+}
+.benefits svg { width: 20px; height: 20px; color: var(--accent); flex: none; }
+
+/* ---------- A quote, set large beside a large quotation mark (the homepage's promise) ---------- */
+.promise { display: grid; grid-template-columns: 72px minmax(0, 1fr); gap: 0 28px; margin-top: clamp(48px, 5vw, 80px); padding-top: clamp(36px, 4vw, 56px); border-top: 1px solid var(--line); }
+.promise .qm { font: 600 7rem/.8 'Space Grotesk', system-ui, sans-serif; color: var(--accent); opacity: .55; }
+.promise .quote { font-size: clamp(1.25rem, .95rem + .9vw, 1.7rem); line-height: 1.45; color: var(--fg); letter-spacing: -.01em; max-width: 46ch; }
+.promise .sign { margin-top: 18px; font: 600 .95rem/1.3 'IBM Plex Mono', ui-monospace, monospace; letter-spacing: .08em; color: var(--accent); }
+@media (max-width: 900px) {
+  .promise { grid-template-columns: 1fr; }
+  .promise .qm { font-size: 4.5rem; }
+}
+
+/* ---------- The contact form — sfi.ca's form as it draws it (partials/contact-form.html): placeholders, hidden
+   labels, its required note. A mock-up: it sends nothing ---------- */
+.vh { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); clip-path: inset(50%); white-space: nowrap; }
+.qform { display: grid; gap: 10px; }
+.qform .req { margin: 0 0 4px; color: var(--muted); text-transform: none; letter-spacing: .04em; }
+.qform .two { display: grid; gap: 10px; grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.qform label { display: block; }
+.qform input, .qform select, .qform textarea {
+  display: block; width: 100%; padding: 12px 14px; border-radius: 10px; border: 1px solid var(--line-strong);
+  background: var(--bg); color: var(--fg); font: 400 .95rem/1.4 'Space Grotesk', system-ui, sans-serif;
+  transition: border-color .2s ease, box-shadow .2s ease;
+}
+.qform textarea { resize: vertical; min-height: 104px; }
+.qform ::placeholder { color: var(--muted); opacity: 1; }
+.qform select:invalid { color: var(--muted); }
+.qform input:focus, .qform select:focus, .qform textarea:focus { outline: none; border-color: var(--accent); box-shadow: 0 0 0 3px var(--accent-soft); }
+.qform .btn { justify-self: start; margin-top: 6px; }
+@media (max-width: 420px) { .qform .two { grid-template-columns: 1fr; } }

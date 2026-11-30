@@ -1,0 +1,19 @@
+# Cloudflare Pages response headers (BUILD-GUIDE §12). Cloudflare joins the values when one header is set by two
+# matching rules, so no rule here matches everything. Pages already serves HTML with
+# "Cache-Control: public, max-age=0, must-revalidate".
+
+# Fingerprinted by Astro: a changed file gets a new name, so it can be cached for a year
+/_astro/*
+  Cache-Control: public, max-age=31536000, immutable
+
+# Not fingerprinted: never immutable
+/fonts/*
+  Cache-Control: public, max-age=604800
+
+# Staging only: the pages.dev addresses are kept out of search; the same build served at sfi.ca is not.
+# ⚠ Confirm on both hosts at the first deploy.
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex
