@@ -427,7 +427,14 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
   - the fonts moved into the build, so they're versioned and cached for a year (§6, §12). Checked: the preload and the
     stylesheet ask for the same file, the browser fetches it once, the page height is unchanged and the console is clean;
   - four security headers added (§12).
-  - Not yet measured on staging.
+  - **Pushed as `9ca7e28`, staging re-measured ~14:10:**
+    - mobile **100 / 100 / 100 / 69** (FCP and LCP 1.0 s, TBT 0 ms, CLS 0.004);
+    - desktop **100 / 100 / 100 / 69** (LCP 0.3 s);
+    - the cache-lifetime, clickjacking and origin-isolation flags are gone. All four headers are confirmed on the page,
+      and the fonts are served `immutable` for a year;
+    - the only security notes left are the ones deliberately deferred: HSTS, CSP and Trusted Types (§12);
+    - the old `/fonts/` addresses still answer from Cloudflare's edge cache of the previous build. Nothing links to
+      them, and the cache entries expire within a week.
 - **Committed first as `1ead96a`, before these fixes.** The local Lighthouse runs on that build, kept for the record
   (the machine was busy, so read these as a range):
   - Accessibility 100, Best Practices 100 and SEO 100, as the median of both three-run sets after the favicon was
