@@ -6,6 +6,9 @@ import Sprite from '../components/site/Sprite.astro';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
 import { THEME } from '../data/site';
+// The H1's font file, through the build, so this preload asks for exactly the versioned file global.css asks for
+// (BUILD-GUIDE §6: check the two match after every build).
+import fontH1 from '../assets/fonts/space-grotesk-latin-600-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -23,7 +26,7 @@ const { title, description, canonical, robots, og = {}, lang = 'en-US' } = Astro
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{title}</title>
-<link rel="preload" href="/fonts/space-grotesk-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href={fontH1} as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/sfi-icon.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icons/sfi-icon.png">
 <meta name="description" content={description}>

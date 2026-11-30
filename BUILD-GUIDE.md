@@ -1,6 +1,6 @@
 # SFI public site — production build guide (Astro)
 
-**v0.3 — 30 November 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
+**v0.4 — 30 November 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
 first. Changes are listed at the end.
 
 **Who reads it:** every Claude Code session that builds a production page, and anyone on the team who wants to know
@@ -105,7 +105,8 @@ A page is accepted only when all of these hold. Each is measured, not judged by 
     scenes/                     ← the drawing kit, the shared pictures, each page's own pictures (§8)
     styles/global.css
     assets/images/              ← raster images Astro optimises (§7)
-  public/                       ← copied as is: fonts/, favicons, _headers, _redirects, robots.txt
+    assets/fonts/               ← the woff2 files; the build gives them versioned names (§6)
+  public/                       ← copied as is: icons/, _headers, _redirects, robots.txt
   tools/                        ← the copy check, the Lighthouse run
   ```
 
@@ -154,12 +155,16 @@ keep the faster one.
 
 - **Space Grotesk** (400, 500, 600, 700) and **IBM Plex Mono** (400, 500), as in the mock-ups. Both are under the SIL
   Open Font License, which allows self-hosting and subsetting.
-- **Served from our own site, woff2 only**, from `public/fonts/`. No Google Fonts: their stylesheet blocks the first
+- **Served from our own site, woff2 only**, from `src/assets/fonts/`, which `global.css` points at with relative
+  `url()`s. The build gives each file a versioned name under `/_astro/`, so it can be cached for a year (§12); a file
+  in `public/` keeps its name and can't be. No Google Fonts: their stylesheet blocks the first
   paint and costs two extra connections. On the mock-ups, render-blocking requests (that stylesheet, the CSS and the
   script) were PageSpeed's biggest flagged saving, 590–950 ms a page.
 - **Latin subset**, with a `unicode-range` on each `@font-face`. Self-hosting loses the automatic subsetting Google
   does, so subset on purpose. Check every character the copy uses is in it (accented town names, dashes, curly quotes).
-- **Preload one file:** the Space Grotesk weight the H1 uses.
+- **Preload one file:** the Space Grotesk weight the H1 uses (600). `BaseLayout.astro` imports it with `?url`, so the
+  preload carries the same versioned name the stylesheet asks for. **After every build, check the two match** and that
+  the browser fetches the file once: a preload that misses downloads the font twice.
 - **`font-display: swap`, plus fallback metric overrides.** `swap` shows text at once in a fallback font, but the swap
   to the real font moves the text, and that movement counts against CLS. A fallback `@font-face` with `size-adjust`,
   `ascent-override`, `descent-override` and `line-gap-override` set to match each font keeps the movement near zero.
@@ -273,10 +278,20 @@ fails, shows everything at rest.
   the dashboard value wins over a `.node-version` file. Read the version in each environment's first build log.
   `engines` in `package.json` is a floor, not a pin.
 - **`public/_headers`:**
-  - `/_astro/*` → `Cache-Control: public, max-age=31536000, immutable` (fingerprinted files);
-  - `/fonts/*` → a week, not `immutable`: files in `public/` are not fingerprinted;
-  - pages: Pages already serves HTML with `Cache-Control: public, max-age=0, must-revalidate`, so no rule. **Never add a
-    catch-all `/*` rule for a header another rule also sets:** Cloudflare joins the two values with a comma.
+  - `/_astro/*` → `Cache-Control: public, max-age=31536000, immutable`: everything the build fingerprints, the fonts
+    included. Files in `public/` keep their names, so they are never marked `immutable`;
+  - pages: Pages already serves HTML with `Cache-Control: public, max-age=0, must-revalidate`, so no rule;
+  - `/*` → the security headers:
+    - `X-Frame-Options: SAMEORIGIN` stops other sites framing the page. `SAMEORIGIN` rather than `DENY`, because the
+      mock-up homepage frames its own fly-over;
+    - `Cross-Origin-Opener-Policy: same-origin` keeps a window this site opens from reaching back into it;
+    - `X-Content-Type-Options: nosniff` stops browsers guessing file types;
+    - `Referrer-Policy: strict-origin-when-cross-origin` sends other sites only the origin.
+  - **Not yet, each for a reason:**
+    - `Strict-Transport-Security` comes at launch, decided with whoever controls sfi.ca's DNS, because browsers keep
+      enforcing it once they've seen it;
+    - a full `Content-Security-Policy` waits until SFI's tracking tags are decided, because it has to allow them.
+  - **No two rules may set the same header:** Cloudflare joins the two values with a comma.
 - **Staging is hidden from search by a header scoped to the staging hosts only**, `X-Robots-Tag: noindex` on
   `https://:project.pages.dev/*` and the preview addresses. The same build served at sfi.ca is then indexable, and the
   HTML tested is the HTML that ships. **Confirm the header on both hosts at the first deploy.**
@@ -389,6 +404,30 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
   - local Lighthouse, three runs: median **Performance 90, Accessibility, Best Practices and SEO 100, LCP 1.26 s,
     CLS 0** — all four 90+. Blocking time 94 ms (Performance 99) on the steadiest run, 406 and 656 ms on the others,
     with the machine's `benchmarkIndex` at 1,600, 1,760 and 608. **Staging decides.**
+- **Staging, PageSpeed Insights, 30 Nov ~13:55** (`sfi-public-site.pages.dev` at `5c9e0b9`; the served HTML
+  byte-identical to the local build):
+
+  | | Performance | Accessibility | Best Practices | SEO | FCP | LCP | TBT | CLS | Speed Index |
+  |---|---|---|---|---|---|---|---|---|---|
+  | Mobile | **100** | **100** | **100** | 69 | 1.0 s | 1.0 s | 0 ms | 0.004 | 1.0 s |
+  | Desktop | **100** | **100** | **100** | 69 | 0.3 s | 0.3 s | 0 ms | 0.001 | 0.6 s |
+
+  - **SEO's only failure is "Page is blocked from indexing"**, the staging header (§12), which was confirmed on the
+    `pages.dev` host the same day. Measured locally without it, SEO is 100.
+  - Still flagged, none scored as failing:
+    - render-blocking: the two stylesheets, 9.9 and 3.5 KB (est. 400 ms);
+    - cache lifetimes: the five fonts, 7 days (est. 7 KB on a repeat visit);
+    - layout shift 0.004: one paragraph, when the fonts swap in;
+    - forced reflow: about 50 ms in total;
+    - 57 animations on properties the GPU can't run alone (informational);
+    - no security headers (CSP, HSTS, COOP, frame protection; informational);
+    - Baseline: `font-metric-overrides` has limited support, so older Safari ignores the fallback overrides.
+  - The mock-up scored 93 / 100 / 100 / 69 with LCP 2.8 s on the same test this morning.
+- **Then, on Kaden's word (~14:00), two of the flags fixed:**
+  - the fonts moved into the build, so they're versioned and cached for a year (§6, §12). Checked: the preload and the
+    stylesheet ask for the same file, the browser fetches it once, the page height is unchanged and the console is clean;
+  - four security headers added (§12).
+  - Not yet measured on staging.
 - **Committed first as `1ead96a`, before these fixes.** The local Lighthouse runs on that build, kept for the record
   (the machine was busy, so read these as a range):
   - Accessibility 100, Best Practices 100 and SEO 100, as the median of both three-run sets after the favicon was
@@ -413,6 +452,8 @@ SEO is low on every page because the mock-ups are hidden from search on purpose.
 ---
 
 **Changes:**
+- v0.4, 30 Nov 2026 — the staging result; fonts through the build, cached for a year (§6); the security headers,
+  and why HSTS and a full CSP wait (§12).
 - v0.3, 30 Nov 2026 — the kit's six changes and `profile-start.mjs` (§8); the images served from this site, the CSCB
   badge, the icon (§17); the start-up results (§17).
 - v0.2, 30 Nov 2026 — moved into the repository; `lang` follows sfi.ca; the kit's three changes and the light-baking

@@ -39,7 +39,8 @@ src/pages/                     one folder per address
 src/scenes/                    the pictures: the shared kit (site.js) and each page's own
 src/styles/                    global.css (fonts, tokens, shared styles) and each page's own
 src/data/                      the site's settings (site.ts) and each page's pre-placed city lights
-public/                        fonts, favicon, _headers, robots.txt — copied as they are
+src/assets/                    images and fonts the build optimises and versions
+public/                        SFI's icon, _headers, robots.txt — copied as they are
 tools/                         serving and measuring, pre-placing city lights, porting a page from its mock-up
 ```
 

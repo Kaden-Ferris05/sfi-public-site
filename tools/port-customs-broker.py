@@ -42,8 +42,10 @@ faces = []
 for fam, file, weights in [('Space Grotesk', 'space-grotesk', (400, 500, 600, 700)), ('IBM Plex Mono', 'ibm-plex-mono', (400, 500))]:
     for w in weights:
         faces.append(f"@font-face {{\n  font-family: '{fam}';\n  font-style: normal;\n  font-weight: {w};\n  font-display: swap;\n"
-                     f"  src: url('/fonts/{file}-latin-{w}-normal.woff2') format('woff2');\n  unicode-range: {LATIN};\n}}")
+                     f"  src: url('../assets/fonts/{file}-latin-{w}-normal.woff2') format('woff2');\n  unicode-range: {LATIN};\n}}")
 head = f"""/* global.css — the fonts (self-hosted, Latin subset, BUILD-GUIDE §6), their fallback faces, and the shared styles.
+   The font files sit in src/assets/fonts/, so the build gives them versioned names under /_astro/, cached for a year;
+   BaseLayout.astro preloads the H1's file through the same import, so the two addresses match.
    The fallback faces stretch a local font to each web font's measurements, so the swap when the web font arrives
    moves almost nothing (CLS). Values from @capsizecss/metrics 4.5.0, against Arial and Courier New.
    Below them: the mock-ups' site.css, from {SRC}, with the fallback faces added to the two font stacks.
