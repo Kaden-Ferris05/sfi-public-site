@@ -1,6 +1,6 @@
 # SFI public site — production build guide (Astro)
 
-**v0.2 — 30 November 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
+**v0.3 — 30 November 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
 first. Changes are listed at the end.
 
 **Who reads it:** every Claude Code session that builds a production page, and anyone on the team who wants to know
@@ -204,9 +204,18 @@ fails, shows everything at rest.
   - scroll listeners are passive and throttled to one per frame.
 - **Reduced motion** (`prefers-reduced-motion: reduce`): no entrances, no loops, no hover movement. Every picture is
   shown complete and still, and anchor jumps are instant.
-- **The kit (`src/scenes/site.js`) is the mock-ups' `site.js` with three changes,** each marked *Production change*:
-  the theme switch removed; the pictures built a few at a time (about 30 ms each), yielding between, instead of all in
-  one task; and a light group the build has already filled is left alone.
+- **The kit (`src/scenes/site.js`) is the mock-ups' `site.js` with six changes,** each marked *Production change* and
+  each applied by the port script, so a re-port keeps them:
+  - the theme switch removed;
+  - the pictures start in a task of their own, after the rest of the start-up;
+  - they are built a few at a time (about 30 ms a batch), yielding between, instead of all in one task;
+  - a light group the build has already filled is left alone;
+  - `route()` reads the picture's `--cw` once, not after each route's paths are added (that forced a style recalc each
+    time);
+  - `near()` searches coarse to fine, about 66 samples instead of 400. Checked on `/customs-broker/`: identical answers
+    on all 159 route-and-point pairs.
+- **`tools/profile-start.mjs`** shows what keeps the main thread busy at start-up, with the CPU slowed 4×, by function
+  and with the forced layout inside each. Use it to find a long task; use Lighthouse to score.
 - **City lights are placed at build time.** A picture's specks are seeded, but placing each one clear of the river
   costs a slow geometry test. On `/customs-broker/` that was about 0.6 s at load for the hero alone, nearly all of its
   cost. `tools/bake-lights.mjs` runs each picture's own code in a real browser and saves the specks to
@@ -374,7 +383,14 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
 - **Not done in pass one:**
   - `site.css` arrives whole in `global.css`, not split into components (§4);
   - no `favicon.ico`, and no square icon: sfi.ca's icon is 312×401.
-- **Local Lighthouse, mobile, median of three** (the machine was busy, so read these as a range):
+- **After the start-up fixes (§8), 30 Nov ~13:25:**
+  - `profile-start.mjs` at 4×: blocking after first paint **672 → 231 ms**; the `DOMContentLoaded` handler 546 → 36 ms.
+    What remains is mostly one task building the hero picture (223 ms at 4×);
+  - local Lighthouse, three runs: median **Performance 90, Accessibility, Best Practices and SEO 100, LCP 1.26 s,
+    CLS 0** — all four 90+. Blocking time 94 ms (Performance 99) on the steadiest run, 406 and 656 ms on the others,
+    with the machine's `benchmarkIndex` at 1,600, 1,760 and 608. **Staging decides.**
+- **Committed first as `1ead96a`, before these fixes.** The local Lighthouse runs on that build, kept for the record
+  (the machine was busy, so read these as a range):
   - Accessibility 100, Best Practices 100 and SEO 100, as the median of both three-run sets after the favicon was
     added;
   - LCP 1.24–1.76 s (the mock-up on PageSpeed: 2.8 s), CLS 0;
@@ -397,6 +413,8 @@ SEO is low on every page because the mock-ups are hidden from search on purpose.
 ---
 
 **Changes:**
+- v0.3, 30 Nov 2026 — the kit's six changes and `profile-start.mjs` (§8); the images served from this site, the CSCB
+  badge, the icon (§17); the start-up results (§17).
 - v0.2, 30 Nov 2026 — moved into the repository; `lang` follows sfi.ca; the kit's three changes and the light-baking
   tool (§8); local measuring, and how noisy it is (§3); the headers file as built (§12); the Astro version (§15);
   records for fonts, versions and `/customs-broker/` pass one (§17).

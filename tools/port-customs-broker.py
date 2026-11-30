@@ -120,10 +120,33 @@ js = once(js, """  function lights(g, seed, extra) {
     /* Production change: a group the build has already filled (data-baked, from tools/bake-lights.mjs) is left as it
        is. Placing ~650 specks clear of the river took ~0.6 s of main thread at load (BUILD-GUIDE §8). */
     if (!g || g.hasAttribute('data-baked')) return;""")
+js = once(js, """    var cw = parseFloat(getComputedStyle(svg).getPropertyValue('--cw')) || 1.6;""",
+"""    /* Production change: read once per picture. Asked again after each route's paths are added, it made the browser
+       recompute the page's styles every time (BUILD-GUIDE §8). */
+    if (!CW.has(svg)) CW.set(svg, parseFloat(getComputedStyle(svg).getPropertyValue('--cw')) || 1.6);
+    var cw = CW.get(svg);""")
+js = once(js, """  function route(p) {""", """  var CW = new WeakMap();
+  function route(p) {""")
+js = once(js, """      var best = 0, bd = Infinity, step = Math.max(1, len / 400);
+      for (var s = 0; s <= len; s += step) { var q = p.getPointAtLength(s), d = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y); if (d < bd) { bd = d; best = s; } }
+      return best / len;""", """      /* Production change: coarse to fine — every 8th of the mock-up's 400 samples, then the original step either side
+         of the nearest. About 66 samples instead of 400; the same answer on these short, smooth routes (checked on
+         /customs-broker/, BUILD-GUIDE §17). */
+      var best = 0, bd = Infinity, step = Math.max(1, len / 400), s, q, d;
+      function at(s) { q = p.getPointAtLength(s); d = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y); if (d < bd) { bd = d; best = s; } }
+      for (s = 0; s <= len; s += step * 8) at(s);
+      var c = best;
+      for (s = Math.max(0, c - step * 8); s <= Math.min(len, c + step * 8); s += step) at(s);
+      return best / len;""")
+js = once(js, """    runScenes();
+    joinGrids();""", """    /* Production change: the pictures start in a task of their own, after the rest of the start-up (BUILD-GUIDE §8). */
+    setTimeout(function () { runScenes(); joinGrids(); }, 0);""")
 wr('src/scenes/site.js', f"/* Production copy of the mock-ups' public/assets/site.js, from {SRC}. Loaded as a module, after the page\n"
                          f"   is read (BUILD-GUIDE §8); it starts every picture on DOMContentLoaded, as before.\n"
-                         f"   Two changes from the mock-up, each marked \"Production change\": the pictures are built in batches, and\n"
-                         f"   light specks the build has already placed (tools/bake-lights.mjs) are not placed again. */\n" + js)
+                         f"   Changes from the mock-up, each marked \"Production change\": the theme switch removed; the pictures start\n"
+                         f"   in a task of their own and are built in batches; light specks the build has already placed\n"
+                         f"   (tools/bake-lights.mjs) are not placed again; route() reads --cw once per picture; near() searches\n"
+                         f"   coarse to fine. */\n" + js)
 
 # ---------- shared pieces ----------
 def comp(name, body, front=''):

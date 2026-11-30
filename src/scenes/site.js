@@ -1,7 +1,9 @@
 /* Production copy of the mock-ups' public/assets/site.js, from `sfi-prototype-public` at `6bea5f3`. Loaded as a module, after the page
    is read (BUILD-GUIDE §8); it starts every picture on DOMContentLoaded, as before.
-   Two changes from the mock-up, each marked "Production change": the pictures are built in batches, and
-   light specks the build has already placed (tools/bake-lights.mjs) are not placed again. */
+   Changes from the mock-up, each marked "Production change": the theme switch removed; the pictures start
+   in a task of their own and are built in batches; light specks the build has already placed
+   (tools/bake-lights.mjs) are not placed again; route() reads --cw once per picture; near() searches
+   coarse to fine. */
 /* sfi.ca mock-ups — shared behaviour for every page. Hand-built, 2026-11-29.
    1. (The mock-up's theme switch — removed here: the theme is fixed when the site is built, BUILD-GUIDE §4.)
    2. Reveals: each [data-reveal] plays once when it enters view. No motion for reduced-motion users.
@@ -94,9 +96,13 @@
   function rng(seed) { return function () { seed = seed + 0x6D2B79F5 | 0; var t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 
   /* A travel path: a halo and a glow laid under the core, and a bright tip while it draws */
+  var CW = new WeakMap();
   function route(p) {
     var svg = p.ownerSVGElement, len = p.getTotalLength(), parts = [], tipR = num(svg, 'tip', 7);
-    var cw = parseFloat(getComputedStyle(svg).getPropertyValue('--cw')) || 1.6;
+    /* Production change: read once per picture. Asked again after each route's paths are added, it made the browser
+       recompute the page's styles every time (BUILD-GUIDE §8). */
+    if (!CW.has(svg)) CW.set(svg, parseFloat(getComputedStyle(svg).getPropertyValue('--cw')) || 1.6);
+    var cw = CW.get(svg);
     ['rt-halo', 'rt-glow'].forEach(function (c) { var q = mk('path', { d: p.getAttribute('d'), 'class': c }); p.parentNode.insertBefore(q, p); parts.push(q); });
     parts.push(p);
     var tip = mk('g', { 'class': 'tip' }, fxOf(svg));
@@ -112,8 +118,14 @@
       else tip.style.opacity = 0;
     }
     function near(x, y) {   // the fraction of the path nearest a point
-      var best = 0, bd = Infinity, step = Math.max(1, len / 400);
-      for (var s = 0; s <= len; s += step) { var q = p.getPointAtLength(s), d = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y); if (d < bd) { bd = d; best = s; } }
+      /* Production change: coarse to fine — every 8th of the mock-up's 400 samples, then the original step either side
+         of the nearest. About 66 samples instead of 400; the same answer on these short, smooth routes (checked on
+         /customs-broker/, BUILD-GUIDE §17). */
+      var best = 0, bd = Infinity, step = Math.max(1, len / 400), s, q, d;
+      function at(s) { q = p.getPointAtLength(s); d = (q.x - x) * (q.x - x) + (q.y - y) * (q.y - y); if (d < bd) { bd = d; best = s; } }
+      for (s = 0; s <= len; s += step * 8) at(s);
+      var c = best;
+      for (s = Math.max(0, c - step * 8); s <= Math.min(len, c + step * 8); s += step) at(s);
       return best / len;
     }
     return { p: p, len: len, cw: cw, draw: draw, near: near };
@@ -498,8 +510,8 @@
     });
 
     /* 7, 8 */
-    runScenes();
-    joinGrids();
+    /* Production change: the pictures start in a task of their own, after the rest of the start-up (BUILD-GUIDE §8). */
+    setTimeout(function () { runScenes(); joinGrids(); }, 0);
 
     /* 2. Reveals */
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
