@@ -1,0 +1,11 @@
+/* Notice.css — COMPONENT. A dated notice, or a programme that ended: a card with a red edge, a small picture at its left. */
+
+@layer component {
+  .notice { display: grid; gap: 24px; padding: clamp(26px, 4vw, 44px); }
+  @media (min-width: 900px) { .notice { grid-template-columns: 230px minmax(0, 1fr); gap: 36px; align-items: center; } }
+  .notice h2 { margin-bottom: 16px; font-size: clamp(1.4rem, 1.1rem + 1vw, 1.9rem); }
+  .notice mark { background: none; color: var(--fg); font-weight: 600; box-shadow: inset 0 -.42em 0 color-mix(in srgb, var(--red) 28%, transparent); }
+  .notice.c3 { border-left: 4px solid var(--red); }
+  .notice.c3:hover { border-left-color: var(--red); }
+  .notice.c3::after { background: linear-gradient(90deg, transparent, var(--red), transparent); filter: drop-shadow(0 0 6px var(--red)); }
+}

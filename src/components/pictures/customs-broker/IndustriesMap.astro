@@ -1,0 +1,30 @@
+---
+// IndustriesMap.astro — /customs-broker/ only. Section 06: one hub, eight routes, in the sentence's order. Each pill's dot lights as
+// its route arrives; then one light keeps visiting the eight in turn.
+import PictureBox from '../PictureBox.astro';
+import L from '../../../data/lights/customs-broker.json';
+---
+<PictureBox scene="industries" viewBox="0 0 420 200" line={1.5} glow={3.6} halo={9} class="destmap">
+  <g class="lights" data-baked set:html={L.industries[0]} data-spots="40,100,24,22;290,14,14,9;329,38,14,9;356,62,14,9;370,86,14,9;370,114,14,9;356,138,14,9;329,162,14,9;290,186,14,9"></g>
+  <path class="rt" data-from="h" data-to="d0" data-dur="1000" d="M40,100 C150,100 200,14 290,14"/>
+  <path class="rt" data-from="h" data-to="d1" data-d="150" data-dur="1000" d="M40,100 C150,100 239,38 329,38"/>
+  <path class="rt" data-from="h" data-to="d2" data-d="300" data-dur="1000" d="M40,100 C150,100 266,62 356,62"/>
+  <path class="rt" data-from="h" data-to="d3" data-d="450" data-dur="1000" d="M40,100 C150,100 280,86 370,86"/>
+  <path class="rt" data-from="h" data-to="d4" data-d="600" data-dur="1000" d="M40,100 C150,100 280,114 370,114"/>
+  <path class="rt" data-from="h" data-to="d5" data-d="750" data-dur="1000" d="M40,100 C150,100 266,138 356,138"/>
+  <path class="rt" data-from="h" data-to="d6" data-d="900" data-dur="1000" d="M40,100 C150,100 239,162 329,162"/>
+  <path class="rt" data-from="h" data-to="d7" data-d="1050" data-dur="1000" d="M40,100 C150,100 200,186 290,186"/>
+  <path class="vein" data-from="d0" d="M290,14 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d0" d="M290,14 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d1" d="M329,38 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d1" d="M329,38 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d2" d="M356,62 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d2" d="M356,62 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d3" d="M370,86 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d3" d="M370,86 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d4" d="M370,114 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d4" d="M370,114 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d5" d="M356,138 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d5" d="M356,138 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d6" d="M329,162 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d6" d="M329,162 c9,4 18,3 26,9"/>
+  <path class="vein" data-from="d7" d="M290,186 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d7" d="M290,186 c9,4 18,3 26,9"/>
+  <g class="hub" data-h="h" data-x="40" data-y="100" data-s="1.4" data-pr="26"></g>
+  <g class="hub" data-h="d0" data-x="290" data-y="14" data-s=".8"></g><g class="hub" data-h="d1" data-x="329" data-y="38" data-s=".8"></g>
+  <g class="hub" data-h="d2" data-x="356" data-y="62" data-s=".8"></g><g class="hub" data-h="d3" data-x="370" data-y="86" data-s=".8"></g>
+  <g class="hub" data-h="d4" data-x="370" data-y="114" data-s=".8"></g><g class="hub" data-h="d5" data-x="356" data-y="138" data-s=".8"></g>
+  <g class="hub" data-h="d6" data-x="329" data-y="162" data-s=".8"></g><g class="hub" data-h="d7" data-x="290" data-y="186" data-s=".8"></g>
+</PictureBox>

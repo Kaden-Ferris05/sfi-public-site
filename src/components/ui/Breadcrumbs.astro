@@ -1,0 +1,24 @@
+---
+// Breadcrumbs.astro — Home / Customs. Google reads it too, through the itemprop marks, which are sfi.ca's.
+//   trail  the pages between Home and this one, then this one, last. Each is { name }, with its address if it has one.
+//          `noPage` marks an address that has no page of its own (sfi.ca's /industries/).
+import { SITE, link } from '../../data/site';
+import './Breadcrumbs.css';
+
+interface Crumb { name: string; address?: string; noPage?: boolean }
+interface Props { trail: Crumb[] }
+const { trail } = Astro.props;
+const item = { itemprop: 'itemListElement', itemscope: true, itemtype: 'https://schema.org/ListItem' };
+const page = { itemscope: true, itemtype: 'https://schema.org/WebPage', itemprop: 'item' };
+---
+<nav class="crumbs mono" aria-label="breadcrumb">
+  <ol itemscope itemtype="https://schema.org/BreadcrumbList">
+    <li {...item}><a {...page} itemid={SITE} href={link('/')}><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></li>
+    {trail.map(({ name, address, noPage }, i) => {
+      const position = <meta itemprop="position" content={String(i + 2)}>;
+      if (i === trail.length - 1) return <li aria-current="page" {...item}><span itemprop="name">{name}</span>{position}</li>;
+      const At = noPage ? 'span' : 'a';
+      return <li {...item}><At {...page} itemid={SITE + address} href={noPage ? undefined : link(address!)}><span itemprop="name">{name}</span></At>{position}</li>;
+    })}
+  </ol>
+</nav>

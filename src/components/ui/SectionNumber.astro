@@ -1,0 +1,8 @@
+---
+// SectionNumber.astro — the small "01 ——" above a section's heading. SectionHeading includes it.
+import './SectionHeading.css';
+
+interface Props { number: string; [attribute: string]: unknown }
+const { number, ...rest } = Astro.props;
+---
+<p class="idx mono" aria-hidden="true" {...rest}>{number}</p>

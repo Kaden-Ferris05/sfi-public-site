@@ -1,0 +1,9 @@
+---
+// Icon.astro — one of the icons drawn in components/site/Sprite.astro, named without its "i-": <Icon name="truck" />.
+// tile puts it in a card's icon tile.
+interface Props { name: string; tile?: boolean }
+const { name, tile = false } = Astro.props;
+---
+{tile
+  ? <span class="ic" aria-hidden="true"><svg><use href={`#i-${name}`}/></svg></span>
+  : <svg aria-hidden="true"><use href={`#i-${name}`}/></svg>}

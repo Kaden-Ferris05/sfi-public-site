@@ -4,7 +4,7 @@
 import BaseLayout from '../layouts/BaseLayout.astro';
 import { BUILT, SITE } from '../data/site';
 ---
-<BaseLayout title="Page not found | Strader-Ferris International" description="This page could not be found." canonical={SITE + '/'} robots="noindex, follow">
+<BaseLayout address="/" seo={{ title: 'Page not found | Strader-Ferris International', description: 'This page could not be found.' }} robots="noindex, follow">
 <main id="main">
   <section class="section">
     <div class="wrap">

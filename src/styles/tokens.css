@@ -1,0 +1,134 @@
+/* tokens.css — SITE-WIDE. Every colour on the site, and the few measurements every page shares. A page or a component names
+   one of these (var(--red)) and never writes a colour of its own, so a change here changes the whole site.
+   `npm run check` refuses a colour written anywhere else. */
+
+@layer site {
+  /* ---------- The same in both themes ---------- */
+  :root {
+    --font: 'Space Grotesk', 'Space Grotesk Fallback', system-ui, -apple-system, 'Segoe UI', sans-serif;
+    --font-mono: 'IBM Plex Mono', 'IBM Plex Mono Fallback', ui-monospace, SFMono-Regular, Menlo, monospace;
+    --header-h: 104px;   /* the header, clear or solid: the slim line (40 px) and the bar (64 px); pages start beneath it */
+    --cols-gap: 64px;    /* between two columns, on wide screens */
+    /* a light that travels along a line, and the faint edge of the line it travels on */
+    --runner: radial-gradient(circle, var(--tip-core) 0 2.4px, rgba(56, 189, 248, .95) 3.6px, rgba(56, 189, 248, 0) 9px);
+    --runner-edge: rgba(56, 189, 248, .14);
+    --ping-end: rgba(56, 189, 248, 0);
+    --clear-glow: rgba(74, 222, 128, .5);   /* round "customs cleared" */
+  }
+
+  /* ---------- The dark theme, then the light one ---------- */
+  :root,
+  :root[data-theme="dark"] {
+    --bg: #04060D;
+    --band: #070B16;
+    --surface: #0B1120;
+    --surface-2: #101829;
+    --line: rgba(226, 234, 250, .12);
+    --line-strong: rgba(226, 234, 250, .24);
+    --fg: #F3F7FF;
+    --body: #D3DBEA;          /* 14.6 : 1 on --bg */
+    --muted: #9AA6BC;         /* 8.3 : 1 on --bg, 7.7 : 1 on --surface */
+    --accent: #38BDF8;        /* cyan — 9.5 : 1 on --bg */
+    --accent-soft: rgba(56, 189, 248, .10);
+    --accent-line: rgba(56, 189, 248, .55);
+    --link: #38BDF8;
+    --return: #9AA6BC;        /* the second route line */
+    --red: #E42C24;           /* SFI red — graphics, the maple leaf, rules */
+    --action: #D0261F;        /* buttons — 5.3 : 1 with white text (#E42C24 is 4.48 : 1) */
+    --action-hover: #B8221B;
+    --on-action: #FFFFFF;
+    --dot: rgba(226, 234, 250, .09);
+    --header-bg: rgba(4, 6, 13, .86);
+    --footer-bg: #02040A;
+    --cta-bg: #0A1426;
+    --cta-fg: #F3F7FF;
+    --cta-body: #D3DBEA;
+    --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset;
+    --card-hover: rgba(56, 189, 248, .45);
+    --spot: rgba(56, 189, 248, .18);   /* the cursor spotlight's centre, screened over the page */
+    --spot-blend: screen;
+    --plate-shadow: 0 20px 50px -26px rgba(0, 0, 0, .55);   /* under a white plate (the badges) */
+    color-scheme: dark;
+  }
+
+  :root[data-theme="light"] {
+    --bg: #FFFFFF;
+    --band: #F3F6FA;
+    --surface: #FFFFFF;
+    --surface-2: #F3F6FA;
+    --line: #DCE3EC;
+    --line-strong: #B9C6D6;
+    --fg: #0B1B33;            /* 17.2 : 1 on white */
+    --body: #2B3B53;          /* 11.3 : 1 */
+    --muted: #56657C;         /* 5.9 : 1 on white, 5.5 : 1 on --band */
+    --accent: #0053A0;        /* SFI blue — 7.65 : 1 on white */
+    --accent-soft: rgba(0, 83, 160, .07);
+    --accent-line: rgba(0, 83, 160, .5);
+    --link: #0053A0;
+    --return: #E42C24;
+    --red: #E42C24;
+    --action: #D0261F;
+    --action-hover: #B8221B;
+    --on-action: #FFFFFF;
+    --dot: rgba(0, 83, 160, .12);
+    --header-bg: rgba(255, 255, 255, .9);
+    --footer-bg: #F3F6FA;
+    --cta-bg: #0053A0;
+    --cta-fg: #FFFFFF;
+    --cta-body: #E8F0F9;      /* 6.6 : 1 on the blue */
+    --shadow: 0 1px 2px rgba(11, 27, 51, .05), 0 8px 24px -12px rgba(11, 27, 51, .12);
+    --card-hover: rgba(0, 83, 160, .45);
+    --spot: rgba(0, 83, 160, .07);     /* fainter on white: a tint, not a light */
+    --spot-blend: multiply;
+    --plate-shadow: 0 1px 2px rgba(11, 27, 51, .06), 0 18px 40px -22px rgba(11, 27, 51, .3);
+    color-scheme: light;
+  }
+
+  /* The drawing tokens — the travel paths, hubs, lights, small maps and the dot grid, taken from the fly-over */
+  :root,
+  :root[data-theme="dark"] {
+    --map-bg: #050A16; --map-grid: rgba(150, 200, 255, .07);
+    --river: #0A1C33; --river-edge: rgba(56, 189, 248, .32); --bridge: #6F8299;
+    --rt-core: #EAF6FF; --rt-glow: #38BDF8; --rt-glow-a: .42; --rt-halo-a: .09;
+    --hub: #38BDF8; --hub-ring: rgba(56, 189, 248, .30); --hub-glow: rgba(56, 189, 248, .6);
+    --tip-core: #FFFFFF; --vein: rgba(190, 228, 255, .45); --lights: #FFE7A8;
+    --label: #E6F7FF; --label-halo: #050A16;
+    --clear-bg: #4ADE80; --clear-fg: #06240F;
+    --idle: rgba(226, 234, 250, .26);
+    --trailer: #F4F6F9; --trailer-edge: rgba(0, 0, 0, .55);
+    --grid-dot: rgba(56, 189, 248, .22); --ping-rgb: 56, 189, 248;
+    --rm-stop: #C3CEE6; --rm-time-w: #9FDCFF; --rm-dot-w: #DFF3FF; --rm-dot-wo: #FFD3CF;
+    --mk-run: #FFFFFF;   /* the light that runs along a solid SFI mark */
+  }
+  :root[data-theme="light"] {
+    --map-bg: #F2F7FC; --map-grid: rgba(0, 83, 160, .09);
+    --river: #CFE4F6; --river-edge: rgba(0, 83, 160, .3); --bridge: #8A99AD;
+    --rt-core: #0053A0; --rt-glow: #38BDF8; --rt-glow-a: .34; --rt-halo-a: .1;
+    --hub: #0053A0; --hub-ring: rgba(0, 83, 160, .2); --hub-glow: rgba(0, 83, 160, .28);
+    --tip-core: #0053A0; --vein: rgba(0, 83, 160, .38); --lights: rgba(11, 27, 51, .32);
+    --label: #0B1B33; --label-halo: #F2F7FC;
+    --clear-bg: #15803D; --clear-fg: #FFFFFF;
+    --idle: #B9C6D6;
+    --trailer: #FFFFFF; --trailer-edge: rgba(11, 27, 51, .4);
+    --grid-dot: rgba(0, 83, 160, .2); --ping-rgb: 0, 83, 160;
+    --rm-stop: #56657C; --rm-time-w: #0053A0; --rm-dot-w: #0053A0; --rm-dot-wo: #E42C24;
+    --mk-run: #7DD3FC;
+  }
+
+  /* ---------- The closing band's own colours: SFI blue in the light theme, with everything on it white ---------- */
+  :root[data-theme="dark"] .closing { --label-halo: #0A1426; }
+  :root[data-theme="light"] .closing {
+    --accent: #FFFFFF; --link: #FFFFFF; --line: rgba(255, 255, 255, .22); --accent-soft: rgba(255, 255, 255, .1); --accent-line: rgba(255, 255, 255, .45);
+    --rt-core: #FFFFFF; --rt-glow: #7DD3FC; --rt-glow-a: .5; --rt-halo-a: .16;
+    --hub: #FFFFFF; --hub-ring: rgba(255, 255, 255, .3); --hub-glow: rgba(255, 255, 255, .45);
+    --tip-core: #FFFFFF; --vein: rgba(255, 255, 255, .45); --lights: rgba(255, 255, 255, .6);
+    --label: #FFFFFF; --label-halo: #0053A0; --idle: rgba(255, 255, 255, .35); --map-bg: #0053A0;
+  }
+
+  /* ---------- The header over a dark picture (<body data-header="over-dark">, the homepage's fly-over): while it is clear, it
+     keeps the dark theme's colours in both themes ---------- */
+  [data-header="over-dark"] .site-header:not(.solid) {
+    --bg: #04060D; --fg: #F3F7FF; --body: #D3DBEA; --muted: #B4BFD2; --accent: #38BDF8; --accent-soft: rgba(56, 189, 248, .14);
+    --surface: #0B1120; --line: rgba(226, 234, 250, .14); --line-strong: rgba(226, 234, 250, .3); color-scheme: dark;
+  }
+}

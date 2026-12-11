@@ -1,0 +1,27 @@
+---
+// PictureBox.astro — the small night map a moving picture sits on. Between its tags: the picture's own shapes (SVG).
+//   scene    which script draws and moves it, by its name in src/scenes/ (SFI.scenes.<name>)
+//   viewBox  the picture's size, as in an <svg>
+//   large    the hero's: a square that the picture fills
+//   line, glow, halo  how thick its routes are, their glow, and the soft edge round that
+//   tip      how big the light at the front of a route is
+// Decoration only, so screen readers skip it: anything a picture says, the words beside it say too.
+import './PictureBox.css';
+
+interface Props {
+  scene: string;
+  viewBox: string;
+  large?: boolean;
+  line?: number;
+  glow?: number;
+  halo?: number;
+  tip?: number;
+  class?: string;
+}
+const { scene, viewBox, large = false, line = 1.8, glow = 4.4, halo = 11, tip = 7, class: className } = Astro.props;
+---
+<div class:list={[className, large ? 'crossing' : 'mapbox']} data-scene={scene} aria-hidden="true">
+  <svg class="v2s" viewBox={viewBox} preserveAspectRatio={large ? 'xMidYMid slice' : undefined} style={`--cw:${line};--gw:${glow};--hw:${halo}`} data-tip={tip}>
+    <slot />
+  </svg>
+</div>

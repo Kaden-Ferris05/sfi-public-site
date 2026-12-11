@@ -1,0 +1,10 @@
+/* Breadcrumbs.css — COMPONENT. Home / Customs, at the top of every inner page. */
+
+@layer component {
+  .crumbs ol { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; color: var(--muted); }
+  .crumbs li { display: inline-flex; align-items: center; gap: 8px; }
+  .crumbs li + li::before { content: "/"; opacity: .5; }
+  .crumbs a { color: var(--muted); text-decoration: none; }
+  .crumbs a:hover { color: var(--fg); }
+  .crumbs [aria-current] { color: var(--accent); }
+}

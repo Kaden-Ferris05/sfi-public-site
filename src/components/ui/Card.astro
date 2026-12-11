@@ -1,0 +1,9 @@
+---
+// Card.astro — the site's card. It is only the surface: what goes inside is the page's, or another component's.
+//   as  the tag: div (the default), li, article, details …
+import './Card.css';
+
+interface Props { as?: string; class?: string; [attribute: string]: unknown }
+const { as: Tag = 'div', class: className, ...rest } = Astro.props as any;
+---
+<Tag class:list={['c3', className]} {...rest}><slot /></Tag>

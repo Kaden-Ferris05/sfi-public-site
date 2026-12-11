@@ -1,7 +1,8 @@
 # sfi-public-site — for Claude Code sessions
 
-1. **Read `BUILD-GUIDE.md` in full before changing anything.** It is this repository's authority. Where it and the
-   code disagree, say so; don't guess.
+1. **Read `BUILD-GUIDE.md` in full before changing anything, and `BUILDING-A-PAGE.md` before building or changing a
+   page.** They are this repository's authority. Where they and the code disagree, say so; don't guess. **Run
+   `npm run check` before saying a page is finished.**
 2. **Words come from sfi.ca, design from the accepted mock-up, engineering from the guide.** A value none of them
    states does not exist: ask.
 3. **Never commit or push without Kaden's word.** A push deploys.

@@ -1,0 +1,38 @@
+---
+// PageHero.astro — the top of an inner page: where it is on the site, its title, its introduction, and one big picture.
+//   trail  for the breadcrumbs (see Breadcrumbs.astro)
+//   words  { heading, subheading?, intro?, buttons? } from the content file
+//   prop   where they are in it: "hero", unless the page says otherwise
+//   Between its tags: the picture.
+// Nothing here fades in: it is what Google times the page by (BUILD-GUIDE §8).
+import Breadcrumbs from '../ui/Breadcrumbs.astro';
+import Button from '../ui/Button.astro';
+import Text from '../ui/Text.astro';
+import './PageHero.css';
+
+interface Props {
+  trail: { name: string; address?: string; noPage?: boolean }[];
+  words: { heading: string; subheading?: string; intro?: string; buttons?: { label: string; link: string }[] };
+  prop?: string;
+}
+const { trail, words, prop = 'hero' } = Astro.props;
+---
+<section class="page-hero" aria-labelledby="h-page">
+  <div class="wrap">
+    <Breadcrumbs trail={trail} />
+    <div class="hero-grid">
+      <div>
+        <Text as="h1" id="h-page" prop={`${prop}.heading`} text={words.heading} />
+        {words.subheading && <Text as="h2" prop={`${prop}.subheading`} text={words.subheading} />}
+        {words.intro && <Text as="div" class="intro" prop={`${prop}.intro`} text={words.intro} />}
+        {words.buttons && (
+          <p class="pair" data-editable="array" data-prop={`${prop}.buttons`}>
+            {words.buttons.map((button) => <Button look="outline" button={button} />)}
+          </p>
+        )}
+        <slot name="more" />
+      </div>
+      <slot />
+    </div>
+  </div>
+</section>

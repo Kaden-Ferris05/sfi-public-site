@@ -1,0 +1,13 @@
+---
+// StopMap.astro — /customs-broker/ only. Section 07: a route runs to the border and stops at a red barrier; the way it used to
+// go fades in beyond. Then a light keeps running to the barrier, which pulses red each time it is stopped.
+import PictureBox from '../PictureBox.astro';
+---
+<PictureBox scene="notice" viewBox="0 0 220 120" line={1.7} glow={4} halo={10} class="stopmap">
+  <text class="region sm" x="14" y="24">CA</text><text class="region sm" x="176" y="24">US</text>
+  <path class="bline" d="M150,10 L150,110"/>
+  <path class="ghost" d="M162,50 C180,50 192,74 210,86"/>
+  <path class="rt" data-r="go" data-from="ca" data-dur="1300" data-e="out" d="M22,78 C62,78 84,50 120,50 L138,50"/>
+  <g class="hub" data-h="ca" data-x="22" data-y="78"></g>
+  <g class="bar"><circle cx="150" cy="50" r="10"/><path d="M143,57 L157,43"/></g>
+</PictureBox>

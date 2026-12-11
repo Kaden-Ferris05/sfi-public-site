@@ -1,0 +1,48 @@
+---
+// BorderMap.astro — /customs-broker/ only. The hero: the border crossing as a small night map of the real one — the St. Lawrence,
+// the border, the Ogdensburg–Prescott bridge, SFI's two warehouse towns. Trucks come in to each, cross the bridge each way
+// ("customs cleared" flashes as each reaches the bridge's far end, where its check sits), then go out; then a slow loop.
+import PictureBox from '../PictureBox.astro';
+import L from '../../../data/lights/customs-broker.json';
+---
+<PictureBox scene="hero" viewBox="0 0 600 600" large line={2.2} glow={5.2} halo={13} tip={10}>
+  <path class="river" d="M0,372 C200,300 380,250 600,132 L600,208 C380,326 200,376 0,448 Z"/>
+  <path class="bank" d="M0,372 C200,300 380,250 600,132"/>
+  <path class="bank" d="M0,448 C200,376 380,326 600,208"/>
+  <path class="border" d="M0,410 C200,338 380,288 600,170"/>
+  <g class="lights" data-baked set:html={L.hero[0]} data-spots="318,226,50,150;300,382,52,150;92,250,24,34;160,112,20,24;540,64,24,30;430,522,24,28;90,520,24,28;522,334,20,20;470,240,12,10"></g>
+  <path class="bridge" d="M416.5,190.3 L466.5,303.7"/>
+  <path class="deck" d="M416.5,190.3 L466.5,303.7"/>
+  <g class="veins">
+    <path class="vein" d="M318,232 c-12,-6 -26,-4 -40,-14"/>
+    <path class="vein" d="M318,232 c-4,-14 -14,-22 -14,-40"/>
+    <path class="vein" d="M318,232 c12,-10 18,-24 34,-30"/>
+    <path class="vein" d="M318,232 c-16,8 -30,8 -46,4"/>
+    <path class="vein" d="M318,232 c6,-16 18,-30 16,-48"/>
+    <path class="vein" d="M300,372 c-14,8 -24,22 -40,26"/>
+    <path class="vein" d="M300,372 c-2,16 -10,30 -6,48"/>
+    <path class="vein" d="M300,372 c14,12 22,28 40,34"/>
+    <path class="vein" d="M300,372 c18,0 32,8 48,4"/>
+    <path class="vein" d="M300,372 c-18,-2 -30,4 -46,0"/>
+  </g>
+  <path class="rt" data-r="ca1" d="M226,0 C236,78 290,170 318,232"/>
+  <path class="rt" data-r="ca2" d="M0,236 C90,226 210,250 318,232"/>
+  <path class="rt" data-r="us1" d="M250,600 C262,520 286,440 300,372"/>
+  <path class="rt" data-r="us2" d="M600,470 C500,452 390,420 300,372"/>
+  <path class="rt" data-r="po" d="M318,232 C346,228 372,210 391.2,201 Q413.3,191.7 423,213.7 L453.6,283.1 Q463.3,305.1 441.1,314.2 C400,330 350,362 300,372"/>
+  <path class="rt" data-r="op" d="M300,372 C350,364 410,330 447.5,311.4 Q469.7,302.3 460,280.3 L429.4,210.9 Q419.7,188.9 397.6,198.3 C370,210 344,226 318,232"/>
+  <path class="rt" data-r="ca3" d="M318,232 C360,170 470,90 600,52"/>
+  <path class="rt" data-r="ca4" d="M318,232 C300,168 256,84 250,0"/>
+  <path class="rt" data-r="us3" d="M300,372 C360,440 470,520 560,600"/>
+  <path class="rt" data-r="us4" d="M300,372 C220,410 110,452 0,480"/>
+  <g class="hub" data-h="pre" data-x="318" data-y="232" data-s="1.35"></g>
+  <g class="hub" data-h="ogd" data-x="300" data-y="372" data-s="1.35"></g>
+  <g class="ok" data-for="po" data-x="457.4" data-y="283.1" data-s="1.2"></g>
+  <g class="ok" data-for="op" data-x="425.6" data-y="210.9" data-s="1.2"></g>
+  <text class="lbl" x="288" y="272" text-anchor="end">PRESCOTT</text>
+  <text class="lbl" x="284" y="361" text-anchor="end">OGDENSBURG</text>
+  <text class="region" x="40" y="60">CA</text>
+  <text class="region" x="536" y="560">US</text>
+  <g class="clear" data-for="po" data-right="446"><rect x="288" y="272.6" width="158" height="21" rx="2"/><text x="297" y="287.1">✓ CUSTOMS CLEARED</text></g>
+  <g class="clear" data-for="op" data-right="570"><rect x="412" y="176" width="158" height="21" rx="2"/><text x="421" y="190.5">✓ CUSTOMS CLEARED</text></g>
+</PictureBox>

@@ -1,0 +1,44 @@
+/* layout.css — SITE-WIDE. The page's width, its sections, and two columns side by side. */
+
+@layer site {
+  /* ---------- The page's width ---------- */
+  .wrap { width: min(1200px, 100% - 32px); margin-inline: auto; }
+  @media (min-width: 720px) { .wrap { width: min(1200px, 100% - 64px); } }
+
+  /* ---------- Two columns: one above the other on a phone, side by side on a wide screen. A section that isn't half and
+     half sets --cols-left and --cols-right in its own styles; --cols-stack is the gap while they're stacked ---------- */
+  .cols { display: grid; gap: var(--cols-stack, 40px); }
+  @media (min-width: 980px) {
+    .cols { grid-template-columns: minmax(0, var(--cols-left, 1fr)) minmax(0, var(--cols-right, 1fr)); gap: var(--cols-gap); }
+  }
+
+  /* ---------- Sections ---------- */
+  .section { padding-block: clamp(64px, 5vw + 40px, 112px); position: relative; }
+  .section > .wrap { position: relative; }
+  .section.band { background: var(--band); }
+  /* A 1 px line along the top of each darker section that follows another; none on the lighter bands or the closing
+     band, whose change of colour is their edge. .flush runs on from the section before it with no line */
+  .section + .section:not(.band):not(.flush):not(.closing) { border-top: 1px solid var(--line); }
+
+  /* The blue dot grid behind every darker section (.grid), softened over 160 px at its top and bottom edges so no seam
+     shows where one section meets the next */
+  .section.grid::before {
+    content: ""; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+    background-image: radial-gradient(var(--grid-dot) 1.1px, transparent 1.4px); background-size: 28px 28px;
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+    mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 calc(100% - 160px), transparent 100%);
+  }
+
+  /* Two sections that belong together: a .flush section runs on from the one before it with no line and no gap; on the
+     dot grid, with no fade where they meet, and its dots set on the first one's rows (--grid-y, from site.js) */
+  .section.flush { padding-top: 0; }
+  .section.grid:has(+ .section.grid.flush)::before {
+    -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 100%);
+            mask-image: linear-gradient(180deg, transparent 0, #000 160px, #000 100%);
+  }
+  .section.grid.flush::before {
+    background-position: 0 var(--grid-y, 0px);
+    -webkit-mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 160px), transparent 100%);
+            mask-image: linear-gradient(180deg, #000 0, #000 calc(100% - 160px), transparent 100%);
+  }
+}

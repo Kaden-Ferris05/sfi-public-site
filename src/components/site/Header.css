@@ -1,0 +1,151 @@
+/* Header.css — COMPONENT. The logo, the menu and the header, on every page. */
+
+@layer component {
+  /* ---------- The logo and the menu ---------- */
+  .logo { display: block; width: 188px; flex: none; }
+  .logo img { display: block; width: 100%; height: auto; }
+  .logo .on-light { display: none; }
+  :root[data-theme="light"] .logo .on-dark { display: none; }
+  :root[data-theme="light"] .logo .on-light { display: block; }
+
+  .nav { display: flex; align-items: center; }
+  .nav > ul { display: flex; list-style: none; gap: 4px; }
+  .nav li { position: relative; list-style: none; }
+  .nav .top {
+    display: inline-flex; align-items: center; gap: 5px;
+    padding: 10px 12px; border-radius: 8px; border: 0; background: none; cursor: pointer;
+    color: var(--fg); font: 500 .95rem/1.4 var(--font); text-decoration: none; white-space: nowrap;
+  }
+  .nav .top svg { width: 14px; height: 14px; opacity: .6; transition: transform .2s ease; }
+  .nav .top:hover, .nav li:focus-within > .top { background: var(--accent-soft); }
+  .nav .current > .top { color: var(--accent); }
+  .nav .current > .top::after {
+    content: ""; position: absolute; left: 12px; right: 12px; bottom: 2px; height: 2px; border-radius: 2px; background: var(--accent);
+  }
+  .nav .sub {
+    position: absolute; top: calc(100% + 6px); left: 0; min-width: 260px;
+    padding: 8px; border-radius: 12px; list-style: none;
+    background: var(--surface); border: 1px solid var(--line); box-shadow: 0 18px 40px -18px rgba(0, 0, 0, .45);
+    opacity: 0; visibility: hidden; transform: translateY(-4px);
+    transition: opacity .16s ease, transform .16s ease, visibility 0s linear .16s;
+  }
+  /* An invisible bridge across the gap between a top item and its panel, so the pointer stays inside the menu item all the
+     way down; hidden with the panel, so it catches nothing while the panel is closed */
+  .nav .sub::before { content: ""; position: absolute; left: 0; right: 0; top: -9px; height: 9px; }
+  .nav > ul > li:nth-last-child(-n+3) > .sub { left: auto; right: 0; }
+  .nav li:hover > .sub, .nav li:focus-within > .sub {
+    opacity: 1; visibility: visible; transform: none; transition: opacity .16s ease, transform .16s ease;
+  }
+  .nav li:hover > .top svg, .nav li:focus-within > .top svg { transform: rotate(180deg); }
+  .nav .sub a {
+    display: block; padding: 9px 12px; border-radius: 8px;
+    color: var(--body); font-size: .93rem; line-height: 1.35; text-decoration: none;
+  }
+  .nav .sub a:hover { background: var(--accent-soft); color: var(--fg); }
+  .menu-btn {
+    display: none; width: 44px; height: 44px; border-radius: 10px;
+    border: 1px solid var(--line-strong); background: transparent; color: var(--fg); cursor: pointer;
+  }
+  .menu-btn svg { width: 20px; height: 20px; }
+
+  @media (max-width: 1080px) {
+    .menu-btn { display: inline-grid; place-items: center; }
+    .nav {
+      position: absolute; top: 100%; left: 0; right: 0;
+      max-height: calc(100vh - 72px); overflow: auto;
+      background: var(--bg); border-bottom: 1px solid var(--line);
+      display: none;
+    }
+    .nav.open { display: block; }
+    .nav > ul { flex-direction: column; gap: 0; padding: 8px 16px 20px; }
+    .nav .top { padding: 14px 4px; font-size: 1.05rem; width: 100%; }
+    .nav .top svg { display: none; }
+    .nav .current > .top::after { display: none; }
+    .nav .sub {
+      position: static; opacity: 1; visibility: visible; transform: none; min-width: 0;
+      padding: 0 0 10px 12px; border: 0; border-left: 1px solid var(--line); border-radius: 0;
+      background: none; box-shadow: none; margin-left: 4px;
+    }
+    .nav .sub a { padding: 7px 10px; }
+  }
+  @media (max-width: 560px) {
+    .logo { width: 150px; }
+  }
+
+  /* ---------- The header — one for every page. sfi.ca's top-bar links on a slim line, the
+     logo and the nine menu items on the bar beneath it, edge to edge; fixed, clear at the top of the page, solid once
+     the page scrolls (site.js). The slim line stays when the page scrolls, and the header keeps one height (HM78 179):
+     contact us and about us as text, LOGIN outlined, Let's Talk the red button ---------- */
+  .site-header {
+    position: fixed; top: 0; left: 0; right: 0; z-index: 60;
+    border-bottom: 1px solid transparent;
+    transition: background-color .3s ease, border-color .3s ease;
+  }
+  .site-header.solid {
+    background: var(--header-bg); border-bottom-color: var(--line);
+    -webkit-backdrop-filter: saturate(140%) blur(12px); backdrop-filter: saturate(140%) blur(12px);
+  }
+  .site-header .util {
+    display: flex; justify-content: flex-end; align-items: center; gap: 6px;
+    height: 40px; padding: 0 48px; font-size: 14px; font-weight: 500; line-height: 1.25;
+  }
+  .site-header .util a {
+    display: inline-flex; align-items: center; gap: 6px; padding: 6px 12px; border: 1px solid transparent; border-radius: 999px;
+    color: var(--fg); text-decoration: none; white-space: nowrap;
+    transition: color .2s ease, background-color .2s ease, border-color .2s ease;
+  }
+  .site-header .util a:hover { color: var(--accent); background: var(--accent-soft); }
+  .site-header .util .login { border-color: var(--line-strong); font-weight: 600; letter-spacing: .04em; }
+  .site-header .util .login:hover { border-color: var(--accent); }
+  .site-header .util .talk {
+    margin-left: 4px; padding-inline: 16px; background: var(--action); color: var(--on-action); font-weight: 600; text-shadow: none;
+    box-shadow: 0 8px 20px -10px color-mix(in srgb, var(--red) 80%, transparent);
+  }
+  .site-header .util .talk:hover { background: var(--action-hover); color: var(--on-action); }
+  .site-header .util .talk svg { width: 13px; height: 13px; }
+  .site-header .bar {
+    display: flex; align-items: center; justify-content: space-between; gap: 24px; height: 64px; padding: 0 48px;
+  }
+  .site-header .logo { width: clamp(156px, 10.5vw, 200px); }
+  .site-header .nav > ul { gap: 0; }
+  .site-header .nav .top {
+    font-size: clamp(13px, .36vw + 8.4px, 15px); padding: 9px clamp(7px, .55vw, 12px);
+  }
+  .site-header .nav .top svg { width: 13px; height: 13px; }
+  .site-header .nav .sub { min-width: 240px; }
+  .site-header .nav .current > .top::after { left: clamp(7px, .55vw, 12px); right: clamp(7px, .55vw, 12px); }
+  @media (max-width: 1279px) {
+    .site-header .menu-btn { display: inline-grid; place-items: center; }
+    .site-header .nav {
+      position: absolute; top: 100%; left: 0; right: 0; max-height: calc(100vh - var(--header-h)); overflow: auto;
+      background: var(--bg); border-bottom: 1px solid var(--line); display: none;
+    }
+    .site-header .nav.open { display: block; }
+    .site-header .nav > ul { flex-direction: column; padding: 8px 24px 20px; }
+    .site-header .nav .top { padding: 14px 4px; font-size: 1.05rem; width: 100%; }
+    .site-header .nav .top svg { display: none; }
+    .site-header .nav .current > .top::after { display: none; }
+    .site-header .nav .sub {
+      position: static; opacity: 1; visibility: visible; transform: none; min-width: 0;
+      padding: 0 0 10px 12px; border: 0; border-left: 1px solid var(--line); border-radius: 0; background: none; box-shadow: none; margin-left: 4px;
+    }
+    .site-header .nav .sub::before { display: none; }
+  }
+  @media (max-width: 640px) {
+    .site-header .util, .site-header .bar { padding: 0 16px; }
+    .site-header .util { gap: 0; font-size: 13px; }
+    .site-header .util a { padding: 5px 8px; }
+    .site-header .util .talk { padding-inline: 12px; }
+  }
+  @media (max-width: 360px) {
+    .site-header .util { font-size: 12px; }
+    .site-header .util a { padding-inline: 6px; }
+    .site-header .util .talk { padding-inline: 10px; }
+    .site-header .util .talk svg { display: none; }
+  }
+  /* Over a dark picture: its colours are in tokens.css */
+  [data-header="over-dark"] .site-header:not(.solid) .logo img.on-dark { display: block; }
+  [data-header="over-dark"] .site-header:not(.solid) .logo img.on-light { display: none; }
+  [data-header="over-dark"] .site-header:not(.solid) .util a:not(.talk) { text-shadow: 0 1px 8px rgba(0, 0, 0, .5); }
+  [data-header="over-dark"] .site-header:not(.solid) .nav .top { text-shadow: 0 1px 10px rgba(0, 0, 0, .55); }
+}

@@ -5,13 +5,13 @@
 PageSpeed Insights 90 or above in all four categories on mobile, for every page.
 
 **Read `BUILD-GUIDE.md` first.** It says where every value comes from, when a page is done, and why the code is shaped
-the way it is.
+the way it is. **`BUILDING-A-PAGE.md`** is the steps and the rules for each page.
 
 ## Pages
 
 | Address | State |
 |---|---|
-| `/customs-broker/` | Pass one, 30 Nov 2026: ported from the mock-up at `6bea5f3`; not yet measured on staging |
+| `/customs-broker/` | Built from shared components, matching the mock-up at `25f864a`; its options wait on SFI. Not pushed yet |
 
 Every other link goes to the live sfi.ca until its page is built here (`src/data/site.ts`).
 
@@ -34,14 +34,16 @@ node C:\dev\HM\sfi-public-site\tools\lighthouse.mjs http://127.0.0.1:5199 3 /cus
 
 ```
 src/layouts/BaseLayout.astro   the <head> and the pieces every page shares
-src/components/site/           header, footer, icon sprite, the SFI mark, the closing band's arcs
+src/components/                the shared pieces, each with its styles beside it
 src/pages/                     one folder per address
-src/scenes/                    the pictures: the shared kit (site.js) and each page's own
-src/styles/                    global.css (fonts, tokens, shared styles) and each page's own
+src/content/                   the words and photos, which SFI edits in CloudCannon
+src/scenes/                    the pictures' movement: the shared kit (site.js) and each page's own
+src/styles/                    site-wide styles, and each page's own in pages/
 src/data/                      the site's settings (site.ts) and each page's pre-placed city lights
 src/assets/                    images and fonts the build optimises and versions
 public/                        SFI's icon, _headers, robots.txt — copied as they are
-tools/                         serving and measuring, pre-placing city lights, porting a page from its mock-up
+tools/                         checking the rules, serving and measuring, pre-placing city lights
+cloudcannon.config.yml         what editors see in CloudCannon
 ```
 
 ## Deploying

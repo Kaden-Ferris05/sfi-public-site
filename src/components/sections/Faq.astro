@@ -1,0 +1,33 @@
+---
+// Faq.astro — a whole section of questions that open and close, the first one open.
+//   words, prop  { heading, questions: [{ question, answer }] }, and where they are in the content file
+//   number       its section number
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+import Section from '../ui/Section.astro';
+import SectionHeading from '../ui/SectionHeading.astro';
+import Text from '../ui/Text.astro';
+import './Faq.css';
+
+interface Props {
+  words: { heading: string; questions: { question: string; answer: string }[] };
+  number: string;
+  id?: string;
+  prop?: string;
+  look?: 'band' | 'dots';
+}
+const { words, number, id = 'faq', prop = 'faq', look = 'dots' } = Astro.props;
+---
+<Section id={id} look={look} wrap="cols faq">
+  <div class="side" data-reveal="stagger">
+    <SectionHeading section={id} number={number} prop={prop} words={words} />
+  </div>
+  <div class="qa" data-reveal="stagger" data-editable="array" data-prop={`${prop}.questions`}>
+    {words.questions.map((item, i) => (
+      <Card as="details" open={i === 0} data-editable="array-item">
+        <summary><h3><Text as="strong" prop="question" text={item.question} /></h3><span class="pm" aria-hidden="true"><Icon name="plus" /></span></summary>
+        <Text as="div" class="ans" prop="answer" text={item.answer} />
+      </Card>
+    ))}
+  </div>
+</Section>

@@ -1,0 +1,21 @@
+---
+// Text.astro — words an editor can change in CloudCannon. Every heading and paragraph on a page goes through this.
+//   prop  where the words are in the page's content file, e.g. "why.lede" (inside a list's item: just "text")
+//   text  the words themselves
+//   as    the tag: p (the default), h1, h2, h3, span, b, div …
+//   kind  "plain" — one line, no bold or links · "rich" — one paragraph, with them · "block" — several paragraphs.
+//         Left out, a p is rich, a div is block and anything else is plain.
+import { html } from '../../data/content';
+
+interface Props {
+  prop: string;
+  text: string;
+  as?: string;
+  kind?: 'plain' | 'rich' | 'block';
+  [attribute: string]: unknown;
+}
+const { prop, text, as: Tag = 'p', kind = Tag === 'p' ? 'rich' : Tag === 'div' ? 'block' : 'plain', ...rest } = Astro.props as any;
+---
+{kind === 'plain'
+  ? <Tag data-editable="text" data-prop={prop} {...rest}>{text}</Tag>
+  : <Tag data-editable="text" data-type={kind === 'block' ? 'block' : 'text'} data-prop={prop} {...rest} set:html={html(text)} />}

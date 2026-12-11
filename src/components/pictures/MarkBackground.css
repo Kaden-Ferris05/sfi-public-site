@@ -1,0 +1,22 @@
+/* MarkBackground.css — COMPONENT. The SFI mark, large and in outline, behind a lighter band. Its four strokes draw themselves in, then a
+   light runs along each arrow to its point, every eight seconds. Each page places it (left, right, top, bottom, --mk-h). */
+
+@layer component {
+  .mark-bg { position: absolute; inset: 0; overflow: hidden; pointer-events: none; }
+  .mark-bg + .wrap { position: relative; z-index: 1; }
+  .mark-bg .mk {
+    --mk-h: 600px; --mk-sw: .22; --mk-fill: .035; --mk-line: .28; --mk-light: .34;
+    position: absolute; display: block; height: var(--mk-h); width: calc(var(--mk-h) * .795); overflow: visible; color: var(--accent);
+  }
+  :root[data-theme="light"] .mark-bg .mk { --mk-fill: .04; --mk-line: .22; --mk-light: .26; }
+  .mark-bg .mk-o { fill-opacity: var(--mk-fill); stroke-opacity: var(--mk-line); stroke-width: var(--mk-sw); }
+  .mark-bg .mk-l { opacity: var(--mk-light); }
+  .mark-bg .mk-glow { filter: drop-shadow(0 0 10px var(--hub-glow)); }
+  .js:not(.reduce) .mark-bg .mk-o {
+    stroke-dasharray: 1 1; stroke-dashoffset: 1; fill-opacity: 0;
+    transition: stroke-dashoffset 1.8s cubic-bezier(.45, .05, .25, 1), fill-opacity 1s ease 1.2s;
+  }
+  .js:not(.reduce) .mark-bg .mk-in { transition-delay: .35s, 1.55s; }
+  .js:not(.reduce) .mark-bg .mk.in .mk-o { stroke-dashoffset: 0; fill-opacity: var(--mk-fill); }
+  .js:not(.reduce) .mark-bg .mk.in .mk-l { animation: mk-run 8s linear infinite; animation-delay: calc(2.2s + var(--k, 0s)); }
+}

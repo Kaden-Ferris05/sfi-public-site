@@ -1,397 +1,152 @@
 ---
-// /customs-broker/ — ported from the mock-up page, `sfi-prototype-public` at `6bea5f3`.
-// Head strings: sfi.ca's live /customs-broker/, read 2026-11-30 ~12:50 AEST (BUILD-GUIDE §2). sfi.ca serves no structured
-// data on this page today (it carried FAQPage on 26 Nov, which the mock-up kept); production follows today's sfi.ca.
-// Differences from the mock-up: the breadcrumb and the hero's text no longer fade in (§8); lang is sfi.ca's en-US.
-import BaseLayout from '../../layouts/BaseLayout.astro';
-import MarkBackground from '../../components/site/MarkBackground.astro';
-import ClosingArcs from '../../components/site/ClosingArcs.astro';
+// /customs-broker/. Its words are in src/content/pages/customs-broker.md, where SFI's editors change them in CloudCannon.
+// How a page is put together: BUILDING-A-PAGE.md.
+import { getEntry } from 'astro:content';
+import { href } from '../../data/content';
 import { link } from '../../data/site';
-import L from '../../data/lights/customs-broker.json';
-import { Picture } from 'astro:assets';
-import badgeCtpat from '../../assets/images/badges/badge-ctpat.jpg';
-import badgeNcbfaa from '../../assets/images/badges/badge-ncbfaa.jpg';
-import badgeCscb from '../../assets/images/badges/badge-cscb.jpg';
-import '../../styles/pages/customs-broker.css';
 
-const head = {
-  title: 'International Customs Broker | Strader-Ferris International',
-  description: "Trusted Canada and US customs broker with over 70 years of experience, simplifying cross-border logistics for your business. Let's talk!",
-  canonical: 'https://sfi.ca/customs-broker/',
-  robots: 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1',
-  og: {
-    'og:locale': 'en_US',
-    'og:type': 'website',
-    'og:title': 'International Customs Broker | Strader-Ferris International',
-    'og:description': "Trusted Canada and US customs broker with over 70 years of experience, simplifying cross-border logistics for your business. Let's talk!",
-    'og:url': 'https://sfi.ca/customs-broker/',
-    'og:site_name': 'Strader-Ferris International',
-    'og:image': 'https://sfi.ca/icons/sfi-icon.png',
-    'og:image:secure_url': 'https://sfi.ca/icons/sfi-icon.png',
-    'og:image:width': '312',
-    'og:image:height': '401',
-    'og:image:alt': 'blue logo favicon SFI',
-    'twitter:card': 'summary',
-    'twitter:title': 'International Customs Broker | Strader-Ferris International',
-    'twitter:description': "Trusted Canada and US customs broker with over 70 years of experience, simplifying cross-border logistics for your business. Let's talk!",
-  },
-};
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import TrustBadges from '../../components/sections/TrustBadges.astro';
+import TickPanel from '../../components/sections/TickPanel.astro';
+import StopCards from '../../components/sections/StopCards.astro';
+import Notice from '../../components/sections/Notice.astro';
+import ClosingBand from '../../components/sections/ClosingBand.astro';
+import Faq from '../../components/sections/Faq.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import SectionNumber from '../../components/ui/SectionNumber.astro';
+import Button from '../../components/ui/Button.astro';
+import Card from '../../components/ui/Card.astro';
+import Icon from '../../components/ui/Icon.astro';
+import Photo from '../../components/ui/Photo.astro';
+import Text from '../../components/ui/Text.astro';
+import MarkBackground from '../../components/pictures/MarkBackground.astro';
+import RouteBand from '../../components/pictures/RouteBand.astro';
+import BorderMap from '../../components/pictures/customs-broker/BorderMap.astro';
+import SystemsFlow from '../../components/pictures/customs-broker/SystemsFlow.astro';
+import IndustriesMap from '../../components/pictures/customs-broker/IndustriesMap.astro';
+import StopMap from '../../components/pictures/customs-broker/StopMap.astro';
+
+import '../../styles/pages/customs-broker.css';   // always the last import
+
+const { data: page } = (await getEntry('customs-broker', 'customs-broker'))!;
 ---
-<BaseLayout {...head}>
+<BaseLayout address="/customs-broker/" seo={page.seo}>
 <main id="main">
 
-<!-- ============ Hero: the intro set large ============ -->
-<section class="page-hero" aria-labelledby="h-difference">
-  <div class="wrap">
-    <nav class="crumbs mono" aria-label="breadcrumb">
-      <ol itemscope itemtype="https://schema.org/BreadcrumbList">
-        <li itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><a itemscope itemtype="https://schema.org/WebPage" itemprop="item" itemid="https://sfi.ca" href={link('/')}><span itemprop="name">Home</span></a><meta itemprop="position" content="1"></li>
-        <li aria-current="page" itemprop="itemListElement" itemscope itemtype="https://schema.org/ListItem"><span itemprop="name">Customs</span><meta itemprop="position" content="2"></li>
-      </ol>
-    </nav>
-    <div class="hero-grid">
-      <div>
-        <h1>SFI: International Customs Broker for Canada and U.S. Trade</h1>
-        <h2 id="h-difference">Expect a Difference.</h2>
-        <div class="intro">
-          <p>Navigating international trade demands accuracy. That’s because it concerns regulatory awareness, coordination across transportation, warehousing, and compliance. As an international customs broker, Strader-Ferris International supports importers and exporters moving goods between Canada and the United States with licensed brokerage services backed by integrated logistics and technology.</p>
-          <p>Providing customs brokerage on both sides of the border means we help businesses reduce delays, avoid compliance risks, and, most importantly, keep shipments moving as planned. Our solutions include warehousing and trade compliance, alongside logistics for cross-border shipments.</p>
-        </div>
-        <p class="pair">
-          <a class="btn btn-line" href={link('/customs-broker/canada-customs-brokerage/')}>Canada Customs <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-          <a class="btn btn-line" href={link('/customs-broker/us-customs-brokerage/')}>US Customs <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-        </p>
-      </div>
+<PageHero trail={[{ name: 'Customs' }]} words={page.hero}>
+  <BorderMap />
+</PageHero>
 
-      <!-- v2: the border crossing as a small night map of the real one — the St. Lawrence, the border, the
-           Ogdensburg–Prescott bridge, SFI's two warehouse towns. Trucks come in to each, cross the bridge each way
-           ("customs cleared" flashes as each crosses the border), then go out. v3: then a slow loop — lights along the roads,
-           a ring at each town as one arrives, and a truck across the bridge each way in turn. Decoration only. -->
-      <div class="crossing" data-scene="hero" aria-hidden="true">
-        <svg class="v2s" viewBox="0 0 600 600" preserveAspectRatio="xMidYMid slice" style="--cw:2.2;--gw:5.2;--hw:13" data-tip="10">
-          <path class="river" d="M0,372 C200,300 380,250 600,132 L600,208 C380,326 200,376 0,448 Z"/>
-          <path class="bank" d="M0,372 C200,300 380,250 600,132"/>
-          <path class="bank" d="M0,448 C200,376 380,326 600,208"/>
-          <path class="border" d="M0,410 C200,338 380,288 600,170"/>
-          <g class="lights" data-baked set:html={L.hero[0]} data-spots="318,226,50,150;300,382,52,150;92,250,24,34;160,112,20,24;540,64,24,30;430,522,24,28;90,520,24,28;522,334,20,20;470,240,12,10"></g>
-          <path class="bridge" d="M416.5,190.3 L466.5,303.7"/>
-          <path class="deck" d="M416.5,190.3 L466.5,303.7"/>
-          <g class="veins">
-            <path class="vein" d="M318,232 c-12,-6 -26,-4 -40,-14"/>
-            <path class="vein" d="M318,232 c-4,-14 -14,-22 -14,-40"/>
-            <path class="vein" d="M318,232 c12,-10 18,-24 34,-30"/>
-            <path class="vein" d="M318,232 c-16,8 -30,8 -46,4"/>
-            <path class="vein" d="M318,232 c6,-16 18,-30 16,-48"/>
-            <path class="vein" d="M300,372 c-14,8 -24,22 -40,26"/>
-            <path class="vein" d="M300,372 c-2,16 -10,30 -6,48"/>
-            <path class="vein" d="M300,372 c14,12 22,28 40,34"/>
-            <path class="vein" d="M300,372 c18,0 32,8 48,4"/>
-            <path class="vein" d="M300,372 c-18,-2 -30,4 -46,0"/>
-          </g>
-          <path class="rt" data-r="ca1" d="M226,0 C236,78 290,170 318,232"/>
-          <path class="rt" data-r="ca2" d="M0,236 C90,226 210,250 318,232"/>
-          <path class="rt" data-r="us1" d="M250,600 C262,520 286,440 300,372"/>
-          <path class="rt" data-r="us2" d="M600,470 C500,452 390,420 300,372"/>
-          <path class="rt" data-r="po" d="M318,232 C346,228 372,210 391.2,201 Q413.3,191.7 423,213.7 L453.6,283.1 Q463.3,305.1 441.1,314.2 C400,330 350,362 300,372"/>
-          <path class="rt" data-r="op" d="M300,372 C350,364 410,330 447.5,311.4 Q469.7,302.3 460,280.3 L429.4,210.9 Q419.7,188.9 397.6,198.3 C370,210 344,226 318,232"/>
-          <path class="rt" data-r="ca3" d="M318,232 C360,170 470,90 600,52"/>
-          <path class="rt" data-r="ca4" d="M318,232 C300,168 256,84 250,0"/>
-          <path class="rt" data-r="us3" d="M300,372 C360,440 470,520 560,600"/>
-          <path class="rt" data-r="us4" d="M300,372 C220,410 110,452 0,480"/>
-          <g class="hub" data-h="pre" data-x="318" data-y="232" data-s="1.35"></g>
-          <g class="hub" data-h="ogd" data-x="300" data-y="372" data-s="1.35"></g>
-          <g class="ok" data-x="441.5" data-y="247" data-s="1.2"></g>
-          <text class="lbl" x="288" y="272" text-anchor="end">PRESCOTT</text>
-          <text class="lbl" x="284" y="361" text-anchor="end">OGDENSBURG</text>
-          <text class="region" x="40" y="60">CA</text>
-          <text class="region" x="536" y="560">US</text>
-          <g class="clear"><rect x="272" y="236" width="158" height="21" rx="2"/><text x="281" y="250.5">✓ CUSTOMS CLEARED</text></g>
-        </svg>
-      </div>
+<TrustBadges words={page.trust} />
+
+<!-- 01 · Why choose SFI -->
+<Section id="why" look="band" wrap="cols why">
+  <div data-reveal="stagger">
+    <SectionHeading section="why" number="01" prop="why" words={page.why} />
+    <Text prop="why.text" text={page.why.text} />
+  </div>
+  <Photo photo={page.why.photo} prop="why.photo" sizes="(min-width: 1264px) 640px, (min-width: 980px) 52vw, 112vw" />
+  <div data-reveal="stagger">
+    <TickPanel intro={page.why.list_intro} introProp="why.list_intro" items={page.why.reasons} itemsProp="why.reasons">
+      <Text prop="why.after_list" text={page.why.after_list} />
+    </TickPanel>
+    <Button button={page.why.button} prop="why.button" />
+  </div>
+</Section>
+
+<!-- 02 · What a customs broker is -->
+<Section id="what" look="dots">
+  <SectionNumber number="02" data-reveal="fade" />
+  <div class="define" data-reveal="fade">
+    <div class="opening cols">
+      <SectionHeading section="what" prop="what" words={page.what} />
+    </div>
+    <div class="detail cols">
+      <StopCards cards={page.what.duties} prop="what.duties" />
+      <Text prop="what.text" text={page.what.text} />
+      <Text prop="what.text_2" text={page.what.text_2} />
     </div>
   </div>
+</Section>
 
-</section>
-
-<!-- The trust row is a band of its own, below the hero, so the hero's dot grid stops at the hero's edge -->
-<div class="trust" data-scene="trust">
-  <div class="wrap">
-    <div class="plates">
-      <span class="plate"><Picture src={badgeCtpat} formats={["avif", "webp"]} widths={[150, 200, 300, 400]} width={400} sizes="(min-width: 640px) 200px, 28vw" alt="CTPAT" /><i class="sheen" aria-hidden="true"></i></span>
-      <span class="plate"><Picture src={badgeNcbfaa} formats={["avif", "webp"]} widths={[150, 200, 300, 400]} width={400} sizes="(min-width: 640px) 200px, 28vw" alt="NCBFAA" /><i class="sheen" aria-hidden="true"></i></span>
-      <span class="plate"><Picture src={badgeCscb} formats={["avif", "webp"]} widths={[150, 200, 300, 400]} width={400} sizes="(min-width: 640px) 200px, 28vw" alt="" /><i class="sheen" aria-hidden="true"></i></span>
-    </div>
-    <p data-reveal="fade">SFI is a proud participant in U.S. Customs and Border Protection’s CTPAT (Customs-Trade Partnership against Terrorism) as well as Canada Border Services Agency’s PIP (Partners in Protection) programs. We encourage all traders to take part. We can help you apply today!</p>
+<!-- 03 · Services -->
+<Section id="services" look="band" wrap="services">
+  <SectionHeading section="services" number="03" prop="services" words={page.services} split />
+  <RouteBand />
+  <div class="cards" data-reveal="stagger" data-editable="array" data-prop="services.cards">
+    {page.services.cards.map((card, i) => (
+      <Card as="article" class:list={['card', { wide: i === 0 }]} data-editable="array-item">
+        <div class="top"><Icon name={card.icon} tile /><span class="num mono" aria-hidden="true">03.{i + 1}</span></div>
+        <Text as="h3" prop="heading" text={card.heading} />
+        <Text prop="text" text={card.text} />
+        {card.links.length > 0 && (
+          <ul class="links" data-editable="array" data-prop="links">
+            {card.links.map((item) => (
+              <li data-editable="array-item"><a href={href(item.link)}><Text as="span" prop="label" text={item.label} /> <Icon name="arrow" /></a></li>
+            ))}
+          </ul>
+        )}
+      </Card>
+    ))}
   </div>
-</div>
+</Section>
 
-<!-- ============ 01 — reasons as ticks ============ -->
-<section class="section band" id="why" aria-labelledby="h-why">
-  <MarkBackground />
-  <div class="wrap why">
-    <div data-reveal="stagger">
-      <p class="idx mono" aria-hidden="true">01</p>
-      <h2 id="h-why">Why Choose SFI as Your International Customs Broker?</h2>
-      <p class="lede">Choosing an international customs broker affects more than clearance speed. It influences cost control, regulatory exposure, and the reliability with which goods move through the supply chain.</p>
-      <p>SFI operates as an integrated customs and logistics provider rather than a standalone brokerage. Customs clearance is coordinated with transportation, warehousing, and compliance oversight, reducing handoffs and improving accountability throughout the process.</p>
-    </div>
-    <div data-reveal="stagger">
-      <div class="reasons c3">
-        <p>Key reasons businesses choose SFI include:</p>
-        <ul class="ticks" data-rail>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Licensed Canadian and U.S. customs brokerage expertise</span></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>In-house transportation and warehousing capabilities</span></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Practical experience supporting recurring cross-border trade</span></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>A compliance-first approach grounded in regulatory knowledge</span></li>
-          <li><svg aria-hidden="true"><use href="#i-tick"/></svg><span>Long-term partnerships built on visibility and consistency</span></li>
-        </ul>
-        <p class="after-list">This structure enables our team to operate as part of a broader trade operation rather than as a disconnected administrative step.</p>
-      </div>
-      <a class="btn btn-action" href={link('/contact/')}>Talk to an International Customs Broker <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-    </div>
+<!-- 04 · Systems -->
+<Section id="systems" look="dots" wrap="cols systems">
+  <div data-reveal="stagger">
+    <SectionHeading section="systems" number="04" prop="systems" words={page.systems} />
+    <Text prop="systems.text" text={page.systems.text} />
+    <Text prop="systems.text_2" text={page.systems.text_2} />
   </div>
-</section>
+  <SystemsFlow />
+</Section>
 
-<!-- ============ 02 — the definition panel ============ -->
-<section class="section grid" id="what" aria-labelledby="h-what">
-  <div class="wrap">
-    <p class="idx mono" aria-hidden="true" data-reveal="fade">02</p>
-    <div class="define" data-reveal="fade">
-      <div>
-        <h2 id="h-what">What is an International Customs Broker?</h2>
-        <p class="lede">An international customs broker is a licensed professional or firm authorized to act on behalf of importers and exporters when goods cross international borders. Responsibilities include:</p>
-      </div>
-      <div>
-        <!-- v4: the four duties as stops on one rail, in order, ending in a "cleared" tick. The script draws it from the
-             cards' own places — across their tops on wide screens, down their left on narrow ones. Decoration only. -->
-        <div class="dutyrail" data-scene="duties">
-        <svg class="v2s rail" aria-hidden="true" focusable="false" style="--cw:1.8;--gw:4.4;--hw:11" data-tip="7"></svg>
-        <ul class="duties" data-reveal="stagger">
-          <li class="c3"><span class="ic" aria-hidden="true"><svg><use href="#i-doc"/></svg></span><span>Preparing and submitting customs documentation</span></li>
-          <li class="c3"><span class="ic" aria-hidden="true"><svg><use href="#i-tag"/></svg></span><span>Classifying goods correctly</span></li>
-          <li class="c3"><span class="ic" aria-hidden="true"><svg><use href="#i-calc"/></svg></span><span>Calculating duties and taxes</span></li>
-          <li class="c3"><span class="ic" aria-hidden="true"><svg><use href="#i-shield"/></svg></span><span>Ensuring shipments comply with all applicable regulations</span></li>
-        </ul>
-        </div>
-        <p>International brokerage differs from domestic brokerage because it involves multiple regulatory frameworks, border systems, and trade programs. In Canada-United States trade, this includes managing documentation accuracy, timing requirements, and compliance expectations on both sides of the border.</p>
-        <p>Businesses that ship internationally benefit from working SFI because we are a broker that understands how customs requirements connect to shipping documents, valuation rules, and duty thresholds.</p>
-      </div>
-    </div>
+<!-- 05 · Who we support -->
+<Section id="who" look="band">
+  <MarkBackground slot="behind" />
+  <div class="who-head" data-reveal="stagger">
+    <SectionHeading section="who" number="05" prop="who" words={page.who} />
   </div>
-</section>
+  <ul class="trio" data-reveal="stagger" data-editable="array" data-prop="who.audiences">
+    {page.who.audiences.map((audience) => (
+      <Card as="li" data-editable="array-item">
+        <Photo photo={audience.photo} prop="photo" widths={[400, 600, 800, 1200]} sizes="(min-width: 1264px) 390px, (min-width: 900px) 33vw, 100vw" />
+        <Text as="b" prop="name" text={audience.name} /> <Text as="span" kind="rich" prop="text" text={audience.text} />
+      </Card>
+    ))}
+  </ul>
+</Section>
 
-<!-- ============ 03 — services as cards ============ -->
-<section class="section band" id="services" aria-labelledby="h-services">
-  <div class="wrap">
-    <div class="svc-head" data-reveal="stagger">
-      <div>
-        <p class="idx mono" aria-hidden="true">03</p>
-        <h2 id="h-services">Our International Customs Brokerage Services</h2>
-      </div>
-      <p class="lede">SFI’s international customs brokerage services are designed to support businesses at all stages of cross-border trade while remaining closely integrated with logistics and distribution.</p>
-    </div>
-    <!-- v4: the homepage's "Since 1953" route, drawn the fly-over's way, two lights running along it. The script draws
-         it to this box's width. Decoration only. -->
-    <div class="svc-route" data-scene="band" aria-hidden="true"><svg class="v2s" focusable="false" style="--cw:1.8;--gw:4.6;--hw:12" data-tip="8"></svg></div>
-    <div class="cards" data-reveal="stagger">
-      <article class="card c3 lift wide">
-        <div class="top"><span class="ic" aria-hidden="true"><svg><use href="#i-swap"/></svg></span><span class="num mono" aria-hidden="true">03.1</span></div>
-        <h3>Canadian and U.S. Customs Brokerage</h3>
-        <p>Licensed brokerage services support imports and exports into both Canada and the United States, including tariff classification, valuation, documentation, and clearance coordination.</p>
-        <ul class="links">
-          <li><a href={link('/customs-broker/us-customs-brokerage/')}>US Customs Brokerage <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-          <li><a href={link('/customs-broker/canada-customs-brokerage/')}>Canada Customs Brokerage <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></li>
-        </ul>
-      </article>
-      <article class="card c3 lift">
-        <div class="top"><span class="ic" aria-hidden="true"><svg><use href="#i-truck"/></svg></span><span class="num mono" aria-hidden="true">03.2</span></div>
-        <h3>Cross-Border Freight and Trucking</h3>
-        <p>Customs clearance is aligned with SFI’s <a href={link('/logistics/')}>cross-border logistics services</a> to reduce border delays and improve shipment predictability. Transportation planning accounts for customs timelines rather than treating clearance as a separate event.</p>
-      </article>
-      <article class="card c3 lift">
-        <div class="top"><span class="ic" aria-hidden="true"><svg><use href="#i-store"/></svg></span><span class="num mono" aria-hidden="true">03.3</span></div>
-        <h3>Warehousing and Distribution</h3>
-        <p>Strategically located facilities support bonded storage, consolidation, and distribution as part of a coordinated customs strategy. SFI’s <a href={link('/warehousing/')}>warehousing services</a> allow inventory and customs decisions to be managed together.</p>
-      </article>
-      <article class="card c3 lift">
-        <div class="top"><span class="ic" aria-hidden="true"><svg><use href="#i-compass"/></svg></span><span class="num mono" aria-hidden="true">03.4</span></div>
-        <h3>Trade Compliance and Consulting</h3>
-        <p>Ongoing compliance support includes classification guidance, regulatory interpretation, and risk mitigation for businesses managing repeat or high-value shipments.</p>
-      </article>
-      <article class="card c3 lift">
-        <div class="top"><span class="ic" aria-hidden="true"><svg><use href="#i-chip"/></svg></span><span class="num mono" aria-hidden="true">03.5</span></div>
-        <h3>Technology for Automated Customs Clearance</h3>
-        <p>Customs processes are supported by systems that improve data accuracy and reduce manual intervention, integrated through SFI’s <a href={link('/integrations/')}>technology integrations</a>.</p>
-      </article>
-    </div>
+<!-- 06 · Industries. The sentence's links are locked: the map's eight lights match them, one for one. -->
+<Section id="industries" look="dots" wrap="cols industries">
+  <div data-reveal="stagger">
+    <SectionHeading section="industries" number="06" prop="industries" words={page.industries} />
+    <Text prop="industries.text" text={page.industries.text} />
+    <IndustriesMap />
   </div>
-</section>
+  <div data-reveal="stagger">
+    <p class="chips">Industries supported include <a href={link('/industries/apparel-and-footwear/')}>apparel and footwear</a>, <a href={link('/industries/automotive/')}>automotive</a>, <a href={link('/industries/building-materials/')}>building materials</a>, <a href={link('/industries/consumer-goods/')}>consumer goods</a>, <a href={link('/industries/electronics/')}>electronics</a>, <a href={link('/industries/health-and-beauty/')}>health and beauty</a>, <a href={link('/industries/industrial-equipment/')}>industrial equipment</a>, and <a href={link('/industries/pharmaceutical/')}>pharmaceutical</a>, among others.</p>
+    <Text prop="industries.text_2" text={page.industries.text_2} />
+  </div>
+</Section>
 
-<!-- ============ 04 — systems: the data flow ============ -->
-<section class="section grid" id="systems" aria-labelledby="h-systems">
-  <div class="wrap systems">
-    <div data-reveal="stagger">
-      <p class="idx mono" aria-hidden="true">04</p>
-      <h2 id="h-systems">Systems that Simplify Customs Clearance</h2>
-      <p class="lede">Technology plays a central role in modern customs brokerage when it is paired with experienced oversight. SFI uses systems that support visibility, consistency, and compliance across customs and logistics operations.</p>
-      <p>Key technology capabilities include automated document generation, real-time shipment visibility, and compliance monitoring that supports audit readiness. Systems integrate with Canadian and U.S. border programs, including ACROSS, PARS, and RMD, allowing data to flow efficiently between customs, transportation, and warehousing functions.</p>
-      <p>These tools complement human expertise by reducing errors, improving timing, and providing clearer insight into shipment status throughout the clearance process.</p>
-    </div>
-    <!-- The paragraph's own flow: border programs → SFI's systems → customs, transportation, warehousing.
-         v2: wires drawn as travel paths; data travels in from each programme, SFI's hub pulses, and travels out to the
-         three functions, each lighting as it arrives. v3: then the data keeps flowing, in and out. Decoration only. -->
-    <div class="flow mapbox" data-scene="systems" aria-hidden="true">
-      <svg class="v2s" viewBox="0 0 520 340" style="--cw:1.8;--gw:4.4;--hw:11" data-tip="7">
-        <path class="rt" data-from="c1" data-to="sfi" data-dur="900" data-comet="900" d="M128,70 C190,70 200,170 226,170"/>
-        <path class="rt" data-from="c2" data-to="sfi" data-d="140" data-dur="900" data-comet="900" d="M128,170 L226,170"/>
-        <path class="rt" data-from="c3" data-to="sfi" data-d="280" data-dur="900" data-comet="900" d="M128,270 C190,270 200,170 226,170"/>
-        <path class="rt" data-from="sfi" data-to="e1" data-d="1500" data-dur="900" data-comet="1000" d="M294,170 C320,170 330,70 384,70"/>
-        <path class="rt" data-from="sfi" data-to="e2" data-d="1640" data-dur="900" data-comet="1000" d="M294,170 L384,170"/>
-        <path class="rt" data-from="sfi" data-to="e3" data-d="1780" data-dur="900" data-comet="1000" d="M294,170 C320,170 330,270 384,270"/>
-        <g class="chip hub" data-h="c1"><rect x="18" y="50" width="110" height="40" rx="20"/><text x="73" y="75" text-anchor="middle">ACROSS</text></g>
-        <g class="chip hub" data-h="c2"><rect x="18" y="150" width="110" height="40" rx="20"/><text x="73" y="175" text-anchor="middle">PARS</text></g>
-        <g class="chip hub" data-h="c3"><rect x="18" y="250" width="110" height="40" rx="20"/><text x="73" y="275" text-anchor="middle">RMD</text></g>
-        <g class="sfi hub" data-h="sfi" data-x="260" data-y="170" data-pr="46"><circle class="h-glow" cx="260" cy="170" r="74"/><circle class="ring2" cx="260" cy="170" r="54"/><circle class="h-ring" cx="260" cy="170" r="42"/><circle class="core" cx="260" cy="170" r="34"/><svg class="mk mk-solid" x="241.6" y="146.9" width="36.8" height="46.2" viewBox="4 0 86.2 108.4"><use class="mk-o" href="#mk-a"/><use class="mk-o" href="#mk-b"/><use class="mk-o" href="#mk-c"/><use class="mk-o" href="#mk-d"/><g clip-path="url(#mk-clip)"><use class="mk-l" href="#mk-la"/><use class="mk-l" href="#mk-ld" style="--k:.12s"/><use class="mk-l" href="#mk-lb" style="--k:2s"/><use class="mk-l" href="#mk-lc" style="--k:2.12s"/></g></svg></g>
-        <g class="end hub" data-h="e1" data-x="390" data-y="70"><circle class="h-glow" cx="390" cy="70" r="15"/><circle class="h-ring" cx="390" cy="70" r="8"/><circle class="h-dot" cx="390" cy="70" r="5"/><text x="406" y="75">customs</text></g>
-        <g class="end hub" data-h="e2" data-x="390" data-y="170"><circle class="h-glow" cx="390" cy="170" r="15"/><circle class="h-ring" cx="390" cy="170" r="8"/><circle class="h-dot" cx="390" cy="170" r="5"/><text x="406" y="175">transportation</text></g>
-        <g class="end hub" data-h="e3" data-x="390" data-y="270"><circle class="h-glow" cx="390" cy="270" r="15"/><circle class="h-ring" cx="390" cy="270" r="8"/><circle class="h-dot" cx="390" cy="270" r="5"/><text x="406" y="275">warehousing</text></g>
-      </svg>
-    </div>
-  </div>
-</section>
+<!-- 07 · Section 321 -->
+<Section id="section-321" look="dots" joined>
+  <Notice>
+    <StopMap slot="picture" />
+    <SectionHeading section="section-321" number="07" prop="notice" words={page.notice} />
+    <Text prop="notice.text" text={page.notice.text} />
+    <Text prop="notice.text_2" text={page.notice.text_2} />
+  </Notice>
+</Section>
 
-<!-- ============ 05 — who we support: the audience trio ============ -->
-<section class="section band" id="who" aria-labelledby="h-who">
-  <MarkBackground />
-  <div class="wrap">
-    <div class="who-head" data-reveal="stagger">
-      <p class="idx mono" aria-hidden="true">05</p>
-      <h2 id="h-who">Who We Support</h2>
-      <p class="lede">International customs brokerage requirements vary depending on shipping frequency, scale, and internal expertise. SFI supports a range of business profiles with services that adapt to operational complexity, including:</p>
-    </div>
-    <ul class="trio" data-reveal="stagger">
-      <li class="c3"><span class="ic net4" aria-hidden="true"><svg class="v2s" viewBox="0 0 40 40" focusable="false" style="--cw:1.3;--gw:3.6"><path class="rt-glow" d="M6,30 C15,30 22,11 34,10"/><path class="rt" d="M6,30 C15,30 22,11 34,10"/><circle class="nd" cx="6" cy="30" r="2.4"/><circle class="nd" cx="34" cy="10" r="2.4"/><circle class="pk" r="1.7"><animateMotion dur="2.6s" begin="0s" repeatCount="indefinite" path="M6,30 C15,30 22,11 34,10"/></circle></svg></span><b>Small Business Shippers</b> New to shipping? Would you benefit from clear guidance, accurate documentation, and support that reduces uncertainty during the customs process? SFI can help.</li>
-      <li class="c3"><span class="ic net4" aria-hidden="true"><svg class="v2s" viewBox="0 0 40 40" focusable="false" style="--cw:1.3;--gw:3.6"><path class="rt-glow" d="M8,20 C18,20 22,7 33,7"/><path class="rt-glow" d="M8,20 L34,20"/><path class="rt-glow" d="M8,20 C18,20 22,33 33,33"/><path class="rt" d="M8,20 C18,20 22,7 33,7"/><path class="rt" d="M8,20 L34,20"/><path class="rt" d="M8,20 C18,20 22,33 33,33"/><circle class="nd" cx="33" cy="7" r="2"/><circle class="nd" cx="34" cy="20" r="2"/><circle class="nd" cx="33" cy="33" r="2"/><circle class="nd hubc" cx="8" cy="20" r="3"/><circle class="pk" r="1.7"><animateMotion dur="2.2s" begin="0s" repeatCount="indefinite" path="M8,20 C18,20 22,7 33,7"/></circle><circle class="pk" r="1.7"><animateMotion dur="2.2s" begin="-0.7s" repeatCount="indefinite" path="M8,20 L34,20"/></circle><circle class="pk" r="1.7"><animateMotion dur="2.2s" begin="-1.5s" repeatCount="indefinite" path="M8,20 C18,20 22,33 33,33"/></circle></svg></span><b>Frequent Importers and Exporters</b> Businesses shipping regularly rely on consistent classification, predictable clearance timelines, and proactive compliance oversight that supports operational efficiency.</li>
-      <li class="c3"><span class="ic net4" aria-hidden="true"><svg class="v2s" viewBox="0 0 40 40" focusable="false" style="--cw:1.3;--gw:3.6"><path class="rt-glow" d="M3,20 L13,20 C21,20 25,4 35,4"/><path class="rt-glow" d="M3,20 L13,20 C21,20 26,12 36,12"/><path class="rt-glow" d="M3,20 L36,20"/><path class="rt-glow" d="M3,20 L13,20 C21,20 26,28 36,28"/><path class="rt-glow" d="M3,20 L13,20 C21,20 25,36 35,36"/><path class="rt" d="M3,20 L13,20 C21,20 25,4 35,4"/><path class="rt" d="M3,20 L13,20 C21,20 26,12 36,12"/><path class="rt" d="M3,20 L36,20"/><path class="rt" d="M3,20 L13,20 C21,20 26,28 36,28"/><path class="rt" d="M3,20 L13,20 C21,20 25,36 35,36"/><circle class="nd" cx="35" cy="4" r="1.7"/><circle class="nd" cx="36" cy="12" r="1.7"/><circle class="nd" cx="36" cy="20" r="1.7"/><circle class="nd" cx="36" cy="28" r="1.7"/><circle class="nd" cx="35" cy="36" r="1.7"/><circle class="nd" cx="3" cy="20" r="2"/><circle class="nd hubc" cx="13" cy="20" r="2.6"/><circle class="pk" r="1.7"><animateMotion dur="2.4s" begin="0s" repeatCount="indefinite" path="M3,20 L13,20 C21,20 25,4 35,4"/></circle><circle class="pk" r="1.7"><animateMotion dur="2.4s" begin="-0.5s" repeatCount="indefinite" path="M3,20 L13,20 C21,20 26,12 36,12"/></circle><circle class="pk" r="1.7"><animateMotion dur="2.4s" begin="-1s" repeatCount="indefinite" path="M3,20 L36,20"/></circle><circle class="pk" r="1.7"><animateMotion dur="2.4s" begin="-1.5s" repeatCount="indefinite" path="M3,20 L13,20 C21,20 26,28 36,28"/></circle><circle class="pk" r="1.7"><animateMotion dur="2.4s" begin="-2s" repeatCount="indefinite" path="M3,20 L13,20 C21,20 25,36 35,36"/></circle></svg></span><b>Enterprises with Cross-Border Supply Chains</b> Larger organizations with complex trade flows work with SFI to coordinate brokerage, transportation, warehousing, and compliance within a single integrated framework.</li>
-    </ul>
-  </div>
-</section>
+<!-- 08 · The closing message -->
+<ClosingBand id="talk" number="08" words={page.closing} />
 
-<!-- ============ 06 — industries: the sentence's links as chips ============ -->
-<section class="section grid" id="industries" aria-labelledby="h-industries">
-  <div class="wrap ind">
-    <div data-reveal="stagger">
-      <p class="idx mono" aria-hidden="true">06</p>
-      <h2 id="h-industries">Industries We Serve</h2>
-      <p>SFI supports international customs brokerage across a wide range of industries, each with distinct regulatory, documentation, and operational requirements. Experience across multiple sectors allows customs processes to be aligned with how goods are manufactured, sold, transported, and distributed.</p>
-      <!-- v4: v2's eight industries as destinations, smaller, under the text — one hub, eight routes in the sentence's
-           order; each pill's dot lights and pings as its route arrives, then one light keeps visiting the eight in turn.
-           Decoration only. -->
-      <div class="destmap mapbox" data-scene="industries" aria-hidden="true">
-        <svg class="v2s" viewBox="0 0 420 200" style="--cw:1.5;--gw:3.6;--hw:9" data-tip="7">
-          <g class="lights" data-baked set:html={L.industries[0]} data-spots="40,100,24,22;290,14,14,9;329,38,14,9;356,62,14,9;370,86,14,9;370,114,14,9;356,138,14,9;329,162,14,9;290,186,14,9"></g>
-          <path class="rt" data-from="h" data-to="d0" data-dur="1000" d="M40,100 C150,100 200,14 290,14"/>
-          <path class="rt" data-from="h" data-to="d1" data-d="150" data-dur="1000" d="M40,100 C150,100 239,38 329,38"/>
-          <path class="rt" data-from="h" data-to="d2" data-d="300" data-dur="1000" d="M40,100 C150,100 266,62 356,62"/>
-          <path class="rt" data-from="h" data-to="d3" data-d="450" data-dur="1000" d="M40,100 C150,100 280,86 370,86"/>
-          <path class="rt" data-from="h" data-to="d4" data-d="600" data-dur="1000" d="M40,100 C150,100 280,114 370,114"/>
-          <path class="rt" data-from="h" data-to="d5" data-d="750" data-dur="1000" d="M40,100 C150,100 266,138 356,138"/>
-          <path class="rt" data-from="h" data-to="d6" data-d="900" data-dur="1000" d="M40,100 C150,100 239,162 329,162"/>
-          <path class="rt" data-from="h" data-to="d7" data-d="1050" data-dur="1000" d="M40,100 C150,100 200,186 290,186"/>
-          <path class="vein" data-from="d0" d="M290,14 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d0" d="M290,14 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d1" d="M329,38 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d1" d="M329,38 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d2" d="M356,62 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d2" d="M356,62 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d3" d="M370,86 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d3" d="M370,86 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d4" d="M370,114 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d4" d="M370,114 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d5" d="M356,138 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d5" d="M356,138 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d6" d="M329,162 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d6" d="M329,162 c9,4 18,3 26,9"/>
-          <path class="vein" data-from="d7" d="M290,186 c10,-3 18,-1 28,-6"/><path class="vein" data-from="d7" d="M290,186 c9,4 18,3 26,9"/>
-          <g class="hub" data-h="h" data-x="40" data-y="100" data-s="1.4" data-pr="26"></g>
-          <g class="hub" data-h="d0" data-x="290" data-y="14" data-s=".8"></g><g class="hub" data-h="d1" data-x="329" data-y="38" data-s=".8"></g>
-          <g class="hub" data-h="d2" data-x="356" data-y="62" data-s=".8"></g><g class="hub" data-h="d3" data-x="370" data-y="86" data-s=".8"></g>
-          <g class="hub" data-h="d4" data-x="370" data-y="114" data-s=".8"></g><g class="hub" data-h="d5" data-x="356" data-y="138" data-s=".8"></g>
-          <g class="hub" data-h="d6" data-x="329" data-y="162" data-s=".8"></g><g class="hub" data-h="d7" data-x="290" data-y="186" data-s=".8"></g>
-        </svg>
-      </div>
-    </div>
-    <div data-reveal="stagger">
-      <p class="chips">Industries supported include <a href={link('/industries/apparel-and-footwear/')}>apparel and footwear</a>, <a href={link('/industries/automotive/')}>automotive</a>, <a href={link('/industries/building-materials/')}>building materials</a>, <a href={link('/industries/consumer-goods/')}>consumer goods</a>, <a href={link('/industries/electronics/')}>electronics</a>, <a href={link('/industries/health-and-beauty/')}>health and beauty</a>, <a href={link('/industries/industrial-equipment/')}>industrial equipment</a>, and <a href={link('/industries/pharmaceutical/')}>pharmaceutical</a>, among others.</p>
-      <p>This industry-specific experience supports accurate classification, compliance planning, and clearance strategies that reflect the realities of each sector rather than a one-size-fits-all approach.</p>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 07 — the Section 321 notice band ============ -->
-<section class="section flush grid" id="section-321" aria-labelledby="h-321">
-  <div class="wrap">
-    <div class="notice c3">
-      <!-- v2: a route runs to the border and stops at a red barrier; the way it used to go fades in beyond. v3: then a
-           light keeps running to the barrier, which pulses red each time it is stopped. -->
-      <div class="stopmap mapbox" data-scene="notice" aria-hidden="true">
-        <svg class="v2s" viewBox="0 0 220 120" style="--cw:1.7;--gw:4;--hw:10" data-tip="7">
-          <text class="region sm" x="14" y="24">CA</text><text class="region sm" x="176" y="24">US</text>
-          <path class="bline" d="M150,10 L150,110"/>
-          <path class="ghost" d="M162,50 C180,50 192,74 210,86"/>
-          <path class="rt" data-r="go" data-from="ca" data-dur="1300" data-e="out" d="M22,78 C62,78 84,50 120,50 L138,50"/>
-          <g class="hub" data-h="ca" data-x="22" data-y="78"></g>
-          <g class="bar"><circle cx="150" cy="50" r="10"/><path d="M143,57 L157,43"/></g>
-        </svg>
-      </div>
-      <div data-reveal="stagger">
-        <p class="idx mono" aria-hidden="true">07</p>
-        <h2 id="h-321">Section 321 and the Current Cross-Border Landscape</h2>
-        <p>Section 321 previously allowed qualifying low-value shipments to enter the United States duty-free. <mark>As of August 29, 2025,</mark> this program has been eliminated, <a href={link('/blog/navigating-the-end-of-section-321-how-sfi-can-support-your-u-s-and-canadian-fulfillment-strategy/')}>changing how many businesses manage cross-border E-commerce and parcel shipments</a>.</p>
-        <p>SFI continues to support businesses adapting to this regulatory shift by helping them reassess customs strategies, documentation requirements, and alternative compliance approaches.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<!-- ============ 08 — the closing argument ============ -->
-<section class="section cta closing" id="talk" aria-labelledby="h-smarter">
-  <ClosingArcs />
-  <div class="wrap">
-    <p class="idx mono" aria-hidden="true" data-reveal="fade">08</p>
-    <h2 id="h-smarter" data-reveal="fade">A Smarter Way to Manage Customs</h2>
-    <div class="glass" data-reveal="stagger">
-      <p>International customs brokerage works best when it is connected to the rest of the supply chain. SFI combines licensed brokerage, integrated logistics, and compliance-focused technology to help businesses manage cross-border trade with confidence.</p>
-      <p>Whether shipping occasionally or managing a complex international operation, businesses benefit from working with a partner that takes ownership of customs as part of a larger, coordinated process.</p>
-    </div>
-    <a class="btn btn-action" href={link('/contact/')} data-reveal="fade">Let’s Talk <svg aria-hidden="true"><use href="#i-arrow"/></svg></a>
-  </div>
-</section>
-
-<!-- ============ 09 — FAQ as an accordion ============ -->
-<section class="section grid" id="faq" aria-labelledby="h-faq">
-  <div class="wrap faq">
-    <div class="side" data-reveal="stagger">
-      <p class="idx mono" aria-hidden="true">09</p>
-      <h2 id="h-faq">Frequently Asked Questions</h2>
-    </div>
-    <div class="qa" data-reveal="stagger">
-      <details class="c3" open>
-        <summary><h3><strong>What documents do I need for international customs clearance?</strong></h3><span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-        <div class="ans"><p><a href={link('/blog/shipping-documents-everyone-should-know-about/')}>Required documents</a> vary by shipment, commodity, and destination, but typically include a commercial invoice, packing list, bill of lading or waybill, and any permits or certificates required for regulated goods. Accurate product descriptions, values, and country of origin details are critical to avoid delays or compliance issues. Documentation requirements are closely tied to classification and valuation rules outlined in customs regulations.</p></div>
-      </details>
-      <details class="c3">
-        <summary><h3><strong>How long does customs clearance take?</strong></h3><span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-        <div class="ans"><p>Customs clearance timelines depend on factors such as shipment completeness, accuracy of documentation, inspection requirements, and border volume. Many shipments clear within hours when documentation is correct and submitted in advance, while others may take longer if additional review is required. Coordinating clearance with transportation and warehousing, as done through SFI’s integrated <a href={link('/logistics/')}>logistics services</a>, helps reduce unnecessary delays.</p></div>
-      </details>
-      <details class="c3">
-        <summary><h3><strong>What is the difference between a customs broker and a freight forwarder?</strong></h3><span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-        <div class="ans"><p>A customs broker is licensed to prepare and submit customs documentation and ensure compliance with import and export regulations. A freight forwarder focuses on arranging transportation and managing the physical movement of goods. While these roles are distinct, they are closely connected. SFI combines licensed customs brokerage with transportation and warehousing support, allowing clearance and shipment movement to be managed together rather than through separate providers.</p></div>
-      </details>
-      <details class="c3">
-        <summary><h3><strong>Can an international customs broker help reduce duties and taxes?</strong></h3><span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-        <div class="ans"><p>An international customs broker can help ensure duties and taxes are calculated correctly by applying accurate tariff classification, valuation, and country of origin rules. While brokers do not eliminate legal duty obligations, they help prevent overpayment and identify applicable trade programs or thresholds. Proper planning and compliance reduce the risk of penalties and post-entry adjustments.</p></div>
-      </details>
-      <details class="c3">
-        <summary><h3><strong>How does SFI support CARM compliance?</strong></h3><span class="pm" aria-hidden="true"><svg><use href="#i-plus"/></svg></span></summary>
-        <div class="ans"><p>The Canada Border Services Agency Assessment and Revenue Management system changes how duties and taxes are assessed and paid in Canada. SFI supports CARM compliance by helping importers understand their obligations, maintain accurate data, and align customs processes with CBSA requirements. This includes guidance on importer responsibilities, transaction accuracy, and coordination between brokerage and accounting processes through SFI’s <a href={link('/customs-broker/canada-customs-brokerage/')}>Canada customs brokerage services.</a></p></div>
-      </details>
-    </div>
-  </div>
-</section>
+<!-- 09 · Questions -->
+<Faq number="09" words={page.faq} />
 
 </main>
 <script>

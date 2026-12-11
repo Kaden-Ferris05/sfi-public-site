@@ -1,0 +1,69 @@
+/* drawing.css — SITE-WIDE. How every picture is drawn: routes, hubs, lights, trucks and labels (.v2s, the mock-ups' name for
+   the fly-over's drawing language), and the SFI mark (.mk). The scripts in src/scenes/ use these class names. */
+
+@layer site {
+  /* ---------- The drawing language of every picture (.v2s), taken from the fly-over's route shader and labels: routes
+     (a core over a glow over a halo), their tip, comets, hubs that light when a route reaches them, trucks, the border,
+     the "customs cleared" flash, a barrier ---------- */
+  .v2s { overflow: visible; }
+  .v2s .rt, .v2s .rt-glow, .v2s .rt-halo, .v2s .vein, .v2s .comet, .v2s .ghost, .v2s .bline { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .v2s .rt { stroke: var(--rt-core); stroke-width: var(--cw, 1.6); }
+  .v2s .rt-glow { stroke: var(--rt-glow); stroke-opacity: var(--rt-glow-a); stroke-width: var(--gw, 4); }
+  .v2s .rt-halo { stroke: var(--rt-glow); stroke-opacity: var(--rt-halo-a); stroke-width: var(--hw, 10); }
+  .v2s .vein { stroke: var(--vein); stroke-width: var(--vw, 1); }
+  .v2s .comet { stroke: var(--rt-core); }
+  .v2s .comet-head, .v2s .t-core { fill: var(--tip-core); }
+  .v2s .t-halo { fill: url(#v2-tip); }
+  .v2s .bline { stroke: var(--red); stroke-width: 1.4; stroke-dasharray: 2 6; opacity: .9; }
+  .v2s .ghost { stroke: var(--idle); stroke-width: 1.4; stroke-dasharray: 3 5; }
+  .v2s .h-glow { fill: url(#v2-hubglow); }
+  .v2s .h-ring { fill: none; stroke: var(--hub-ring); stroke-width: 3; }
+  .v2s .h-dot { fill: var(--hub); }
+  .v2s .hub circle, .v2s .hub rect, .v2s .hub path, .v2s .hub text, .v2s .pass circle, .v2s .pass rect, .v2s .pass use {
+    transition: opacity .35s ease, fill .35s ease, stroke .35s ease, color .35s ease;
+  }
+  .js .v2s .hub.idle .h-dot { fill: var(--idle); }
+  .js .v2s .hub.idle .h-ring, .js .v2s .hub.idle .h-glow { opacity: 0; }
+  .v2s .wh .h-box { fill: var(--map-bg); stroke: var(--hub); stroke-width: 1.4; }
+  .v2s .wh .h-roof { fill: none; stroke: var(--hub); stroke-width: 1.4; stroke-linejoin: round; stroke-linecap: round; }
+  .js .v2s .wh.idle .h-box, .js .v2s .wh.idle .h-roof { stroke: var(--idle); }
+  .v2s .pass .c { fill: var(--map-bg); stroke: var(--hub); stroke-width: 1.4; }
+  .v2s .pass use { color: var(--hub); }
+  .v2s .pass.node rect { fill: var(--hub); }
+  .js .v2s .pass.idle .c { stroke: var(--line-strong); }
+  .js .v2s .pass.idle use { color: var(--idle); }
+  .js .v2s .pass.idle.node rect { fill: var(--idle); }
+  .v2s .pulse { fill: none; stroke: var(--hub); stroke-width: 1.6; }
+  .v2s .pulse.red { stroke: var(--red); stroke-width: 2; }
+  .v2s .pulse.okp { stroke: var(--clear-bg); stroke-width: 2; }
+  .v2s .tie { fill: none; stroke: var(--hub-ring); stroke-width: 1.2; stroke-dasharray: 2 4; }
+  .v2s .lbl {
+    font: 500 11px var(--font-mono); letter-spacing: .12em; fill: var(--label);
+    paint-order: stroke; stroke: var(--label-halo); stroke-width: 4px; stroke-linejoin: round;
+  }
+  .v2s .region { font: 400 11px var(--font-mono); letter-spacing: .42em; fill: var(--muted); }
+  .v2s .region.sm { font-size: 9.5px; letter-spacing: .3em; }
+  .v2s .lights circle { fill: var(--lights); }
+  .v2s .lights circle.glow { fill: url(#v2-lightglow); }
+  .v2s .ok circle { fill: var(--clear-bg); }
+  .v2s .ok .okt { fill: none; stroke: var(--clear-fg); stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+  .v2s .clear rect { fill: var(--clear-bg); }
+  .v2s .clear text { font: 600 10px var(--font-mono); letter-spacing: .14em; fill: var(--clear-fg); }
+  .v2s .clear { filter: drop-shadow(0 0 8px var(--clear-glow)); }
+  .v2s .tr-trailer { fill: var(--trailer); stroke: var(--trailer-edge); stroke-width: .5; }
+  .v2s .tr-cab { fill: var(--red); }
+  .v2s .truck { filter: drop-shadow(0 1px 2px rgba(0, 0, 0, .5)); }
+  .v2s .bar circle { fill: var(--map-bg); stroke: var(--red); stroke-width: 2.2; }
+  .v2s .bar path { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; }
+
+  /* ---------- The SFI mark (the sprite's mk-*). Four strokes (.mk-o), and a light along each (.mk-l) ---------- */
+  .mk .mk-o { fill: currentColor; stroke: currentColor; stroke-linejoin: miter; }
+  .mk .mk-l { fill: none; stroke: currentColor; stroke-width: 7; stroke-dasharray: .18 1.5; stroke-dashoffset: .18; }
+  @keyframes mk-run { 0% { stroke-dashoffset: .18; } 24%, 100% { stroke-dashoffset: -1; } }
+  .reduce .mk .mk-l { display: none; }
+
+  /* Solid (.mk-solid) — a hub, a warehouse, a route's start: filled, no outline, its lights hidden until the page runs
+     them with mk-run */
+  .mk-solid .mk-o { stroke: none; }
+  .mk-solid .mk-l { stroke: var(--mk-run); opacity: 0; }
+}

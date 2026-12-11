@@ -1,0 +1,19 @@
+---
+// StopCards.astro — a short sequence of cards on a line that draws itself through them. Four at most fit one row.
+//   cards, prop  the cards, [{ icon, point }], and where they are in the content file
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+import Text from '../ui/Text.astro';
+import './StopCards.css';
+
+interface Props { cards: { icon: string; point: string }[]; prop: string }
+const { cards, prop } = Astro.props;
+---
+<div class="dutyrail" data-scene="duties">
+  <svg class="v2s rail" aria-hidden="true" focusable="false" style="--cw:1.8;--gw:4.4;--hw:11" data-tip="7"></svg>
+  <ul class="duties" data-reveal="stagger" data-editable="array" data-prop={prop}>
+    {cards.map((card) => (
+      <Card as="li" data-editable="array-item"><Icon name={card.icon} tile /><Text as="span" prop="point" text={card.point} /></Card>
+    ))}
+  </ul>
+</div>

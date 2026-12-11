@@ -1,0 +1,28 @@
+/* Button.css — COMPONENT. Two looks: solid red (.btn-action), which leans toward the mouse (src/scenes/site.js, part 9),
+   and outlined (.btn-line). */
+
+@layer component {
+  .btn {
+    display: inline-flex; align-items: center; gap: .6em;
+    min-height: 48px; padding: .7em 1.35em;
+    border-radius: 999px; border: 1px solid transparent;
+    font: 600 1rem/1.2 var(--font);
+    letter-spacing: -.005em; text-decoration: none; cursor: pointer;
+    transition: background-color .2s ease, border-color .2s ease, color .2s ease, transform .2s ease;
+  }
+  .btn svg { width: 18px; height: 18px; flex: none; transition: transform .2s ease; }
+  .btn:hover svg { transform: translateX(3px); }
+  .btn-action { background: var(--action); color: var(--on-action); }
+  .btn-action:hover { background: var(--action-hover); }
+  .btn-line { border-color: var(--line-strong); color: var(--fg); background: transparent; }
+  .btn-line:hover { border-color: var(--accent); color: var(--accent); }
+
+  /* Buttons that fade in keep their hover's colour change, with no delay on it */
+  .js:not(.reduce) [data-reveal="stagger"] > .btn {
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1), background-color .2s ease, border-color .2s ease, color .2s ease;
+    transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s;
+  }
+  .js:not(.reduce) .btn[data-reveal="fade"] {
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), background-color .2s ease, border-color .2s ease, color .2s ease;
+  }
+}

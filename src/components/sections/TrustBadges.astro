@@ -1,0 +1,24 @@
+---
+// TrustBadges.astro — the CTPAT, NCBFAA and CSCB logos and the sentence about them, a band of its own under the hero.
+// Used by the three customs pages. The logos are sfi.ca's; their order and alt text are too (the CSCB one has none there).
+import { Picture } from 'astro:assets';
+import ctpat from '../../assets/images/badges/badge-ctpat.jpg';
+import ncbfaa from '../../assets/images/badges/badge-ncbfaa.jpg';
+import cscb from '../../assets/images/badges/badge-cscb.jpg';
+import Text from '../ui/Text.astro';
+import './TrustBadges.css';
+
+interface Props { words: { text: string }; prop?: string }
+const { words, prop = 'trust' } = Astro.props;
+const badges = [{ src: ctpat, alt: 'CTPAT' }, { src: ncbfaa, alt: 'NCBFAA' }, { src: cscb, alt: '' }];
+---
+<div class="trust" data-scene="trust">
+  <div class="wrap">
+    <div class="plates">
+      {badges.map(({ src, alt }) => (
+        <span class="plate"><Picture src={src} alt={alt} formats={['avif', 'webp']} widths={[150, 200, 300, 400]} width={400} sizes="(min-width: 640px) 200px, 28vw" /><i class="sheen" aria-hidden="true"></i></span>
+      ))}
+    </div>
+    <Text data-reveal="fade" prop={`${prop}.text`} text={words.text} />
+  </div>
+</div>

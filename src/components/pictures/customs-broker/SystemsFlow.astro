@@ -1,0 +1,20 @@
+---
+// SystemsFlow.astro — /customs-broker/ only. Section 04: the paragraph's own flow. Data travels in from the three border programs,
+// SFI's hub pulses, and it travels out to customs, transportation and warehousing, each lighting as it arrives.
+import PictureBox from '../PictureBox.astro';
+---
+<PictureBox scene="systems" viewBox="0 0 520 340" class="flow">
+  <path class="rt" data-from="c1" data-to="sfi" data-dur="900" data-comet="900" d="M128,70 C190,70 200,170 226,170"/>
+  <path class="rt" data-from="c2" data-to="sfi" data-d="140" data-dur="900" data-comet="900" d="M128,170 L226,170"/>
+  <path class="rt" data-from="c3" data-to="sfi" data-d="280" data-dur="900" data-comet="900" d="M128,270 C190,270 200,170 226,170"/>
+  <path class="rt" data-from="sfi" data-to="e1" data-d="1500" data-dur="900" data-comet="1000" d="M294,170 C320,170 330,70 384,70"/>
+  <path class="rt" data-from="sfi" data-to="e2" data-d="1640" data-dur="900" data-comet="1000" d="M294,170 L384,170"/>
+  <path class="rt" data-from="sfi" data-to="e3" data-d="1780" data-dur="900" data-comet="1000" d="M294,170 C320,170 330,270 384,270"/>
+  <g class="chip hub" data-h="c1"><rect x="18" y="50" width="110" height="40" rx="20"/><text x="73" y="75" text-anchor="middle">ACROSS</text></g>
+  <g class="chip hub" data-h="c2"><rect x="18" y="150" width="110" height="40" rx="20"/><text x="73" y="175" text-anchor="middle">PARS</text></g>
+  <g class="chip hub" data-h="c3"><rect x="18" y="250" width="110" height="40" rx="20"/><text x="73" y="275" text-anchor="middle">RMD</text></g>
+  <g class="sfi hub" data-h="sfi" data-x="260" data-y="170" data-pr="46"><circle class="h-glow" cx="260" cy="170" r="74"/><circle class="ring2" cx="260" cy="170" r="54"/><circle class="h-ring" cx="260" cy="170" r="42"/><circle class="core" cx="260" cy="170" r="34"/><svg class="mk mk-solid" x="241.6" y="146.9" width="36.8" height="46.2" viewBox="4 0 86.2 108.4"><use class="mk-o" href="#mk-a"/><use class="mk-o" href="#mk-b"/><use class="mk-o" href="#mk-c"/><use class="mk-o" href="#mk-d"/><g clip-path="url(#mk-clip)"><use class="mk-l" href="#mk-la"/><use class="mk-l" href="#mk-ld" style="--k:.12s"/><use class="mk-l" href="#mk-lb" style="--k:2s"/><use class="mk-l" href="#mk-lc" style="--k:2.12s"/></g></svg></g>
+  <g class="end hub" data-h="e1" data-x="390" data-y="70"><circle class="h-glow" cx="390" cy="70" r="15"/><circle class="h-ring" cx="390" cy="70" r="8"/><circle class="h-dot" cx="390" cy="70" r="5"/><text x="406" y="75">customs</text></g>
+  <g class="end hub" data-h="e2" data-x="390" data-y="170"><circle class="h-glow" cx="390" cy="170" r="15"/><circle class="h-ring" cx="390" cy="170" r="8"/><circle class="h-dot" cx="390" cy="170" r="5"/><text x="406" y="175">transportation</text></g>
+  <g class="end hub" data-h="e3" data-x="390" data-y="270"><circle class="h-glow" cx="390" cy="270" r="15"/><circle class="h-ring" cx="390" cy="270" r="8"/><circle class="h-dot" cx="390" cy="270" r="5"/><text x="406" y="275">warehousing</text></g>
+</PictureBox>

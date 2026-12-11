@@ -1,0 +1,12 @@
+/* SectionHeading.css — COMPONENT. The small section number with its line, and the heading under it. */
+
+@layer component {
+  .idx { display: flex; align-items: center; gap: 14px; color: var(--muted); margin-bottom: 22px; }
+  .idx::after { content: ""; height: 1px; flex: 0 1 72px; background: var(--accent-line); }
+  :where(.idx + h2:not(:last-child)) { margin-bottom: 22px; }   /* :where() so a component or a page can set its own */
+
+  /* The heading and its opening paragraph side by side */
+  .split-heading { --cols-stack: 18px; margin-bottom: 40px; }
+  .split-heading h2 { margin-bottom: 0; }
+  @media (min-width: 980px) { .split-heading { align-items: end; } }
+}

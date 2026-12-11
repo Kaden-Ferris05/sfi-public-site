@@ -1,0 +1,31 @@
+/* TickPanel.css — COMPONENT. A card whose list's ticks are stops on one line. The line draws itself the first time the list is in view,
+   then a light runs down it every five seconds, each tick pinging as it passes (src/scenes/site.js, part 5, works out when). */
+
+@layer component {
+  .reasons { padding: 28px; }
+  .reasons > p:first-child { color: var(--muted); margin: 0 0 14px; }
+  .reasons .ticks:not(:last-child) { margin-bottom: 20px; }
+  .reasons .ticks + p { margin-top: 4px; }
+  .ticks { position: relative; list-style: none; display: grid; gap: 2px; margin: 0; padding: 0; }
+  .ticks li { list-style: none; display: grid; grid-template-columns: 28px 1fr; gap: 12px; align-items: start; padding: 10px 0; border-bottom: 1px solid var(--line); color: var(--fg); }
+  .ticks li:last-child { border-bottom: 0; }
+  .ticks svg { width: 22px; height: 22px; margin-top: 3px; color: var(--accent); }
+  .ticks::before {
+    content: ""; position: absolute; left: 10px; width: 2px; top: var(--rail-a, 24px); bottom: var(--rail-b, 24px); border-radius: 2px;
+    background: var(--rt-core); box-shadow: 0 0 0 1px var(--runner-edge), 0 0 10px var(--hub-glow); transform-origin: top center;
+  }
+  .ticks::after {
+    content: ""; position: absolute; left: 11px; top: var(--rail-a, 24px); width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; pointer-events: none; opacity: 0;
+    background: var(--runner);
+  }
+  .ticks li svg { position: relative; z-index: 1; border-radius: 50%; background: var(--surface); }
+  .js:not(.reduce) .ticks:not(.on)::before { transform: scaleY(0); }
+  .js:not(.reduce) .ticks.on::before { transform: scaleY(1); transition: transform var(--rail-t, 1800ms) linear .15s; }
+  .js:not(.reduce) .ticks li svg { transition: color .35s ease calc(var(--t, 0ms) + 150ms); }
+  .js:not(.reduce) .ticks:not(.on) li svg { color: var(--idle); }
+  .js:not(.reduce) .ticks.on::after { animation: c3-rail 5s linear .15s infinite; }
+  .js:not(.reduce) .ticks.on li svg { animation: c3-ping 5s ease-out calc(var(--t, 0ms) + 150ms) infinite; }
+  @keyframes c3-rail { 0% { top: var(--rail-a, 24px); opacity: 0; } 2% { opacity: 1; } 34% { opacity: 1; } 36%, 100% { top: calc(100% - var(--rail-b, 24px)); opacity: 0; } }
+  @keyframes c3-ping { 0% { box-shadow: 0 0 0 0 var(--hub-glow); } 18%, 100% { box-shadow: 0 0 0 14px var(--ping-end); } }
+  .reduce .ticks::after { display: none; }
+}

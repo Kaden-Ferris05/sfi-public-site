@@ -1,0 +1,26 @@
+/* ClosingBand.css — COMPONENT. The last call to talk: six dashed flight arcs behind it, two lights travelling along them (src/scenes/
+   site.js, part 6), its words on glass cards, one large button. SFI blue in the light theme (its colours are in tokens.css). */
+
+@layer component {
+  .closing { position: relative; overflow: hidden; background: var(--cta-bg); color: var(--cta-body); }
+  .closing .arcs { position: absolute; inset: 0; width: 100%; height: 100%; color: var(--accent); pointer-events: none; }
+  .closing .arcs > path { fill: none; stroke: currentColor; stroke-width: 1.2; stroke-dasharray: 3 11; opacity: .5; }
+  :root[data-theme="light"] .closing .arcs > path { opacity: .3; }
+  .js:not(.reduce) .closing .arcs > path { animation: arc-flow 7s linear infinite; }
+  @keyframes arc-flow { to { stroke-dashoffset: -280; } }
+  .closing .arcs .fx { filter: drop-shadow(0 0 5px var(--rt-glow)); }
+  .closing .arcs .fx path { fill: none; stroke: var(--rt-core); stroke-linecap: round; stroke-linejoin: round; }
+  .closing .arcs .comet-head { fill: var(--tip-core); }
+  .closing .glass p {
+    margin: 0; padding: 28px 28px 30px; border-radius: 18px; border: 1px solid var(--line); line-height: 1.6;
+    background: rgba(255, 255, 255, .035); -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  :root[data-theme="light"] .closing .glass p { background: rgba(255, 255, 255, .08); }
+  .closing .btn { margin-top: 34px; min-height: 56px; padding-inline: 1.8em; font-size: 1.08rem; box-shadow: 0 14px 40px -12px color-mix(in srgb, var(--red) 55%, transparent); }
+
+  .closing .idx { color: var(--cta-body); }
+  .closing .idx::after { background: rgba(255, 255, 255, .45); }
+  .closing .big { color: var(--cta-fg); font-size: clamp(2.2rem, 1.1rem + 3.4vw, 4rem); line-height: 1.02; letter-spacing: -.035em; max-width: 16ch; margin-bottom: 0; }
+  .closing .glass { display: grid; gap: 20px; margin-top: 36px; }
+  @media (min-width: 800px) { .closing .glass { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+}

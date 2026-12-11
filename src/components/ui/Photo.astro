@@ -1,0 +1,20 @@
+---
+// Photo.astro — a photo an editor can swap in CloudCannon. The build makes the small, fast versions visitors get.
+//   photo  { src, alt } from the content file
+//   prop   where it is in the content file, e.g. "why.photo" (inside a list's item: just "photo")
+//   sizes  how wide it is shown, so each screen downloads the right one: "(min-width: 980px) 50vw, 100vw"
+//   widths the versions to make, in pixels
+// The page's own styles set its shape (aspect-ratio).
+import { Picture } from 'astro:assets';
+import './Photo.css';
+
+interface Props {
+  photo: { src: ImageMetadata; alt: string };
+  prop: string;
+  sizes: string;
+  widths?: number[];
+  class?: string;
+}
+const { photo, prop, sizes, widths = [400, 640, 960, 1280], class: className } = Astro.props;
+---
+<figure class:list={['photo', className]}><Picture src={photo.src} alt={photo.alt} formats={['avif']} fallbackFormat="webp" widths={widths} sizes={sizes} data-editable="image" data-prop={prop} /></figure>

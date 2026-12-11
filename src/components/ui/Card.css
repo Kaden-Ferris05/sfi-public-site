@@ -1,0 +1,39 @@
+/* Card.css — COMPONENT. A surface with a faint top edge and a light running along it. It lifts on hover, and tilts toward the
+   mouse (src/scenes/site.js, part 9, which finds every .c3). */
+
+@layer component {
+  .c3 {
+    position: relative; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 16px;
+    background: linear-gradient(180deg, var(--surface-2), var(--surface)); box-shadow: var(--shadow);
+    transition: translate .3s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
+  }
+  .c3::before {
+    content: ""; position: absolute; left: 0; right: 0; top: 0; height: 1px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--accent-line), transparent);
+  }
+  .c3::after {
+    content: ""; position: absolute; top: 0; left: -35%; width: 35%; height: 2px; pointer-events: none;
+    background: linear-gradient(90deg, transparent, var(--accent), transparent); filter: drop-shadow(0 0 6px var(--accent));
+    animation: c3-run 6s linear infinite; animation-delay: calc(var(--i, 0) * .9s);
+  }
+  @keyframes c3-run { 0% { left: -35%; } 55%, 100% { left: 100%; } }
+  .c3:hover { translate: 0 -5px; border-color: var(--card-hover); box-shadow: 0 24px 60px -30px var(--accent-line); }
+
+  /* Inside a group that fades in one by one, it keeps its own hover speed */
+  .js:not(.reduce) [data-reveal="stagger"] > .c3 {
+    transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1), translate .3s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
+    transition-delay: calc(var(--i, 0) * 80ms), calc(var(--i, 0) * 80ms), 0s, 0s, 0s;
+  }
+  /* A card that fades in by itself keeps its hover's .3 s, which [data-reveal="fade"]'s own transition would replace */
+  .js:not(.reduce) .c3[data-reveal="fade"] {
+    transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), translate .3s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
+  }
+  /* Its icon, in a tile */
+  .c3 .ic {
+    width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
+    color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line);
+  }
+  .c3 .ic svg { width: 26px; height: 26px; margin: 0; }
+  .reduce .c3::after { display: none; }
+}

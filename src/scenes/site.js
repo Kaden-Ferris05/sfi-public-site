@@ -1,9 +1,9 @@
-/* Production copy of the mock-ups' public/assets/site.js, from `sfi-prototype-public` at `6bea5f3`. Loaded as a module, after the page
+/* Production copy of the mock-ups' public/assets/site.js, from `sfi-prototype-public` at `25f864a`. Loaded as a module, after the page
    is read (BUILD-GUIDE §8); it starts every picture on DOMContentLoaded, as before.
    Changes from the mock-up, each marked "Production change": the theme switch removed; the pictures start
    in a task of their own and are built in batches; light specks the build has already placed
    (tools/bake-lights.mjs) are not placed again; route() reads --cw once per picture; near() searches
-   coarse to fine. */
+   coarse to fine; the tilt, the magnet and the spotlight are off in CloudCannon's editor. */
 /* sfi.ca mock-ups — shared behaviour for every page. Hand-built, 2026-11-29.
    1. (The mock-up's theme switch — removed here: the theme is fixed when the site is built, BUILD-GUIDE §4.)
    2. Reveals: each [data-reveal] plays once when it enters view. No motion for reduced-motion users.
@@ -15,6 +15,7 @@
    7. The scenes — the pictures a page draws in its [data-scene] boxes, on one clock; the ones more than one page
       draws are here (SFI.scenes), and a page adds its own.
    8. Two sections joined on the dot grid.
+   9. The feel: the red calls to action are magnetic, a spotlight follows the mouse, and every card tilts toward it.
    window.SFI.fx holds the drawing helpers (travel paths, a light with a comet's tail, hubs, trucks, loops) for any
    page's own pictures to use. */
 (function () {
@@ -342,7 +343,83 @@
       box._loopAt = 0;
       box._loop = function (u) { loops(!still && box._k >= 1 && u >= 0 ? Math.max(0, (box._t || 0) - (box._doneT || 0)) : -1); };
       return [];
-    }
+    },
+    /* The border crossing one way — the two shipping guides' heroes (HM78 176): /customs-broker/'s night map with every
+       road running one way. Trucks come in to the near town on four roads (.rt in1–in4); one crosses the bridge (.rt x),
+       "customs cleared" flashing as it reaches the check (.ok) at the bridge's far end; then four roads run out from the
+       far town (out1–out4). Then a slow loop: a light runs each road, a ring at the near town as one arrives, and a truck
+       crosses the bridge every four and a half seconds, always the same way. The near town is the hub at the bridge
+       route's start; the badge's right edge is the markup's data-right on .clear (430 without it) */
+    oneway: function (box) {
+      var svg = box.querySelector('svg'); hubify(svg); okify(svg);
+      var R = {}; each(svg.querySelectorAll('.rt'), function (p) { R[p.getAttribute('data-r')] = route(p); });
+      function pick(ks) { return ks.map(function (k) { return R[k]; }); }
+      var IN = pick(['in1', 'in2', 'in3', 'in4']), OUT = pick(['out1', 'out2', 'out3', 'out4']), X = R.x;
+      var a = X.p.getPointAtLength(0), b = X.p.getPointAtLength(X.len), extra = [];
+      IN.concat(OUT).forEach(function (r) { for (var s = 46; s < r.len - 30; s += 40) { var q = r.p.getPointAtLength(s); extra.push([q.x, q.y, 9, 4]); } });
+      var lg = svg.querySelector('.lights'); lights(lg, 11, extra);
+      var veins = [].map.call(svg.querySelectorAll('.vein'), line);
+      function hubAt(pt) {
+        var best = null, bd = Infinity;
+        each(svg.querySelectorAll('.hub[data-x]'), function (h) { var d = Math.hypot(+h.getAttribute('data-x') - pt.x, +h.getAttribute('data-y') - pt.y); if (d < bd) { bd = d; best = h; } });
+        return best;
+      }
+      var from = hubAt(a), to = hubAt(b), ok = svg.querySelector('.ok'), clr = svg.querySelector('.clear');
+      badge(clr, num(clr, 'right', 430));
+      var labels = [].map.call(svg.querySelectorAll('.lbl, .region'), fade);
+      var t1 = truck(svg, 1.35), c1 = comet(X, { head: false, tail: 70 }), fl = flash(clr);
+      var D = 1500, A = 1850, n1 = D * X.near(+ok.getAttribute('data-x'), +ok.getAttribute('data-y'));
+      var steps = [
+        S(0, 900, fade(lg), 'out'), S(0, 700, all(labels), 'out'),
+        S(60, 1300, IN[0].draw), S(120, 1300, IN[1].draw), S(260, 1300, IN[2].draw), S(320, 1300, IN[3].draw),
+        S(1360, 1, lit(from)), S(1360, 900, pulse(svg, a.x, a.y, 30), 'out'),
+        S(1450, 900, all(veins), 'out'),
+        S(1700, 1500, X.draw, 'out'),
+        S(A, D, function (k) { ride(t1, X, k); c1(k); }, 'lin'),
+        S(A + n1 - 90, 950, fl, 'lin'), S(A + n1 + 420, 400, fade(ok), 'out'),
+        S(A + D, 1, lit(to)), S(A + D, 900, pulse(svg, b.x, b.y, 30), 'out'),
+        S(A + D - 100, 1300, OUT[0].draw), S(A + D + 50, 1300, OUT[1].draw), S(A + D + 200, 1300, OUT[2].draw), S(A + D + 350, 1300, OUT[3].draw)
+      ];
+      /* The loop: each road's light at 110 units a second; the truck from two seconds in, every 4.5 s */
+      var loops = [];
+      [[5200, 0], [6100, 2100], [5600, 900], [5400, 3000]].forEach(function (c, i) { var r = IN[i]; loops.push(cycle(comet(r, { tail: 56 }), c[0], r.len / .11, c[1], pulse(svg, a.x, a.y, 18), 800)); });
+      [[5800, 500], [6000, 1500], [6400, 2600], [5500, 3700]].forEach(function (c, i) { var r = OUT[i]; loops.push(cycle(comet(r, { tail: 56 }), c[0], r.len / .11, c[1], null, 0)); });
+      var pb = pulse(svg, b.x, b.y, 26);
+      loops.push(function (u) {   // before the loop the entrance's own truck is running: leave it be
+        if (u < 0) return;
+        var x = u - 2000; if (x >= 0) x %= 4500;
+        crossing(x, D, X, t1, c1, fl, n1 - 90, pb);
+      });
+      box._loopAt = A + D + 1800;
+      box._loop = all(loops);
+      return steps;
+    },
+    /* Two ways to the same place — the two shipping guides' 03 (HM78 176), the globe page's Canadian Fulfilment map. The
+       map is drawn in the markup (site.css .rmap); the motion is one light on each route (.rm-run[data-r]), running its
+       legs in turn (.rm-leg, each with its own start and length in ms, data-at and data-dur), waiting at the far end and
+       starting again every data-period ms (12 s). No light runs for reduced motion */
+    transit: function (box) {
+      var svg = box.querySelector('svg'), P = num(svg, 'period', 12000), runs = [];
+      each(svg.querySelectorAll('.rm-run[data-r]'), function (g) {
+        var dot = svg.querySelector('.rm-dot[data-r="' + g.getAttribute('data-r') + '"]');
+        var legs = [].map.call(g.querySelectorAll('.rm-leg'), function (p) { return { p: p, len: p.getTotalLength(), at: num(p, 'at', 0), dur: num(p, 'dur', 1000) }; });
+        if (!dot || !legs.length) return;
+        dot.style.opacity = 0;
+        runs.push(function (x) {
+          if (x < 0) { dot.style.opacity = 0; return; }
+          var L = legs[legs.length - 1], k = 1;
+          for (var i = 0; i < legs.length; i++) if (x < legs[i].at + legs[i].dur) { L = legs[i]; k = clamp((x - L.at) / L.dur); break; }
+          var q = L.p.getPointAtLength(L.len * k);
+          dot.setAttribute('transform', 'translate(' + q.x.toFixed(2) + ' ' + q.y.toFixed(2) + ')'); dot.style.opacity = 1;
+        });
+      });
+      box._loopAt = 0;
+      box._loop = function (u) { runs.forEach(function (f) { f(u < 0 ? -1 : u % P); }); };
+      return [];
+    },
+    /* The trust row (site.css's .trust): in view, it is switched on; the path, the sweep and the plates' lights are CSS,
+       and loop there */
+    trust: function (box) { return [S(0, 1, cls(box, 'on'))]; }
   };
   var RELAYOUT = { duties: 1, band: 1 };   // scenes drawn from the page's layout, drawn again when their box changes size
 
@@ -454,6 +531,115 @@
     if ('ResizeObserver' in window) pairs.forEach(function (p) { new ResizeObserver(rows).observe(p[0]); });
   }
 
+  /* 9. The feel (Kaden, 3 Dec) — only for a mouse or touchpad (pointer events of type "mouse"; a touch never starts
+     it, so a phone or a touch screen sees none of it), and none for reduced motion:
+     a. every red call to action (.btn-action, and the header's Let's Talk) is magnetic: within PAD px of it, it leans
+        toward the pointer (translate, a third of the way, at most 12 × 8 px) and springs back when the pointer leaves;
+     b. a soft light follows the pointer (.spot, site.css), and steps back (.near) while the pointer is at a call to
+        action, so the red is never washed out by it;
+     c. the card under the pointer (.c3) tilts toward it — its face turns to the pointer, at most 8°, less on a big card
+        so no edge rises more than LIFT px — and settles flat when the pointer leaves. An open FAQ answer, and a card
+        still waiting for its reveal, stay flat. While it tilts, a card whose own transform transitions (a reveal's)
+        has that one transition switched off, so the tilt follows the pointer; every other transition is kept.
+     Each eases toward its target a frame at a time, and the loop stops once everything has arrived. */
+  function feel() {
+    /* Production change: off in CloudCannon's editor, where a card tilting under the mouse is hard to type in. */
+    if (root.classList.contains('reduce') || window.inEditorMode) return;
+    var PAD = 28, LIFT = 22, MAX = 8, PERSP = 1000, DEG = 180 / Math.PI;
+    var px = 0, py = 0, inside = false, raf = 0, last = 0, dt = 1;
+    function lim(v, m) { return v < -m ? -m : v > m ? m : v; }
+    // k is the share of the way covered in one 60 Hz frame; dt (in such frames) keeps the pace the same at any refresh rate
+    function ease(a, b, k) { var d = b - a; return Math.abs(d) < .04 ? b : a + d * (1 - Math.pow(1 - k, dt)); }
+
+    var mags = [].map.call(document.querySelectorAll('.btn-action, .site-header .talk'), function (el) { return { el: el, x: 0, y: 0 }; });
+
+    var spot = document.createElement('div'), sx = 0, sy = 0;
+    spot.className = 'spot'; spot.setAttribute('aria-hidden', 'true');
+
+    var tilts = [], active = null;
+    function stateOf(el) { for (var i = 0; i < tilts.length; i++) if (tilts[i].el === el) return tilts[i]; return null; }
+    function canTilt(el) {
+      if (el.matches('details[open]')) return false;
+      var rv = el.matches('[data-reveal]') ? el : el.parentElement && el.parentElement.matches('[data-reveal="stagger"]') ? el.parentElement : null;
+      return !rv || rv.classList.contains('in');
+    }
+    function grab(el) {
+      var t = stateOf(el);
+      if (t) return;
+      t = { el: el, rx: 0, ry: 0 };
+      var tp = getComputedStyle(el).transitionProperty.split(/\s*,\s*/);
+      if (tp.indexOf('transform') >= 0) el.style.transitionProperty = tp.map(function (p) { return p === 'transform' ? 'x-tilt' : p; }).join(', ');
+      el.style.willChange = 'transform';
+      tilts.push(t);
+    }
+    function maxAt(size) { return Math.min(MAX, Math.atan(LIFT / Math.max(1, size / 2)) * DEG); }
+
+    function frame(now) {
+      raf = 0;
+      dt = last ? Math.min(6, (now - last) / 16.667) : 1; last = now;
+      var busy = false;
+
+      sx = ease(sx, px, .2); sy = ease(sy, py, .2);
+      spot.style.transform = 'translate3d(' + sx.toFixed(1) + 'px,' + sy.toFixed(1) + 'px,0)';
+      if (sx !== px || sy !== py) busy = true;
+
+      var near = false;
+      mags.forEach(function (m) {
+        var tx = 0, ty = 0;
+        if (inside) {
+          var r = m.el.getBoundingClientRect(), w = r.width, h = r.height;
+          if (w) {
+            var dx = px - (r.left + w / 2 - m.x), dy = py - (r.top + h / 2 - m.y);
+            if (Math.abs(dx) < w / 2 + PAD && Math.abs(dy) < h / 2 + PAD) { tx = lim(dx * .3, 12); ty = lim(dy * .35, 8); near = true; }
+          }
+        }
+        m.x = ease(m.x, tx, .18); m.y = ease(m.y, ty, .18);
+        if (m.x !== tx || m.y !== ty) busy = true;
+        m.el.style.translate = m.x || m.y ? m.x.toFixed(2) + 'px ' + m.y.toFixed(2) + 'px' : '';
+      });
+      spot.classList.toggle('near', near);   // the light steps back at a call to action, so its red stays red
+
+      if (active && inside && canTilt(active)) grab(active);
+      for (var i = tilts.length - 1; i >= 0; i--) {
+        var t = tilts[i], el = t.el, trx = 0, tr_y = 0, on = el === active && inside && canTilt(el);
+        if (on) {
+          var b = el.getBoundingClientRect(), W = el.offsetWidth, H = el.offsetHeight;
+          var nx = lim((px - (b.left + b.width / 2)) / (W / 2), 1), ny = lim((py - (b.top + b.height / 2)) / (H / 2), 1);
+          trx = ny * maxAt(H); tr_y = -nx * maxAt(W);
+        }
+        t.rx = ease(t.rx, trx, .14); t.ry = ease(t.ry, tr_y, .14);
+        if (!on && !t.rx && !t.ry) {
+          el.style.transform = ''; el.style.transitionProperty = ''; el.style.willChange = '';
+          tilts.splice(i, 1);
+          continue;
+        }
+        if (t.rx !== trx || t.ry !== tr_y) busy = true;
+        el.style.transform = 'perspective(' + PERSP + 'px) rotateX(' + t.rx.toFixed(2) + 'deg) rotateY(' + t.ry.toFixed(2) + 'deg)';
+      }
+
+      if (busy) wake(); else last = 0;
+    }
+    function wake() { if (!raf) raf = requestAnimationFrame(frame); }
+
+    document.addEventListener('pointermove', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      if (!spot.parentNode) { document.body.appendChild(spot); sx = e.clientX; sy = e.clientY; }
+      if (!inside) { inside = true; spot.classList.add('on'); }
+      px = e.clientX; py = e.clientY; wake();
+    }, { passive: true });
+    document.addEventListener('pointerover', function (e) {
+      if (e.pointerType !== 'mouse') return;
+      var c = e.target.closest ? e.target.closest('.c3') : null;
+      if (c !== active) { active = c; wake(); }
+    }, { passive: true });
+    document.addEventListener('pointerout', function (e) {
+      if (!e.relatedTarget) { inside = false; active = null; spot.classList.remove('on'); wake(); }
+      else if (active && !active.contains(e.relatedTarget)) { active = null; wake(); }
+    }, { passive: true });
+    window.addEventListener('blur', function () { inside = false; active = null; spot.classList.remove('on'); wake(); });
+    window.addEventListener('scroll', function () { if (inside) wake(); }, { passive: true });
+  }
+
 
   document.addEventListener('DOMContentLoaded', function () {
 
@@ -509,9 +695,10 @@
       clocks.push(clock(svg, draw));
     });
 
-    /* 7, 8 */
+    /* 7, 8, 9 */
     /* Production change: the pictures start in a task of their own, after the rest of the start-up (BUILD-GUIDE §8). */
     setTimeout(function () { runScenes(); joinGrids(); }, 0);
+    feel();
 
     /* 2. Reveals */
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
@@ -543,3 +730,14 @@
   });
 })();
 document.documentElement.classList.add('js');
+
+/* The two offices' maps (partials/office-maps.html): each frame is given its address only once its box is within 300 px
+   of the screen */
+document.addEventListener('DOMContentLoaded', function () {
+  'use strict';
+  var frames = [].slice.call(document.querySelectorAll('.om-map iframe[data-src]'));
+  function load(f) { if (!f.getAttribute('src')) f.setAttribute('src', f.getAttribute('data-src')); }
+  if (!('IntersectionObserver' in window)) { frames.forEach(load); return; }
+  var near = new IntersectionObserver(function (es) { es.forEach(function (e) { if (e.isIntersecting) { load(e.target); near.unobserve(e.target); } }); }, { rootMargin: '300px 0px' });
+  frames.forEach(function (f) { near.observe(f); });
+});

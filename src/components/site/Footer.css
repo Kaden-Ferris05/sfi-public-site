@@ -1,0 +1,22 @@
+/* Footer.css — COMPONENT. */
+
+@layer component {
+  .site-footer { background: var(--footer-bg); border-top: 1px solid var(--line); padding: 64px 0 28px; font-size: .95rem; }
+  .offices { display: grid; gap: 40px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+  .office .name { font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
+  .office .name a { color: var(--fg); text-decoration: none; }
+  .office .name a:hover { color: var(--accent); }
+  .office .name img { width: 28px; height: 16px; border-radius: 2px; flex: none; }
+  .office p { margin: 0 0 10px; color: var(--body); }
+  .office .row { display: flex; gap: 10px; align-items: baseline; }
+  .office .row svg { width: 15px; height: 15px; color: var(--red); flex: none; transform: translateY(2px); }
+  .office .hours .mono { color: var(--muted); letter-spacing: .06em; text-transform: none; font-size: .85rem; }
+  .office .hours { color: var(--muted); }
+  .office .hours span { color: var(--fg); display: block; }
+  .legal {
+    margin-top: 48px; padding-top: 22px; border-top: 1px solid var(--line);
+    display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px; color: var(--muted);
+  }
+  .legal a { color: var(--muted); }
+  .legal p { margin: 0; }
+}

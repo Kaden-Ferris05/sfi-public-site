@@ -9,6 +9,7 @@
   "scripts": {
     "dev": "astro dev",
     "build": "astro build",
+    "check": "astro build --silent && node tools/check.mjs",
     "preview": "astro preview",
     "serve": "node tools/serve.mjs",
     "lighthouse": "node tools/lighthouse.mjs"

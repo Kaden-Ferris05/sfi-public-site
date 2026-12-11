@@ -1,0 +1,39 @@
+---
+// ClosingBand.astro — the page's last call to talk: a large heading, paragraphs on glass cards, a button.
+//   words, prop  { heading, paragraphs?: [{ text }], button? }, and where they are in the content file
+//   id, number   the section's id, and its number
+//   as           the heading's level: h2 (the default), or sfi.ca's
+//   Between its tags: anything more, such as the contact form, once that is built.
+import Button from '../ui/Button.astro';
+import SectionNumber from '../ui/SectionNumber.astro';
+import Text from '../ui/Text.astro';
+import './ClosingBand.css';
+
+interface Props {
+  words: { heading: string; paragraphs?: { text: string }[]; button?: { label: string; link: string } };
+  id: string;
+  number: string;
+  prop?: string;
+  as?: 'h2' | 'h3';
+}
+const { words, id, number, prop = 'closing', as = 'h2' } = Astro.props;
+---
+<section class="section closing" id={id} aria-labelledby={`h-${id}`}>
+  <svg class="arcs" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <path d="M-260 560 Q 380 -140 1000 760"/><path d="M60 780 Q 560 -40 1460 400"/><path d="M420 780 Q 860 0 1460 460"/>
+    <path d="M-260 300 Q 420 -140 1460 180"/><path d="M640 780 Q 990 200 1460 120"/><path d="M-260 60 Q 520 300 1460 -40"/>
+  </svg>
+  <div class="wrap">
+    <SectionNumber number={number} data-reveal="fade" />
+    <Text as={as} class="big" id={`h-${id}`} data-reveal="fade" prop={`${prop}.heading`} text={words.heading} />
+    {words.paragraphs && (
+      <div class="glass" data-reveal="stagger" data-editable="array" data-prop={`${prop}.paragraphs`}>
+        {words.paragraphs.map((paragraph) => (
+          <p data-editable="array-item"><Text as="span" kind="rich" prop="text" text={paragraph.text} /></p>
+        ))}
+      </div>
+    )}
+    {words.button && <Button button={words.button} prop={`${prop}.button`} data-reveal="fade" />}
+    <slot />
+  </div>
+</section>

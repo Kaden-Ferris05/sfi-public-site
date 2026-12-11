@@ -1,0 +1,21 @@
+---
+// TickPanel.astro — a card with a ticked list: a line above it, the list, and whatever is between its tags below.
+//   intro, introProp  the line above, and where it is in the content file
+//   items, itemsProp  the list, [{ point }], and where it is
+import Card from '../ui/Card.astro';
+import Icon from '../ui/Icon.astro';
+import Text from '../ui/Text.astro';
+import './TickPanel.css';
+
+interface Props { intro: string; introProp: string; items: { point: string }[]; itemsProp: string }
+const { intro, introProp, items, itemsProp } = Astro.props;
+---
+<Card class="reasons">
+  <Text kind="plain" prop={introProp} text={intro} />
+  <ul class="ticks" data-rail data-editable="array" data-prop={itemsProp}>
+    {items.map((item) => (
+      <li data-editable="array-item"><Icon name="tick" /><Text as="span" prop="point" text={item.point} /></li>
+    ))}
+  </ul>
+  <slot />
+</Card>

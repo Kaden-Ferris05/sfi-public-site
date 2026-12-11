@@ -1,7 +1,7 @@
 # SFI public site — production build guide (Astro)
 
-**v0.4 — 30 November 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
-first. Changes are listed at the end.
+**v0.5 — 11 December 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
+first. Changes are listed at the end. **How a page is put together, step by step, is in `BUILDING-A-PAGE.md`.**
 
 **Who reads it:** every Claude Code session that builds a production page, and anyone on the team who wants to know
 why the code is shaped the way it is.
@@ -18,15 +18,19 @@ here for SFI, and the playbook itself is not copied in. Where this guide departs
 - **Astro, static output.** Every page is plain HTML built ahead of time. No WordPress.
 - **The target, for every page: PageSpeed Insights 90 or above in all four categories** (Performance, Accessibility,
   Best Practices, SEO), **on mobile**. Desktop usually follows; mobile is the harder test and the one Google ranks on.
-- **The design comes from the mock-ups** in `sfi-prototype-public`, page by page, as each is accepted. That repository
-  stays where designs are worked out; this one is where accepted pages become production pages.
+- **The design comes from the mock-ups** in `sfi-prototype-public`, page by page, as each is accepted. **Once a page is
+  built here, this repository is its master copy:** changes to it are made here. After that the mock-ups are for options
+  SFI is still comparing.
+- **SFI's editors change words and photos in CloudCannon.** Layouts are fixed (`BUILDING-A-PAGE.md`). While we test,
+  CloudCannon reads this GitHub repository; SFI's own GitLab repository comes later (Scott and Kaden, 11 Dec 2026).
+  **CloudCannon saves its edits straight to the branch it reads, so pull before starting any work.**
 - **The words do not change.** Every page keeps sfi.ca's address, title, description, headings in their order, body
   text, the links inside the text, alt text and structured data, word for word. SFI's SEO team may rewrite copy later;
   we don't.
 - **Both a dark and a light version exist** until SFI chooses one.
-- **The order:** the shared pieces and `/customs-broker/` first, as the pilot; then `/logistics/` and
-  `/ecommerce-fulfillment/`; the homepage last, because its fly-over needs a loading plan of its own; then
-  `/section-321-fulfillment/` and `/our-locations/`, and the rest of the site after them.
+- **The order** (Kaden, 11 Dec 2026): the shared pieces and `/customs-broker/`, tested in CloudCannon; then the homepage,
+  whose fly-over needs a loading plan of its own (§14); then the blog, so SFI's SEO team can start adding posts. After
+  those, the 12 office pages and every page with no undecided options, then the pages with options once SFI has chosen.
 
 ## 2. Where each thing comes from
 
@@ -38,6 +42,10 @@ A value comes from exactly one of these places. **If none of them states it, it 
 | Words, headings and their levels, links in the text, alt text, `<title>`, meta description, canonical address, robots directive, Open Graph tags, structured data (JSON-LD, breadcrumbs) | **sfi.ca's live page, read again when the page is ported.** It changes: `/customs-broker/` carried FAQ structured data on 26 Nov and none on 29 Nov. The mock-up carries the same words, and the copy check (§3) proves it |
 | Engineering choices: fonts, images, scripts, caching, redirects, headers | **This guide** |
 | Business facts: phone numbers, addresses, figures, the business's age | **sfi.ca**, as it stands. Where sfi.ca disagrees with itself (the age is 65, 70 or "since 1953" on different pages), the page keeps its own words and the clash goes to SFI |
+
+**Where the words are kept:** each page's content file, `src/content/pages/<address>.md`, which the editors change. Once
+SFI is editing there, that file is right and the old site is history. What every page repeats, the menu and the footer, is
+in `src/content/site/`.
 
 **When two sources disagree:** on words, sfi.ca wins. On an engineering point, this guide wins over the mock-up — for
 example, the mock-ups fade the main heading in, and production never does (§8). Either way, **the difference is written
@@ -63,7 +71,8 @@ A page is accepted only when all of these hold. Each is measured, not judged by 
    held moment and once in real time.
 5. **Reduced motion** (§8), keyboard focus visible on every control, contrast computed for both themes (§10), no
    console errors, no sideways scroll at any width.
-6. **`dist/` holds every page after a build.** A build can exit cleanly and still write no pages (§15).
+6. **`npm run check` finds nothing to fix** (`BUILDING-A-PAGE.md`).
+7. **`dist/` holds every page after a build.** A build can exit cleanly and still write no pages (§15).
 
 ### How it's measured
 
@@ -97,33 +106,33 @@ A page is accepted only when all of these hold. Each is measured, not judged by 
 
   ```
   src/
-    layouts/BaseLayout.astro    ← the <head>, the header, the footer, the one is:global block (§4, §8)
-    components/site/            ← the pieces every page shares: Header, Footer, Sprite, ClosingBand, MarkBackground
-    components/ui/              ← small building blocks: Button, Card, FaqItem …
-    components/sections/        ← section shapes used on more than one page
+    layouts/BaseLayout.astro    ← the <head>, the header, the footer
+    components/site/            ← Header, Footer, Sprite (the icons)
+    components/ui/              ← small building blocks: Section, Text, Button, Card, Photo …
+    components/sections/        ← section shapes used on more than one page: PageHero, Faq, ClosingBand …
+    components/pictures/        ← moving pictures: the shared frame, and a folder of each page's own
     pages/                      ← one folder per address: pages/customs-broker/index.astro → /customs-broker/
+    content/pages/              ← each page's words and photos, which SFI edits in CloudCannon
+    content/site/               ← the menu and the footer
     scenes/                     ← the drawing kit, the shared pictures, each page's own pictures (§8)
-    styles/global.css
+    styles/                     ← site-wide styles; pages/ holds each page's own
     assets/images/              ← raster images Astro optimises (§7)
     assets/fonts/               ← the woff2 files; the build gives them versioned names (§6)
   public/                       ← copied as is: icons/, _headers, _redirects, robots.txt
-  tools/                        ← the copy check, the Lighthouse run
+  tools/                        ← the rule check, the Lighthouse run
   ```
 
-- **Mobile-first CSS.** The base styles are the phone layout; wider screens add to them with `min-width` queries. The
-  mock-ups mix `max-width` and `min-width` queries. **Their values carry over; the direction is turned around.**
-- **`global.css` holds only:** the colour tokens for both themes, the reset, the type scale, layout utilities
-  (`.wrap`, `.section`, the grids), the z-index scale, and the `@font-face` rules with their fallback metric overrides
-  (§6). **Each component's own styles live in that component's scoped `<style>`.** Never define the same class in both.
-- **Classes that scripts add at runtime** (`js`, `in`, `idle`, `on`, `reduce` and their kin in the mock-ups) **go in
-  one `<style is:global>` block in `BaseLayout.astro`, and nothing else does.** A class added by a script can never
-  match Astro's scoped selectors.
-- **A component a parent positions takes a `class` prop, applies it to its root, and spreads its other props onto the
-  same root.** Without the spread, the parent's scoped style silently matches nothing (§15).
-- **Shared components get their words as props.** A component used on more than one page holds no text of its own.
-  A section that only one page has can stay as markup in that page's file: pages share a level of intensity, not a set
-  of sections.
-- **The theme is fixed when the site is built.** Both colour sets ship in `global.css`. `<html data-theme="…">` comes
+- **Three levels of styling: site, component, page** (`BUILDING-A-PAGE.md`), each in a CSS cascade layer:
+  `@layer site, component, page;`, declared once in `BaseLayout.astro`'s `<head>`. **Why layers:** Astro bundles styles per
+  page, and the order the bundles load in can change as pages are added. Layers fix who wins whatever that order is.
+  Between two components there is no order, so a component's rule that another may need to change is written in `:where()`.
+- **Plain `.css` files, not Astro's scoped `<style>`.** This replaces the first plan. About a third of these rules react to
+  classes the scripts add (`js`, `in`, `on`, `lit`, `reduce`), to the theme on `<html>`, or to shapes the scripts draw. A
+  scoped style can't match any of those.
+- **Mobile-first CSS.** The base styles are the phone layout; wider screens add to them with `min-width` queries.
+- **Shared components get their words as props** and hold none of their own. A section only one page has stays as markup in
+  that page's file.
+- **The theme is fixed when the site is built.** Both colour sets ship in `tokens.css`. `<html data-theme="…">` comes
   from one setting (dark until SFI chooses). No switch, no script. The mock-ups' dark/light switch and `?theme=` are not
   ported; a light build can be made for SFI to compare.
 
@@ -155,7 +164,7 @@ keep the faster one.
 
 - **Space Grotesk** (400, 500, 600, 700) and **IBM Plex Mono** (400, 500), as in the mock-ups. Both are under the SIL
   Open Font License, which allows self-hosting and subsetting.
-- **Served from our own site, woff2 only**, from `src/assets/fonts/`, which `global.css` points at with relative
+- **Served from our own site, woff2 only**, from `src/assets/fonts/`, which `fonts.css` points at with relative
   `url()`s. The build gives each file a versioned name under `/_astro/`, so it can be cached for a year (§12); a file
   in `public/` keeps its name and can't be. No Google Fonts: their stylesheet blocks the first
   paint and costs two extra connections. On the mock-ups, render-blocking requests (that stylesheet, the CSS and the
@@ -172,7 +181,7 @@ keep the faster one.
 
 ## 7. Images
 
-- **Raster images go through Astro** (`src/assets/images/`, `<Picture>`). Images left in `public/` are not optimised.
+- **Raster images go through Astro** (`src/assets/images/`, `<Picture>`; an editable photo, `<Photo>`). Images left in `public/` are not optimised.
 - **State the formats:** `formats={['avif', 'webp']}`. `<Picture>` makes WebP only unless told otherwise, and nothing
   in the build looks wrong when AVIF is missing.
 - **Size to the slot:** state `widths` and `sizes` for each image, the largest no more than twice its widest shown
@@ -209,8 +218,9 @@ fails, shows everything at rest.
   - scroll listeners are passive and throttled to one per frame.
 - **Reduced motion** (`prefers-reduced-motion: reduce`): no entrances, no loops, no hover movement. Every picture is
   shown complete and still, and anchor jumps are instant.
-- **The kit (`src/scenes/site.js`) is the mock-ups' `site.js` with six changes,** each marked *Production change* and
-  each applied by the port script, so a re-port keeps them:
+- **The kit (`src/scenes/site.js`) is the mock-ups' `site.js` with seven changes,** each marked *Production change*. It is
+  kept by hand now: the script that copied it across is gone (§17).
+  - the mouse effects are off in CloudCannon's editor, where a tilting card is hard to type in;
   - the theme switch removed;
   - the pictures start in a task of their own, after the rest of the start-up;
   - they are built a few at a time (about 30 ms a batch), yielding between, instead of all in one task;
@@ -306,8 +316,9 @@ fails, shows everything at rest.
 - **SFI's tracking** — on 20 Nov sfi.ca ran two Google Tag Manager containers, two GA4 tags, Google Ads and Hotjar — is
   **SFI's SEO team's decision.** Each tag that comes back is added on its own and measured in place (checkpoints c and
   d). On a phone, tags like these can cost more than everything else on the page.
-- **The contact form, when `/contact/` is built:** our own HTML form posting to a small Cloudflare Pages Function that
-  checks it and passes it on, instead of Ninja Forms and reCAPTCHA.
+- **The contact form, when the first page that has one is built:** our own HTML form posting to a small Cloudflare Pages
+  Function that checks it and passes it on, instead of Ninja Forms and reCAPTCHA. ⚠ **If CloudCannon hosts the site, there
+  is no Cloudflare Pages Function**, so what the form posts to has to be decided again (§16).
   - Spam is stopped with a hidden trap field and a minimum time to submit. A bot that fails either gets the same
     "thank you" as a person, and its message is not passed on.
   - A missing setting or a provider that is down is treated as a failure, with a fallback (the phone number) and an
@@ -332,13 +343,9 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
 
 ## 15. Astro traps (from the playbook, observed on Astro 6.4.8 — ⚠ this site is on 7.4.13, and none is re-checked yet)
 
-- **A parent's scoped style reaches a child's root only if the child spreads its props there.** Otherwise it silently
-  matches nothing.
 - **`class` is not passed on automatically.** A component must accept a `class` prop and apply it.
 - **A top-level `await` in any module a page imports can stop the build writing pages**, with exit code 0 and no
   error. Keep `await` inside functions, and check `dist/` after every build.
-- **`:global()` inside `:has()` in a scoped style is emitted wrong and never matches.** Put rules that react to
-  script-added classes in the `is:global` block.
 - **Import paths are case-sensitive** on Cloudflare's Linux build machines, though not on Windows or macOS.
 - **A `<script>` inserted with `set:html` never runs.**
 - **Every `.astro` file needs its `---` fence**, even one holding only a `<style>`.
@@ -350,7 +357,9 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
 | Question | Who |
 |---|---|
 | Dark or light | SFI |
-| Production hosting, and who controls sfi.ca's DNS | Mike (SFI) |
+| Whether CloudCannon or Cloudflare serves the live site; who controls sfi.ca's DNS | Scott, Kaden and Mike (SFI) |
+| What the contact form posts to, if CloudCannon serves the site (§13) | Kaden |
+| The photos on `/customs-broker/`: three are placeholders, and the team photo needs clearing | SFI |
 | Which tracking tags come back | SFI's SEO team |
 | Where contact-form leads go | SFI |
 | Headings out of order, "Learn More" links, the business's age, and the other faults found on sfi.ca | SFI's SEO team |
@@ -358,11 +367,10 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
 | The CSCB badge's empty alt text (the badge carries meaning; sfi.ca's file calls it CBSA) | SFI's SEO team |
 | The blog's platform, and whether a first phase ships before 5 January 2027 | Scott and Kaden |
 | Cloudflare Access in front of staging | Kaden |
-| The stylesheet and scripts: bundled by Astro or plain files (§5, §8) | Measured at checkpoint (a) |
 
 ## 17. Records — filled in as the build goes
 
-- **Font fallback metric overrides** (§6), from `@capsizecss/metrics` 4.5.0, in `src/styles/global.css`:
+- **Font fallback metric overrides** (§6), from `@capsizecss/metrics` 4.5.0, in `src/styles/fonts.css`:
   - Space Grotesk on Arial: ascent 89.7072%, descent 26.6204%, line gap 0%, size-adjust 109.6903%;
   - IBM Plex Mono on Courier New: ascent 102.5167%, descent 27.5045%, line gap 0%, size-adjust 99.9837%.
 - **Contrast table, both themes** (§10): *not yet computed.*
@@ -396,7 +404,7 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
     Brokers. It was renamed `badge-cscb.jpg` on intake. Its alt text is empty on sfi.ca and stays empty here (§2), and
     that goes to SFI (§16).
 - **Not done in pass one:**
-  - `site.css` arrives whole in `global.css`, not split into components (§4);
+  - `site.css` arrives whole in `global.css`, not split into components (§4) — *done 11 Dec, below*;
   - no `favicon.ico`, and no square icon: sfi.ca's icon is 312×401.
 - **After the start-up fixes (§8), 30 Nov ~13:25:**
   - `profile-start.mjs` at 4×: blocking after first paint **672 → 231 ms**; the `DOMContentLoaded` handler 546 → 36 ms.
@@ -445,6 +453,25 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
     pictures.
   - **Not yet measured on staging.**
 
+### `/customs-broker/` — pass two, 11 Dec 2026
+
+- **Brought up to the mock-up at `25f864a`**, with its words and photos in a content file for CloudCannon. The options the
+  mock-up offers SFI are left out until SFI chooses.
+- **Rebuilt from shared components** on three levels of styling (§4), its look unchanged. The page's own file went from 401
+  lines to 156, its own styles to 92.
+- **How "unchanged" was measured:** every element's position, size and computed style, before and after, in both themes: at
+  18 widths from 320 to 1920 px, with scripts on and off; and at four of them, hovered and focused. Nothing a visitor can see moved; one
+  invisible wrapper in section 02 is 4 px taller. Screenshots at 390, 820 and 1440 px match, apart from a photo's faint
+  resampling noise at some widths. All 109 pieces of text match the mock-up's.
+- **What changed on purpose:** the hero is labelled by the H1, not the H2; two heading ids are named for their sections
+  (`h-section-321`, `h-talk`); the plus icons in the FAQ are hidden from screen readers.
+- **`tools/port-customs-broker.py` is deleted.** It overwrote the page with the mock-up's markup, which would now undo all
+  of this. Changes to the page are made here (§1).
+- **Speed:** local Lighthouse, three runs: median **100 in all four categories**, LCP 1.12 s, blocking time 6 ms, CLS 0
+  (`benchmarkIndex` 2,842, 1,547 and 1,506).
+- **Photos:** three on this page are Unsplash placeholders, and SFI has to clear the team photo. Neither goes live as is (§16).
+- **Not tested yet:** editing in CloudCannon itself; staging.
+
 ### Baseline — the mock-ups on PageSpeed, mobile, 30 Nov 2026 (one run each, `sfi-prototype-public` at `c2e5a1b`)
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | Total Blocking Time | CLS |
@@ -459,6 +486,9 @@ SEO is low on every page because the mock-ups are hidden from search on purpose.
 ---
 
 **Changes:**
+- v0.5, 11 Dec 2026 — three levels of styling and plain CSS files in place of scoped styles (§4); content files and
+  CloudCannon (§1, §2); the new order (§1); this repository as a built page's master copy (§1); `BUILDING-A-PAGE.md` and
+  `npm run check` (§3); the `/customs-broker/` records (§17).
 - v0.4, 30 Nov 2026 — the staging result; fonts through the build, cached for a year (§6); the security headers,
   and why HSTS and a full CSP wait (§12).
 - v0.3, 30 Nov 2026 — the kit's six changes and `profile-start.mjs` (§8); the images served from this site, the CSCB

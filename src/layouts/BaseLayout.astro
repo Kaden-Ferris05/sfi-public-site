@@ -1,38 +1,64 @@
 ---
 // BaseLayout.astro — every page's <head>, in BUILD-GUIDE §5's order, and the pieces every page shares.
-// Astro adds the page's stylesheet to the end of the <head> itself (the departure §5 measures at checkpoint (a)).
-import '../styles/global.css';
+// Astro adds the stylesheets to the end of the <head> itself (the departure §5 measures at checkpoint (a)).
+import '../styles/fonts.css';
+import '../styles/tokens.css';
+import '../styles/base.css';
+import '../styles/layout.css';
+import '../styles/drawing.css';
 import Sprite from '../components/site/Sprite.astro';
 import Header from '../components/site/Header.astro';
 import Footer from '../components/site/Footer.astro';
-import { THEME } from '../data/site';
-// The H1's font file, through the build, so this preload asks for exactly the versioned file global.css asks for
+import { SITE, THEME } from '../data/site';
+// The H1's font file, through the build, so this preload asks for exactly the versioned file fonts.css asks for
 // (BUILD-GUIDE §6: check the two match after every build).
 import fontH1 from '../assets/fonts/space-grotesk-latin-600-normal.woff2?url';
 
 interface Props {
-  title: string;
-  description: string;
-  canonical: string;
-  robots: string;
-  og?: Record<string, string>;
+  address: string;                     // the page's address, with both slashes: "/customs-broker/"
+  seo: { title: string; description: string };
+  robots?: string;
+  og?: Record<string, string>;         // only what sfi.ca's page has differently from the usual, or on top of it
   lang?: string;
 }
-const { title, description, canonical, robots, og = {}, lang = 'en-US' } = Astro.props;
+const { address, seo, og = {}, lang = 'en-US' } = Astro.props;
+// The usual, read from sfi.ca on 2026-11-30. Check them against each page's own as it is built (BUILD-GUIDE §2).
+const { robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' } = Astro.props;
+const icon = `${SITE}/icons/sfi-icon.png`;
+const social = {
+  'og:locale': 'en_US',
+  'og:type': 'website',
+  'og:title': seo.title,
+  'og:description': seo.description,
+  'og:url': SITE + address,
+  'og:site_name': 'Strader-Ferris International',
+  'og:image': icon,
+  'og:image:secure_url': icon,
+  'og:image:width': '312',
+  'og:image:height': '401',
+  'og:image:alt': 'blue logo favicon SFI',
+  'twitter:card': 'summary',
+  'twitter:title': seo.title,
+  'twitter:description': seo.description,
+  ...og,
+};
 ---
 <!doctype html>
 <html lang={lang} data-theme={THEME}>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title}</title>
+<title>{seo.title}</title>
+{/* The three levels of styling, weakest first: whatever order the files load in, a component's styles beat the site's, and
+    a page's beat both (BUILDING-A-PAGE.md). */}
+<style is:inline>@layer site, component, page;</style>
 <link rel="preload" href={fontH1} as="font" type="font/woff2" crossorigin>
 <link rel="icon" href="/icons/sfi-icon.png" sizes="192x192">
 <link rel="apple-touch-icon" href="/icons/sfi-icon.png">
-<meta name="description" content={description}>
-<link rel="canonical" href={canonical}>
+<meta name="description" content={seo.description}>
+<link rel="canonical" href={SITE + address}>
 <meta name="robots" content={robots}>
-{Object.entries(og).map(([k, v]) => (k.startsWith('twitter:') ? <meta name={k} content={v}> : <meta property={k} content={v}>))}
+{Object.entries(social).map(([k, v]) => (k.startsWith('twitter:') ? <meta name={k} content={v}> : <meta property={k} content={v}>))}
 <slot name="head" />
 </head>
 <body>

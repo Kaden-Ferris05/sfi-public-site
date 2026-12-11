@@ -1,0 +1,22 @@
+---
+// Section.astro — one section of a page.
+//   id      names it: its heading's id is "h-" + this, which SectionHeading sets
+//   look    "band" (the lighter colour) or "dots" (the darker one, with the blue dot grid). Sections usually alternate.
+//   joined  it runs straight on from the section before, with no line and no gap
+//   wrap    classes for the box inside it, which keeps to the page's width: "cols" for two columns, and the page's own
+//   slot="behind"  something behind the words, such as MarkBackground
+interface Props {
+  id: string;
+  look: 'band' | 'dots';
+  joined?: boolean;
+  wrap?: string;
+  class?: string;
+}
+const { id, look, joined = false, wrap, class: className } = Astro.props;
+---
+<section class:list={['section', look === 'band' ? 'band' : 'grid', { flush: joined }, className]} id={id} aria-labelledby={`h-${id}`}>
+  <slot name="behind" />
+  <div class:list={['wrap', wrap]}>
+    <slot />
+  </div>
+</section>

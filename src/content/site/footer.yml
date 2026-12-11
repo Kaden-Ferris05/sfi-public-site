@@ -1,0 +1,48 @@
+# The foot of every page: the three offices, then the legal line.
+offices:
+  - name: "SFI CANADA - PRESCOTT"
+    link: "/our-locations/prescott/"
+    country: "Canada"
+    address: |-
+      850 Sophia Street
+      Prescott, Ontario
+      CA. K0E 1T0
+    phone: "613.925.4271"
+    fax: "(613) 925-4537"
+    hours_heading: "Hours of Operation"
+    hours: |-
+      Monday-Friday
+      8:30am-5:00pm
+  - name: "SFI CANADA - BROCKVILLE"
+    link: "/our-locations/brockville/"
+    country: "Canada"
+    address: |-
+      198 Pearl St E
+      Brockville, Ontario
+      CA
+    phone: "613.925.4271"
+    fax: "(613) 925-4537"
+    hours_heading: "Hours of Operation"
+    hours: |-
+      Monday-Friday
+      8:30am-4:00pm
+  - name: "SFI USA"
+    link: "/our-locations/ogdensburg/"
+    country: "United States"
+    address: |-
+      808 Commerce Park
+      Ogdensburg, New York
+      USA 13669
+    phone: "613.925.4271"
+    fax: "(315) 394-0052"
+    hours_heading: "US Hours of Operation"
+    hours: |-
+      Monday-Friday
+      9:00am-5:30pm
+copyright: "Copyright © 2026 Strader-Ferris International."
+rights: "All Rights Reserved"
+legal_links:
+  - label: "Terms and Conditions"
+    link: "/docs/sfi_terms_and_conditions.pdf"
+  - label: "Privacy Policy"
+    link: "/privacy-policy/"

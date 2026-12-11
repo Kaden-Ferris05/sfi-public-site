@@ -1,0 +1,12 @@
+---
+// Notice.astro — a dated notice, or a programme that ended: a card with a red edge.
+//   slot="picture"  the small picture at its left; between its tags, the words
+import Card from '../ui/Card.astro';
+import './Notice.css';
+---
+<Card class="notice">
+  <slot name="picture" />
+  <div data-reveal="stagger">
+    <slot />
+  </div>
+</Card>

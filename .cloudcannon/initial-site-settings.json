@@ -1,0 +1,10 @@
+{
+  "mode": "hosted",
+  "ssg": "astro",
+  "build": {
+    "install_command": "npm ci",
+    "build_command": "npm run build",
+    "output_path": "dist",
+    "node_version": "24"
+  }
+}

@@ -1,0 +1,72 @@
+/* TrustBadges.css — COMPONENT. The three programme logos on white plates, as stops on one line, with the sentence beneath. Once in view
+   the line draws; then a light sweeps along it every six seconds, and an outline passes round each plate as it crosses. */
+
+@layer component {
+  .trust { padding: clamp(48px, 3vw + 30px, 76px) 0; background: var(--band); }
+  .trust .wrap { display: flex; flex-direction: column; align-items: center; gap: clamp(26px, 2vw + 12px, 38px); text-align: center; }
+  .trust p { margin: 0; max-width: 760px; color: var(--body); }
+  /* A lighter band straight after it is the same colour, so a line marks where the two meet */
+  .trust + .section.band { border-top: 1px solid var(--line); }
+
+  .trust .plates { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; }
+  .trust .plate {
+    position: relative; display: grid; place-items: center;
+    width: clamp(150px, 18vw + 20px, 248px); aspect-ratio: 2 / 1; padding: clamp(12px, 1.3vw, 18px);
+    border-radius: 16px; background: #FFFFFF; border: 1px solid var(--line); box-shadow: var(--plate-shadow);
+  }
+  .trust .plate img { display: block; width: auto; height: auto; max-width: 100%; max-height: 100%; }
+  .trust .plate .sheen { position: absolute; inset: 0; border-radius: inherit; overflow: hidden; pointer-events: none; }
+  .trust .plate .sheen::before {
+    content: ""; position: absolute; top: 0; bottom: 0; left: -40%; width: 40%; pointer-events: none;
+    background:
+      linear-gradient(90deg, transparent, var(--accent), transparent) top / 100% 2px no-repeat,
+      linear-gradient(90deg, transparent, var(--accent), transparent) bottom / 100% 2px no-repeat;
+    filter: drop-shadow(0 0 4px var(--accent));
+  }
+  @media (min-width: 640px) {
+    /* the line spans the three plates exactly, so the light's timing fits them at every width */
+    .trust .plates { width: max-content; gap: clamp(30px, 3.4vw, 56px); position: relative; isolation: isolate; }
+    .trust .plates::before {
+      content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; margin-top: -1px; z-index: -1; border-radius: 2px;
+      background: var(--rt-core); box-shadow: 0 0 0 1px var(--runner-edge), 0 0 12px var(--hub-glow); transform-origin: left center;
+    }
+    .trust .plates::after {   /* the light, which runs behind the plates */
+      content: ""; position: absolute; top: 50%; left: 0; z-index: -1; width: 18px; height: 18px; margin: -9px 0 0 -9px; border-radius: 50%; pointer-events: none; opacity: 0;
+      background: var(--runner);
+    }
+    .trust .plate::before, .trust .plate::after {   /* a stop at each side of a plate */
+      content: ""; position: absolute; top: 50%; width: 10px; height: 10px; margin-top: -5px; border-radius: 50%;
+      background: var(--hub); box-shadow: 0 0 0 3px var(--hub-ring), 0 0 12px var(--hub-glow);
+    }
+    .trust .plate::before { left: -5px; }
+    .trust .plate::after { right: -5px; }
+    .js:not(.reduce) .trust:not(.on) .plates::before { transform: scaleX(0); }
+    .js:not(.reduce) .trust.on .plates::before { transition: transform 1.5s cubic-bezier(.45, .05, .25, 1) .15s; }
+    .js:not(.reduce) .trust.on .plates::after { animation: trust-sweep 6s linear .15s infinite; }
+    .js:not(.reduce) .trust .plate::before, .js:not(.reduce) .trust .plate::after { transition: background-color .3s ease, box-shadow .3s ease; }
+    .js:not(.reduce) .trust:not(.on) .plate::before, .js:not(.reduce) .trust:not(.on) .plate::after { background: var(--idle); box-shadow: none; }
+    .js:not(.reduce) .trust.on .plate:nth-child(1)::before { transition-delay: .15s; }
+    .js:not(.reduce) .trust.on .plate:nth-child(1)::after { transition-delay: .62s; }
+    .js:not(.reduce) .trust.on .plate:nth-child(2)::before { transition-delay: .8s; }
+    .js:not(.reduce) .trust.on .plate:nth-child(2)::after { transition-delay: 1.02s; }
+    .js:not(.reduce) .trust.on .plate:nth-child(3)::before { transition-delay: 1.14s; }
+    .js:not(.reduce) .trust.on .plate:nth-child(3)::after { transition-delay: 1.6s; }
+  }
+  @media (max-width: 639px) {
+    .trust .plates { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; width: 100%; }
+    .trust .plate { width: auto; border-radius: 12px; padding: 9px; }
+  }
+  .js:not(.reduce) .trust.on .plate { animation: trust-ring 6s ease-out infinite; }
+  .js:not(.reduce) .trust.on .plate .sheen::before { animation: trust-edge 6s linear infinite; }
+  .js:not(.reduce) .trust.on .plate:nth-child(1), .js:not(.reduce) .trust.on .plate:nth-child(1) .sheen::before { animation-delay: .15s; }
+  .js:not(.reduce) .trust.on .plate:nth-child(2), .js:not(.reduce) .trust.on .plate:nth-child(2) .sheen::before { animation-delay: .7s; }
+  .js:not(.reduce) .trust.on .plate:nth-child(3), .js:not(.reduce) .trust.on .plate:nth-child(3) .sheen::before { animation-delay: 1.25s; }
+  @keyframes trust-sweep { 0% { left: 0; opacity: 0; } 1.5% { opacity: 1; } 23.5% { opacity: 1; } 25%, 100% { left: 100%; opacity: 0; } }
+  /* the edge light keeps the line's speed (about 540 px a second) */
+  @keyframes trust-edge { 0% { left: -40%; } 10%, 100% { left: 100%; } }
+  @keyframes trust-ring {
+    0%, 15%, 100% { border-color: var(--line); box-shadow: var(--plate-shadow); }
+    3%, 8% { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent-line), 0 0 22px var(--hub-glow), var(--plate-shadow); }
+  }
+  .reduce .trust .plates::after, .reduce .trust .plate .sheen { display: none; }
+}

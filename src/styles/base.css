@@ -1,0 +1,71 @@
+/* base.css — SITE-WIDE. How plain headings, paragraphs, links and photos look, how things fade in as they come into view,
+   and the light that follows the mouse. */
+
+@layer site {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; scroll-padding-top: calc(var(--header-h) + 16px); }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--body);
+    font-family: var(--font);
+    font-size: 18px;
+    line-height: 1.65;
+    text-rendering: optimizeLegibility;
+    transition: background-color .25s ease, color .25s ease;
+  }
+  @media (min-width: 1024px) { body { font-size: 19px; } }
+
+  h1, h2, h3 { color: var(--fg); font-weight: 600; letter-spacing: -.02em; line-height: 1.12; margin: 0; }
+  h1 { font-size: clamp(2.15rem, 1.4rem + 3vw, 3.5rem); letter-spacing: -.03em; }
+  h2 { font-size: clamp(1.7rem, 1.25rem + 1.6vw, 2.4rem); }
+  h3 { font-size: 1.18rem; letter-spacing: -.01em; line-height: 1.3; }
+  p { margin: 0 0 1em; }
+  p:last-child { margin-bottom: 0; }
+  a { color: var(--link); text-underline-offset: .18em; text-decoration-thickness: 1px; }
+  a:hover { text-decoration-thickness: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  img { max-width: 100%; height: auto; }
+  ul { margin: 0; padding: 0; }
+  b, strong { color: var(--fg); font-weight: 600; }
+
+  .lede { font-size: 1.12em; color: var(--fg); }
+  .measure { max-width: 680px; }
+  .mono {
+    font-family: var(--font-mono);
+    font-size: .72rem;
+    letter-spacing: .12em;
+    text-transform: uppercase;
+  }
+  .skip { position: absolute; left: -9999px; top: 8px; z-index: 100; padding: 8px 14px; background: var(--surface); color: var(--fg); }
+  .skip:focus { left: 16px; }
+
+  /* ---------- The feel (Kaden, 3 Dec) — with a mouse only, and none for reduced motion; what they do is in src/scenes/site.js, part 9 ----------
+     The call to action: every red button is one component, .btn-action, with its own words on each page (the header's
+     Let's Talk is the same red at the slim line's size). It is magnetic — near it, it leans toward the pointer and springs
+     back when the pointer leaves. The lean is the translate property, so it never meets a reveal's transform or the
+     arrow's slide.
+     The cards: every card (.c3) tilts toward the pointer while the pointer is over it, on top of its own hover — the lift,
+     the border and the glow are unchanged. The tilt is the transform property, set by site.js only while it runs.
+     The spotlight: a soft light that follows the pointer, under the header — screened over the dark theme so the navy
+     lights up around it, a faint blue tint on the light one. */
+  .spot {
+    --spot-d: 252px;   /* a third of the first 760 (Kaden, 3 Dec: "considerably too large") */
+    position: fixed; left: 0; top: 0; z-index: 59; width: var(--spot-d); height: var(--spot-d);
+    margin: calc(var(--spot-d) / -2) 0 0 calc(var(--spot-d) / -2); border-radius: 50%; pointer-events: none;
+    background: radial-gradient(closest-side, var(--spot), var(--spot) 6%, transparent);
+    mix-blend-mode: var(--spot-blend); opacity: 0; transition: opacity .4s ease; will-change: transform;
+  }
+  .spot.on { opacity: 1; }
+  .spot.on.near { opacity: .2; }   /* at a call to action the light steps back, so the red is not washed out */
+  @media print { .spot { display: none; } }
+
+  /* ---------- Motion — one animation per section, once, short, none for reduced motion ---------- */
+  .js:not(.reduce) [data-reveal="fade"] { opacity: 0; transform: translateY(14px); transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1); }
+  .js:not(.reduce) [data-reveal="fade"].in { opacity: 1; transform: none; }
+  .js:not(.reduce) [data-reveal="stagger"] > * { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
+  .js:not(.reduce) [data-reveal="stagger"].in > * { opacity: 1; transform: none; }
+  .js:not(.reduce) [data-reveal="draw"] .draw { transition: stroke-dashoffset 1.5s cubic-bezier(.45, .05, .25, 1); transition-delay: calc(var(--d, 0) * 1ms); }
+  .js:not(.reduce) [data-reveal="draw"] .after { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .4s ease, transform .4s cubic-bezier(.2, .9, .3, 1.4); transition-delay: calc(var(--d, 0) * 1ms); }
+  .js:not(.reduce) [data-reveal="draw"].in .after { opacity: 1; transform: none; }
+}

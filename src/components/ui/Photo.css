@@ -1,0 +1,10 @@
+/* Photo.css — COMPONENT. A photo in a frame. It fills the frame and is cropped to fit, so the page that uses it sets the
+   frame's shape (aspect-ratio) and any photo an editor uploads will fit. */
+
+@layer component {
+  .photo {
+    position: relative; margin: 0; overflow: hidden;
+    border: 1px solid var(--line); border-radius: 16px; background: var(--map-bg); box-shadow: var(--shadow);
+  }
+  .photo img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; display: block; }
+}

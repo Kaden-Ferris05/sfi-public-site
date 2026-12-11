@@ -1,0 +1,21 @@
+---
+// Button.astro — every button.
+//   button  { label, link } from the content file
+//   look    "solid" (red, the default) or "outline"
+//   prop    where the button is in the content file, e.g. "why.button". Leave it out inside an editable list, where each
+//           button is one of the list's items.
+import Icon from './Icon.astro';
+import Text from './Text.astro';
+import { href } from '../../data/content';
+import './Button.css';
+
+interface Props {
+  button: { label: string; link: string };
+  look?: 'solid' | 'outline';
+  prop?: string;
+  [attribute: string]: unknown;
+}
+const { button, look = 'solid', prop, class: className, ...rest } = Astro.props as any;
+const item = prop ? {} : { 'data-editable': 'array-item' };
+---
+<a class:list={['btn', look === 'solid' ? 'btn-action' : 'btn-line', className]} href={href(button.link)} {...item} {...rest}><Text as="span" prop={prop ? `${prop}.label` : 'label'} text={button.label} /> <Icon name="arrow" /></a>

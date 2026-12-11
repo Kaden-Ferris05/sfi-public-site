@@ -1,0 +1,37 @@
+---
+// SectionHeading.astro — a section's number, its heading and, if it has one, its opening paragraph.
+//   section  the section's id
+//   prop     where its words are in the content file, e.g. "why"
+//   words    { heading, lede? } from the content file
+//   number   "01" …; left out, there is none
+//   as       h2 (the default), or whatever level sfi.ca gives it
+//   split    the heading and the opening paragraph side by side
+import SectionNumber from './SectionNumber.astro';
+import Text from './Text.astro';
+import './SectionHeading.css';
+
+interface Props {
+  section: string;
+  prop: string;
+  words: { heading: string; lede?: string };
+  number?: string;
+  as?: 'h2' | 'h3';
+  split?: boolean;
+}
+const { section, prop, words, number, as = 'h2', split = false } = Astro.props;
+---
+{split ? (
+  <div class="split-heading cols" data-reveal="stagger">
+    <div>
+      {number && <SectionNumber number={number} />}
+      <Text as={as} id={`h-${section}`} prop={`${prop}.heading`} text={words.heading} />
+    </div>
+    {words.lede && <Text class="lede" prop={`${prop}.lede`} text={words.lede} />}
+  </div>
+) : (
+  <>
+    {number && <SectionNumber number={number} />}
+    <Text as={as} id={`h-${section}`} prop={`${prop}.heading`} text={words.heading} />
+    {words.lede && <Text class="lede" prop={`${prop}.lede`} text={words.lede} />}
+  </>
+)}

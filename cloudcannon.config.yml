@@ -1,0 +1,168 @@
+# cloudcannon.config.yml — what SFI's SEO team sees when they open this site in CloudCannon. Nothing in this file appears
+# on the site itself. Every setting: https://cloudcannon.com/documentation/developer-reference/configuration-file/
+
+collections_config:
+  pages:
+    path: src/content/pages
+    url: "/[full_slug]/"          # customs-broker.md shows up as /customs-broker/
+    name: Pages
+    singular_name: Page
+    icon: article
+    description: Every page of the website. Open one to edit its words.
+    _enabled_editors: [visual, data]
+    # A page's address comes from its file name, so adding, renaming or deleting one is our job, not an editor's.
+    disable_add: true
+    disable_add_folder: true
+    disable_file_actions: true
+
+  site:
+    path: src/content/site
+    disable_url: true
+    name: Site details
+    singular_name: Site details
+    icon: settings
+    description: What every page shows, kept in one place. Change it here and it changes everywhere.
+    _enabled_editors: [data]
+    disable_add: true
+    disable_add_folder: true
+    disable_file_actions: true
+
+# The boxes in the editor's sidebar, matched by the names used in the content files. One list for every page, so a name
+# means the same thing on all of them.
+_inputs:
+  # A page's sections
+  seo: { type: object, label: "Google listing" }
+  hero: { type: object, label: "Top of the page" }
+  trust: { type: object, label: "Badges" }
+  why: { type: object, label: "Why choose SFI" }
+  what: { type: object, label: "What is a customs broker" }
+  services: { type: object, label: "Services" }
+  systems: { type: object, label: "Systems" }
+  who: { type: object, label: "Who we support" }
+  industries: { type: object, label: "Industries" }
+  notice: { type: object, label: "Section 321" }
+  closing: { type: object, label: "Closing message" }
+  faq: { type: object, label: "Questions" }
+
+  # Google listing
+  title: { type: text, label: Title, comment: "The blue link in Google. Around 60 characters.", options: { required: true } }
+  description: { type: textarea, label: Description, comment: "The grey text under the link. Around 155 characters.", options: { required: true } }
+
+  # One-line words: no bold, no links
+  heading: { type: text, label: Heading, options: { required: true } }
+  subheading: { type: text, label: Subheading, options: { required: true } }
+  list_intro: { type: text, label: "Line above the list", options: { required: true } }
+  point: { type: text, label: Words, options: { required: true } }
+  name: { type: text, label: Name, options: { required: true } }
+  question: { type: text, label: Question, options: { required: true } }
+  label: { type: text, label: Words, options: { required: true } }
+  link:
+    type: url
+    label: Goes to
+    comment: 'A page on this site starts and ends with "/", like /contact/'
+    options: { required: true, hide_link_to_file: true }
+
+  # Paragraphs: bold, italics and links only
+  intro:
+    type: html
+    label: Introduction
+    options: &rich { bold: true, italic: true, link: true, removeformat: true, undo: true, redo: true, required: true }
+  lede: { type: html, label: "Opening paragraph", options: *rich }
+  text: { type: html, label: Paragraph, options: *rich }
+  text_2: { type: html, label: "Second paragraph", options: *rich }
+  after_list: { type: html, label: "Paragraph below the list", options: *rich }
+  answer: { type: html, label: Answer, options: *rich }
+
+  # Lists an editor can add to, remove from and reorder
+  buttons: { type: array, label: Buttons, options: { structures: _structures.button } }
+  links: { type: array, label: Links, options: { structures: _structures.button } }
+  reasons: { type: array, label: Reasons, options: { structures: _structures.reason, min_items: 1 } }
+  duties: { type: array, label: Duties, options: { structures: _structures.duty, min_items: 1, max_items: 4 } }   # a fifth starts a second row, and hides its line
+  cards: { type: array, label: Cards, options: { structures: _structures.service, min_items: 1 } }
+  paragraphs: { type: array, label: Paragraphs, options: { structures: _structures.paragraph, min_items: 1 } }
+  questions: { type: array, label: Questions, options: { structures: _structures.question, min_items: 1 } }
+
+  audiences: { type: array, label: Cards, options: { structures: _structures.audience, min_items: 1 } }
+
+  # Photos. An upload is shrunk to 1,600 pixels and saved as WebP; the build then makes the smaller versions visitors get.
+  photo: { type: object, label: Photo }
+  src:
+    type: image
+    label: Photo
+    options:
+      required: true
+      allowed_sources: [site-files]
+      accepts_mime_types: [image/jpeg, image/png, image/webp]
+      paths: { uploads: src/assets/images/photos, uploads_use_relative_path: true }
+      width: 1600
+      height: 1600
+      resize_style: contain
+      mime_type: image/webp
+      prevent_resize_existing_files: true
+  alt: { type: text, label: "What the photo shows", comment: "One short sentence, for people who can't see it and for Google.", options: { required: true } }
+
+  button: { type: object, label: Button }
+
+  # Site details: the menu, then the foot of every page
+  small_links: { type: array, label: "Small links, top right", options: { structures: _structures.button } }
+  login: { type: object, label: "Login link" }
+  menu: { type: array, label: Menu, options: { structures: _structures.menu_item, min_items: 1 } }
+  submenu: { type: array, label: "Drops down to", options: { structures: _structures.button } }
+  offices: { type: array, label: Offices, options: { structures: _structures.office, min_items: 1, max_items: 3 } }
+  country: { type: select, label: Flag, options: { required: true, values: [Canada, United States] } }
+  address: { type: textarea, label: Address, options: { required: true } }
+  phone: { type: text, label: Phone, comment: "Dialled as written, with 1 in front", options: { required: true } }
+  fax: { type: text, label: Fax, options: { required: true } }
+  hours_heading: { type: text, label: "Line above the hours", options: { required: true } }
+  hours: { type: textarea, label: Hours, options: { required: true } }
+  copyright: { type: text, label: Copyright, options: { required: true } }
+  rights: { type: text, label: "Words after the copyright", options: { required: true } }
+  legal_links: { type: array, label: "Legal links", options: { structures: _structures.button } }
+
+  icon:
+    type: select
+    label: Icon
+    options:
+      required: true
+      values: [box, calc, cart, chip, clock, compass, doc, gift, inspect, medical, pallet, phone, return, screen, shelves, shield, store, swap, tag, truck]
+
+# What a new item in each list starts as.
+_structures:
+  button:
+    values:
+      - label: Link
+        value: { label: "", link: "" }
+  reason:
+    values:
+      - label: Reason
+        value: { point: "" }
+  duty:
+    values:
+      - label: Duty
+        value: { icon: doc, point: "" }
+  question:
+    values:
+      - label: Question
+        value: { question: "", answer: "" }
+  service:
+    values:
+      - label: Service
+        value: { icon: box, heading: "", text: "" }
+  audience:
+    values:
+      - label: Card
+        value: { photo: { src: "", alt: "" }, name: "", text: "" }
+  paragraph:
+    values:
+      - label: Paragraph
+        value: { text: "" }
+  menu_item:
+    values:
+      - label: Link
+        value: { label: "", link: "", submenu: [] }
+      - label: "Heading that only drops down"
+        value: { label: "", submenu: [] }
+  office:
+    values:
+      - label: Office
+        value: { name: "", link: "", country: Canada, address: "", phone: "", fax: "", hours_heading: "Hours of Operation", hours: "" }

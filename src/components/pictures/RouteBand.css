@@ -1,0 +1,18 @@
+/* RouteBand.css — COMPONENT. A route between a heading and its cards, drawn as the reader scrolls (src/scenes/site.js, the "band"
+   scene): a solid SFI mark at its start, a faint dashed way, the route drawn over it, then two lights running along it. */
+
+@layer component {
+  .svc-route { position: relative; height: 84px; margin: 0 0 26px; }
+  .svc-route > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: visible; }
+  @media (max-width: 719px) { .svc-route { height: 60px; } }
+
+  .svc-route .rides { opacity: 0; transition: opacity .6s ease; }
+  .svc-route.done .rides { opacity: 1; }
+
+  .svc-route .at-mark { display: none; }
+  .svc-route .mk { color: var(--hub); overflow: visible; }
+  .svc-route .mk-at { filter: drop-shadow(0 0 8px var(--hub-glow)); }
+  .js:not(.reduce) .svc-route .mk-at { opacity: 0; transition: opacity .6s ease; }
+  .js:not(.reduce) .svc-route.started .mk-at { opacity: 1; }
+  .js:not(.reduce) .svc-route.done .mk .mk-l { opacity: 1; animation: mk-run 4s linear infinite; animation-delay: calc(.4s + var(--k, 0s)); }
+}
