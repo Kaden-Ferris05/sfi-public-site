@@ -30,7 +30,7 @@ since:
   big_heading: "Over <strong>1,000,000</strong> Shipments Made Easy Since <strong>1953</strong>"
   subheading: "Because a strong trade partner matters now more than ever."
   photo:
-    src: "../../assets/images/photos/office-staff.webp"
+    src: "/src/assets/images/photos/office-staff.webp"
     alt: "Staff in white shirts and name lanyards standing together in a row"
   caption: "The SFI office staff – here to help"
 
