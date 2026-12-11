@@ -1,33 +1,14 @@
 /* The homepage's own behaviour, from the mock-up page's script, `sfi-prototype-public` at `25f864a`. Imported after the kit (site.js).
-   1. The large headings' words rise in turn.
-   2. The "70" counts up once.
-   3. Lights that run along the drawn routes stop while their picture is out of view.
-   4. The moving fly-over, on computers: it takes the still picture's place once it is ready.
-   5. The rise: the first section comes up over the fly-over, which zooms and hazes over as its words fade, and the travel
+   1. The "70" counts up once.
+   2. Lights that run along the drawn routes stop while their picture is out of view.
+   3. The moving fly-over, on computers: it takes the still picture's place once it is ready.
+   4. The rise: the first section comes up over the fly-over, which zooms and hazes over as its words fade, and the travel
       paths draw themselves down out of it. One function of the scroll position, so scrolling up replays it backwards.
    Production changes: nothing runs until the page has loaded, or is scrolled; the travel paths are measured once, when the
-   page's width changes, and not while it scrolls (BUILD-GUIDE §8); words and numbers are left alone in CloudCannon's editor. */
+   page's width changes, and not while it scrolls (BUILD-GUIDE §8); the number is left alone in CloudCannon's editor. */
 var root = document.documentElement;
 var reduce = root.classList.contains('reduce');
 var all = function (selector, el) { return Array.prototype.slice.call((el || document).querySelectorAll(selector)); };
-
-function words() {
-  all('[data-reveal="words"]').forEach(function (el) {
-    var i = 0;
-    Array.prototype.slice.call(el.childNodes).forEach(function (node) {
-      if (node.nodeType === 1) { node.classList.add('w'); node.style.setProperty('--i', i++); return; }
-      if (node.nodeType !== 3) return;
-      var parts = document.createDocumentFragment();
-      node.textContent.split(/(\s+)/).forEach(function (part) {
-        if (!part) return;
-        if (/^\s+$/.test(part)) { parts.appendChild(document.createTextNode(part)); return; }
-        var span = document.createElement('span');
-        span.className = 'w'; span.textContent = part; span.style.setProperty('--i', i++); parts.appendChild(span);
-      });
-      el.replaceChild(parts, node);
-    });
-  });
-}
 
 function countUp() {
   var el = document.querySelector('.ring .count'), to = el && parseInt(el.textContent, 10);
@@ -218,7 +199,7 @@ function rise() {
 }
 
 document.addEventListener('DOMContentLoaded', function () {
-  if (!window.inEditorMode && !reduce) { words(); countUp(); }
+  if (!window.inEditorMode && !reduce) countUp();
   restLights();
   rise();
 });

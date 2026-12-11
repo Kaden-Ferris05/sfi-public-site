@@ -65,6 +65,11 @@
   .js:not(.reduce) [data-reveal="fade"].in { opacity: 1; transform: none; }
   .js:not(.reduce) [data-reveal="stagger"] > * { opacity: 0; transform: translateY(16px); transition: opacity .55s ease, transform .55s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 80ms); }
   .js:not(.reduce) [data-reveal="stagger"].in > * { opacity: 1; transform: none; }
+  .js:not(.reduce) [data-reveal="words"] .w {   /* a large heading's words rise in turn (src/scenes/site.js wraps each one) */
+    display: inline-block; opacity: 0; transform: translateY(.42em);
+    transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms);
+  }
+  .js:not(.reduce) [data-reveal="words"].in .w { opacity: 1; transform: none; }
   .js:not(.reduce) [data-reveal="draw"] .draw { transition: stroke-dashoffset 1.5s cubic-bezier(.45, .05, .25, 1); transition-delay: calc(var(--d, 0) * 1ms); }
   .js:not(.reduce) [data-reveal="draw"] .after { opacity: 0; transform: scale(.6); transform-box: fill-box; transform-origin: center; transition: opacity .4s ease, transform .4s cubic-bezier(.2, .9, .3, 1.4); transition-delay: calc(var(--d, 0) * 1ms); }
   .js:not(.reduce) [data-reveal="draw"].in .after { opacity: 1; transform: none; }

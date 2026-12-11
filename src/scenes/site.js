@@ -3,7 +3,8 @@
    Changes from the mock-up, each marked "Production change": the theme switch removed; the pictures start
    in a task of their own and are built in batches; light specks the build has already placed
    (tools/bake-lights.mjs) are not placed again; route() reads --cw once per picture; near() searches
-   coarse to fine; the tilt, the magnet and the spotlight are off in CloudCannon's editor. */
+   coarse to fine; the tilt, the magnet and the spotlight are off in CloudCannon's editor;
+   a large heading's words can rise in turn. */
 /* sfi.ca mock-ups — shared behaviour for every page. Hand-built, 2026-11-29.
    1. (The mock-up's theme switch — removed here: the theme is fixed when the site is built, BUILD-GUIDE §4.)
    2. Reveals: each [data-reveal] plays once when it enters view. No motion for reduced-motion users.
@@ -701,8 +702,26 @@
     feel();
 
     /* 2. Reveals */
+    /* Production change: a "words" heading's words rise in turn, each in a box of its own; left alone in CloudCannon's editor */
+    function wrapWords(el) {
+      var i = 0;
+      function rises(box) { box.classList.add('w'); box.style.setProperty('--i', i++); }
+      Array.prototype.slice.call(el.childNodes).forEach(function (node) {
+        if (node.nodeType === 1) { rises(node); return; }
+        if (node.nodeType !== 3) return;
+        var parts = document.createDocumentFragment();
+        node.textContent.split(/(\s+)/).forEach(function (part) {
+          if (!part) return;
+          if (/^\s+$/.test(part)) { parts.appendChild(document.createTextNode(part)); return; }
+          var span = document.createElement('span');
+          span.textContent = part; rises(span); parts.appendChild(span);
+        });
+        el.replaceChild(parts, node);
+      });
+    }
     var items = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
     items.forEach(function (el) {
+      if (el.getAttribute('data-reveal') === 'words' && !reduce && !window.inEditorMode) wrapWords(el);
       if (el.getAttribute('data-reveal') === 'stagger') {
         Array.prototype.forEach.call(el.children, function (c, i) { c.style.setProperty('--i', i); });
       }

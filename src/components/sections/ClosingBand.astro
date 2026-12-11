@@ -40,7 +40,7 @@ const { words, id, number, large = false, prop = 'closing', as = 'h2' } = Astro.
     {words.panels && (
       <div class="glass" data-reveal="stagger" data-editable="array" data-prop={`${prop}.panels`}>
         {words.panels.map((panel) => (
-          <p data-editable="array-item"><Text as="strong" prop="heading" text={panel.heading} /><br><Text as="span" kind="rich" prop="text" text={panel.text} /></p>
+          <p data-editable="array-item"><Text as="strong" class="panel-heading" prop="heading" text={panel.heading} /><br><Text as="span" kind="rich" prop="text" text={panel.text} /></p>
         ))}
       </div>
     )}

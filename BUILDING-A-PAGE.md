@@ -143,5 +143,5 @@ The scripts in `src/scenes/` find things by these names: `.c3`, `.btn-action`, `
 `.closing .arcs`, `.section.grid.flush`, `.site-header`, `.talk`, `.menu-btn`, `.v2s` and what's inside it, `[data-scene]`,
 `[data-reveal]`, `[data-spots]`, and `.chips` on the customs broker page.
 
-**The hero's words never fade in** (`BUILD-GUIDE.md` §8). Anything else can, with `data-reveal="fade"` or, for a group,
-`data-reveal="stagger"`.
+**The hero's words never fade in** (`BUILD-GUIDE.md` §8). Anything else can, with `data-reveal="fade"`, for a group
+`data-reveal="stagger"` or, for a large heading, `data-reveal="words"`.

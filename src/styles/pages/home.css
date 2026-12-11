@@ -3,13 +3,6 @@
 @layer page {
   main .section { padding-block: clamp(76px, 6vw + 40px, 140px); overflow: hidden; }
 
-  /* ---------- Words that rise in turn: the large headings (src/scenes/pages/home.js wraps each word) ---------- */
-  .js:not(.reduce) [data-reveal="words"] .w {
-    display: inline-block; opacity: 0; transform: translateY(.42em);
-    transition: opacity .6s ease, transform .7s cubic-bezier(.2, .7, .2, 1); transition-delay: calc(var(--i, 0) * 70ms);
-  }
-  .js:not(.reduce) [data-reveal="words"].in .w { opacity: 1; transform: none; }
-
   /* ---------- The hero: the fly-over, with the words and the news card over it. It stays put while the first section rises
      over it (.stage). Dark in both themes: its colours are in tokens.css ---------- */
   .stage { position: relative; --tide-h: 64vh; }
