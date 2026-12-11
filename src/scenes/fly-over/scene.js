@@ -1857,6 +1857,7 @@ function resize() {
   for (const r of ribbons) { const u = r.material.uniforms, px = r.material.userData.px; u.width.value = px.width * pr; u.core.value = px.coreW * pr; u.shift.value = px.shift * pr; }
   glareMat.uniforms.aspect.value = viewW / viewH;
   if (planned) { clearTimeout(planTimer); planTimer = setTimeout(fitPlan, 350); }
+  if (held) drawAgain(performance.now() + 5000);
 }
 async function whole(uniform, name) { const tx = await tex(`base/${name}.avif`); renderer.initTexture(tx); U[uniform].value = tx; }
 async function build() {
@@ -1890,7 +1891,7 @@ async function warmUp() {
 }
 
 // ---------- playing ----------
-let t = 0, played = 0, last = 0, held = false, planTimer = 0, turn = 0, frames = 0, slow = 0;
+let t = 0, played = 0, last = 0, held = false, planTimer = 0, againTimer = 0, turn = 0, frames = 0, slow = 0;
 // ---------- frame ----------
 const pA = V3(), pB = V3(), pC = V3(), sA = V3(), vF = V3(), vU = V3(), vU2 = V3(), vRt = V3(), vS = V3(), MX = new THREE.Matrix4(), v4 = new THREE.Vector4();
 let lastFlash = -9;
@@ -2156,7 +2157,13 @@ function frame(now) {
   t += dt; played += dt; if (t >= LOOP) t -= LOOP;
   moveSun(1 - Math.exp(-dt * 4)); askAhead(); draw();
 }
-function hold(on) {                                // out of sight: time and drawing both stop
+function drawAgain(until) {                         // paused, and its window changed size: the same moment again, until the tiles it now needs have come
+  clearTimeout(againTimer);
+  if (over || !held) return;
+  askAhead(1); draw();
+  if (performance.now() < until) againTimer = setTimeout(drawAgain, 250, until);
+}
+function hold(on) {                                // paused, or out of sight: time and drawing both stop
   if (over || held === on) return;
   held = on; cancelAnimationFrame(turn);
   if (!on) { last = performance.now(); turn = requestAnimationFrame(frame); }

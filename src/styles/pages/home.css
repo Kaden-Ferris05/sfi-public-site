@@ -50,10 +50,20 @@
     position: absolute; left: 16px; right: 16px; bottom: 14px; z-index: 2; margin: 0;
     font: 400 10px/1.4 var(--font-mono); letter-spacing: .04em; color: var(--muted); text-shadow: var(--halo);
   }
+  /* the moving fly-over's pause button */
+  .fly-pause { display: none; }
+  .fly.playing ~ .fly-pause {
+    position: absolute; right: 48px; bottom: calc(14px + max(0px, 620px - 100svh)); z-index: 2;
+    display: grid; place-items: center; width: 44px; height: 44px; padding: 0; cursor: pointer;
+    border: 1px solid var(--line-strong); border-radius: 50%; background: var(--glass); color: var(--fg);
+  }
+  .fly.playing ~ .fly-pause:hover { border-color: var(--accent); color: var(--accent); }
+  .fly-pause svg { width: 18px; height: 18px; fill: currentColor; stroke: none; }
+  .fly-pause:not(.paused) .play, .fly-pause.paused .pause { display: none; }
   .cue { display: none; }
   .hero-copy { position: relative; z-index: 2; max-width: 560px; margin-block: auto; }
-  .hero-copy, .news, .credit, .cue { will-change: opacity, transform; }
-  .gone .hero-copy, .gone .news { pointer-events: none; }   /* faded out, as the page rises */
+  .hero-copy, .news, .fly-pause, .credit, .cue { will-change: opacity, transform; }
+  .gone .hero-copy, .gone .news, .gone .fly-pause { pointer-events: none; }   /* faded out, as the page rises */
 
   .eyebrow {
     position: relative; margin: 0 0 26px; padding-left: 19px;
