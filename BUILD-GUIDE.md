@@ -411,8 +411,9 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
   - ⚠ *Contrast:* the hero's words pass over the map nearly all the time, but where a bright road, a place name or a city's
     lights slide behind them, some letters drop below AA for a moment: as low as 1.3:1 for the small blue line above the
     heading, and 2.1:1 for the paragraph. So do some of the menu's words, at 3.7:1. The mock-up's design; not changed.
-  - ⚠ *No pause button:* WCAG 2.2.2 asks for one on anything that moves by itself for more than 5 seconds. Neither the mock-up
-    nor sfi.ca settles it.
+  - *Its pause button* is in the hero's bottom right corner, there only while the map is (Kaden, 11 Dec 2026; not in the
+    mock-up). WCAG 2.2.2 asks for one on anything that moves by itself for more than 5 seconds. The next visit starts moving
+    again. ⚠ The small looping pictures on every page (§8) have no such button yet.
 - **Speed:** local Lighthouse, three runs: median **100 in all four categories**, FCP and LCP 0.92 s, blocking time 0 ms,
   CLS 0.001, Speed Index 0.92 s (`benchmarkIndex` 4,144 to 4,198), with the moving fly-over in place.
 - **Checked:** no sideways scroll from 320 to 1920 px; no console errors; reduced motion; a visible focus on every control;

@@ -38,7 +38,8 @@ function restLights() {
 
 // The moving fly-over (src/scenes/fly-over/). Phones, people who have asked for less motion or less data, and CloudCannon's
 // editor keep the still, and so does a computer that cannot draw it.
-var moving = null, covered = false;
+var moving = null, covered = false, paused = false;
+function stillOrMoving() { if (moving) moving.hold(covered || paused); }
 function flyOver() {
   var fly = document.querySelector('.fly'), canvas = document.createElement('canvas');
   var computer = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
@@ -51,7 +52,7 @@ function flyOver() {
   import('../fly-over/scene.js').then(function (scene) { return scene.flyOver(fly, canvas, context); })
     .then(function (controls) {
       moving = fly.flyOver = controls;
-      moving.hold(covered);
+      stillOrMoving();
       // a window made too narrow, then or while it was loading
       var fits = function () { if (!computer.matches) moving.stop(); };
       computer.addEventListener('change', fits);
@@ -59,12 +60,21 @@ function flyOver() {
     })
     .catch(function () { canvas.remove(); });
 }
+function pauseButton() {
+  var button = document.querySelector('.fly-pause');
+  button.addEventListener('click', function () {
+    paused = !paused;
+    button.classList.toggle('paused', paused);
+    button.setAttribute('aria-label', (paused ? 'Play' : 'Pause') + ' the moving map');
+    stillOrMoving();
+  });
+}
 
 function rise() {
   var header = document.getElementById('site-header'), hero = document.getElementById('hero'), sec = document.getElementById('since');
   var route = sec.querySelector('.route-line'), svg = sec.querySelector('.descent'), gauge = svg.querySelector('.gauge');
   var fly = hero.querySelector('.fly'), veil = hero.querySelector('.veil');
-  var moves = [hero.querySelector('.hero-copy'), hero.querySelector('.news')];
+  var moves = [hero.querySelector('.hero-copy'), hero.querySelector('.news'), hero.querySelector('.fly-pause')];
   var fades = [hero.querySelector('.credit'), hero.querySelector('.cue')];
   var services = document.getElementById('services'), banner = document.querySelector('.news-banner');
   var tips = all('.tip', svg);
@@ -181,7 +191,7 @@ function rise() {
     var solid = y > (root.getAttribute('data-theme') === 'light' ? G.solidAtLight : G.solidAt);
     header.classList.toggle('solid', solid); banner.classList.toggle('solid', solid);
     covered = y > G.coverAt;
-    if (moving) moving.hold(covered);
+    stillOrMoving();
     draw(y);
   }
 
@@ -201,6 +211,7 @@ function rise() {
 document.addEventListener('DOMContentLoaded', function () {
   if (!window.inEditorMode && !reduce) countUp();
   restLights();
+  pauseButton();
   rise();
 });
 window.addEventListener('load', function () {
