@@ -1,0 +1,3 @@
+# Cloudflare Pages redirects (BUILD-GUIDE §11). 200 answers at the first address with the second one's file.
+/feed/  /feed.xml  200
+/feed   /feed/     301

@@ -55,6 +55,7 @@ const prescott = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22681.39
 ---
 <BaseLayout address={address} seo={data.seo} og={og}>
 {google.map((about) => <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(about).replace(/</g, '\\u003c')} />)}
+<link rel="alternate" type="application/rss+xml" title="Strader-Ferris International » Feed" href={`${SITE}/feed/`} slot="head" />
 <main id="main">
 
 <PageHero trail={[{ name: data.heading }]} words={{ heading: data.heading }} prop="">

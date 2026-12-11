@@ -29,6 +29,7 @@ const addressOf = (n: number) => (n === 1 ? '/blogs/' : `/blogs/page/${n}/`);
 <BaseLayout address={addressOf(number)} seo={page.seo}>
 {number > 1 && <link rel="prev" href={SITE + addressOf(number - 1)} slot="head" />}
 {number < pages && <link rel="next" href={SITE + addressOf(number + 1)} slot="head" />}
+<link rel="alternate" type="application/rss+xml" title="Strader-Ferris International » Feed" href={`${SITE}/feed/`} slot="head" />
 <main id="main">
 
 <PageHero trail={[{ name: page.hero.heading }]} words={page.hero} />

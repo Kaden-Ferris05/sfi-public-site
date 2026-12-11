@@ -36,7 +36,7 @@ function toMarkdown(source) {
   const images = [], problems = [];
   let map = false;
 
-  const tidy = (s) => s.replace(/[\s\u00a0\u200b]+/g, ' ');
+  const tidy = (s) => s.replace(/[\u200b\u2060\ufeff]/g, '').replace(/[\s\u00a0]+/g, ' ');   // the first are invisible, and have no width
   // Characters Markdown would read as instructions.
   const escape = (s) => s.replace(/([\\`*_[\]<>])/g, '\\$1').replace(/&(?=[a-z#0-9]+;)/gi, '\\&').replace(/~~/g, '\\~~');
   const address = (href) => {
@@ -50,6 +50,7 @@ function toMarkdown(source) {
     return words ? before + mark + words + end + after : before;
   };
   const picture = (img) => {
+    if (img.src.startsWith('blob:')) { problems.push('a picture nobody can see: its file was only ever on its author\'s computer. Left out'); return ''; }
     images.push({ src: img.getAttribute('src'), alt: img.getAttribute('alt') ?? '' });
     return `![${escape(tidy(img.getAttribute('alt') ?? '').trim())}](PICTURE-${images.length - 1})`;
   };
@@ -188,8 +189,9 @@ function toMarkdown(source) {
 // more than one month, so the month starts the file's name: 2024-07-shutterstock-2402088505.webp
 const fileName = (src) => decodeURIComponent(new URL(src, SITE).pathname).replace(/^.*\/uploads\//, '')
   .replace(/\.\w+$/, '').replace(/-\d+x\d+$/, '').replace(/-scaled$/, '').toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') + '.webp';
-async function keepPicture(src) {
-  const name = fileName(src), file = path.join(PICTURES, name);
+async function keepPicture(src, post, number) {
+  // A picture kept somewhere other than sfi.ca has no month, so it is named for its post.
+  const name = src.includes('/uploads/') ? fileName(src) : `${post.date.slice(0, 7)}-${post.slug}-${number}.webp`, file = path.join(PICTURES, name);
   if (existsSync(file)) return name;
   // The picture as it was uploaded, before WordPress made small copies of it; if that is gone, the copy the post shows.
   const full = new URL(src.replace(/-\d+x\d+(?=\.\w+$)/, ''), SITE).href;
@@ -233,7 +235,7 @@ for (const post of posts) {
   const main = post._embedded['wp:featuredmedia']?.[0];
   let { markdown } = body;
   for (const [i, image] of body.images.entries()) {
-    const name = await keepPicture(image.src);
+    const name = await keepPicture(image.src, post, i + 1);
     markdown = markdown.replace(`(PICTURE-${i})`, `(../../assets/images/blog/${name})`);
   }
   // Every box of CloudCannon's template, in its order (.cloudcannon/schemas/post.md), so opening a post there changes nothing.
@@ -245,7 +247,7 @@ for (const post of posts) {
     updated: post.modified.slice(0, 10) === post.date.slice(0, 10) ? null : post.modified.slice(0, 10),
     author,
     categories: await Promise.all(post._embedded['wp:term'].flat().filter((t) => t.taxonomy === 'category').map((t) => decode(t.name))),
-    photo: { src: `../../assets/images/blog/${await keepPicture(main.source_url)}`, alt: main.alt_text ?? '' },
+    photo: { src: `../../assets/images/blog/${await keepPicture(main.source_url, post)}`, alt: main.alt_text ?? '' },
     seo,
     faq: body.faq ?? { heading: 'Frequently Asked Questions', questions: [] },
     map: body.map,
