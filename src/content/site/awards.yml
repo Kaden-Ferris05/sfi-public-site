@@ -1,0 +1,12 @@
+# The award badges, on every page that shows them, in this order.
+award_badges:
+  - name: "Strader-Ferris International - Top 3PL in Canada 2025"
+    link: "https://www.fulfill.com/3pl/profile/strader-ferris-international?utm_source=badge&utm_medium=referral&utm_campaign=strader-ferris-international"
+    photo:
+      src: "../../assets/images/badges/award-canada-2025.png"
+      alt: "Strader-Ferris International - Top 3PL in Canada 2025, awarded by Fulfill.com"
+  - name: "Strader-Ferris International - Top 3PL in New York 2025"
+    link: "https://www.fulfill.com/3pl/profile/strader-ferris-international?utm_source=badge&utm_medium=referral&utm_campaign=strader-ferris-international"
+    photo:
+      src: "../../assets/images/badges/award-new-york-2025.png"
+      alt: "Strader-Ferris International - Top 3PL in New York 2025, awarded by Fulfill.com"

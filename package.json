@@ -16,7 +16,8 @@
   },
   "dependencies": {
     "@astrojs/sitemap": "3.7.6",
-    "astro": "7.4.13"
+    "astro": "7.4.13",
+    "three": "0.160.0"
   },
   "devDependencies": {
     "@capsizecss/core": "4.1.3",

@@ -1,0 +1,8 @@
+---
+// Bend.astro — the route that turns off under "Expect a Difference".
+---
+<svg class="bend drawn" data-reveal="draw" viewBox="0 0 420 120" aria-hidden="true" focusable="false">
+  <path id="dif-route" class="draw" d="M4 8 C 140 8 200 110 330 110 L 400 110" fill="none" stroke="var(--accent)" stroke-width="2"/>
+  <path class="after" d="M392 102 L 404 110 L 392 118" fill="none" stroke="var(--accent)" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="--d:1300"/>
+  <circle class="packet" r="3.5"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#dif-route"/></animateMotion></circle>
+</svg>

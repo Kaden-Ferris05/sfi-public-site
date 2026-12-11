@@ -1,0 +1,16 @@
+---
+// FlyOver.astro — the hero's background: the fly-over's opening frame, the darkening that keeps the words readable, and the
+// haze that closes over it as the page rises (src/scenes/pages/home.js). On computers, the moving fly-over joins it behind the
+// still picture (src/scenes/fly-over/) and then takes its place.
+// The credit under it is required by the map's sources, so it is locked.
+import { stills, fallback } from './still';
+---
+<div class="fly" aria-hidden="true">
+  <picture>
+    {stills.map(({ media, sizes, srcset }) => <source type="image/avif" media={media} sizes={sizes} srcset={srcset} />)}
+    <img src={fallback.src} width={fallback.attributes.width} height={fallback.attributes.height} alt="" fetchpriority="high" />
+  </picture>
+</div>
+<div class="veil" aria-hidden="true"></div>
+<p class="credit">Routes, warehouses and buildings illustrative · imagery NASA GIBS (Landsat WELD, Blue Marble, Black Marble 2016) · elevation AWS Terrain Tiles (Mapzen) · roads © OpenStreetMap contributors (OSRM)</p>
+<span class="cue" aria-hidden="true"></span>

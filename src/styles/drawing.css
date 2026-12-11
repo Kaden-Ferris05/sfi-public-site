@@ -56,6 +56,16 @@
   .v2s .bar circle { fill: var(--map-bg); stroke: var(--red); stroke-width: 2.2; }
   .v2s .bar path { fill: none; stroke: var(--red); stroke-width: 2.2; stroke-linecap: round; }
 
+  /* ---------- A picture whose routes draw themselves once, as it comes into view (.drawn data-reveal="draw"): its .draw
+     paths draw, its .after dots pop in, its .before lines fade back, and lights run along the routes once they're whole ---------- */
+  .drawn .packet { fill: var(--label); }
+  .js:not(.reduce) .drawn .packet { opacity: 0; transition: opacity .6s ease 1.9s; }
+  .js:not(.reduce) .drawn.in .packet { opacity: 1; }
+  .reduce .packet { display: none; }
+  .drawn .before { transition: opacity .9s ease 1.8s; }
+  .js:not(.reduce) .drawn.in .before, .reduce .drawn .before { opacity: .16; }
+  .drawn text { font-family: var(--font-mono); }
+
   /* ---------- The SFI mark (the sprite's mk-*). Four strokes (.mk-o), and a light along each (.mk-l) ---------- */
   .mk .mk-o { fill: currentColor; stroke: currentColor; stroke-linejoin: miter; }
   .mk .mk-l { fill: none; stroke: currentColor; stroke-width: 7; stroke-dasharray: .18 1.5; stroke-dashoffset: .18; }

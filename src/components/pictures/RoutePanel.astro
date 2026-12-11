@@ -1,0 +1,15 @@
+---
+// RoutePanel.astro — a framed panel whose routes draw themselves as it comes into view. Between its tags: the picture's
+// own shapes (SVG), drawn as drawing.css's .drawn says.
+//   viewBox  the picture's size, as in an <svg>
+// Decoration only, so screen readers skip it.
+import './RoutePanel.css';
+
+interface Props { viewBox: string }
+const { viewBox } = Astro.props;
+---
+<div class="route-panel">
+  <svg class="drawn" data-reveal="draw" viewBox={viewBox} aria-hidden="true" focusable="false">
+    <slot />
+  </svg>
+</div>

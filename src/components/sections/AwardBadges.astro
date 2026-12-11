@@ -1,0 +1,15 @@
+---
+// AwardBadges.astro — the Fulfill.com award badges, each linked to SFI's profile there. Which ones is in src/content/site/
+// awards.yml, so every page that shows them shows the same.
+import { Picture } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { href } from '../../data/content';
+import './AwardBadges.css';
+
+const { data } = (await getEntry('awards', 'awards'))!;
+---
+<div class="badges" data-reveal="stagger">
+  {data.award_badges.map((badge) => (
+    <a class="badge" href={href(badge.link)} title={badge.name} target="_blank" rel="noopener"><Picture src={badge.photo.src} alt={badge.photo.alt} formats={['avif', 'webp']} widths={[220, 330, 440]} width={220} sizes="220px" /></a>
+  ))}
+</div>

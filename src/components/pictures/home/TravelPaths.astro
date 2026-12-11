@@ -1,0 +1,27 @@
+---
+// TravelPaths.astro — the page rising over the fly-over: its haze (.tide), and the travel paths that come down out of the map
+// and run into the line under the heading. The script draws them as the page scrolls (src/scenes/pages/home.js).
+---
+<div class="tide" aria-hidden="true"></div>
+<svg class="descent" width="0" height="0" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- y2 is set to the tide's height by the script: the paths fade in from 78% to 90% of it, where it already hides the map -->
+    <linearGradient id="tr-core" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600">
+      <stop offset=".78" stop-color="var(--trail-core)" stop-opacity="0"/><stop offset=".9" stop-color="var(--trail-core)"/>
+    </linearGradient>
+    <linearGradient id="tr-glow" gradientUnits="userSpaceOnUse" x1="0" y1="0" x2="0" y2="600">
+      <stop offset=".78" stop-color="var(--trail-glow)" stop-opacity="0"/><stop offset=".9" stop-color="var(--trail-glow)"/>
+    </linearGradient>
+  </defs>
+  <path class="gauge" d="M0 0" fill="none" stroke="none"/>
+  <g class="line minor"><path class="halo"/><path class="glow"/><path class="core" id="tr-m1"/></g>
+  <g class="line minor"><path class="halo"/><path class="glow"/><path class="core" id="tr-m2"/></g>
+  <g class="line main"><path class="halo"/><path class="glow"/><path class="core" id="tr-main"/></g>
+  <g class="tip minor"><circle r="7"/><circle r="2.4"/></g>
+  <g class="tip minor"><circle r="7"/><circle r="2.4"/></g>
+  <g class="tip"><circle r="9"/><circle r="3"/></g>
+  <circle class="packet" r="3.2"><animateMotion dur="12s" repeatCount="indefinite"><mpath href="#tr-main"/></animateMotion></circle>
+  <circle class="packet" r="3.2"><animateMotion dur="12s" begin="-6s" repeatCount="indefinite"><mpath href="#tr-main"/></animateMotion></circle>
+  <circle class="packet minor" r="2.6"><animateMotion dur="5.5s" begin="-2s" repeatCount="indefinite"><mpath href="#tr-m1"/></animateMotion></circle>
+  <circle class="packet minor" r="2.6"><animateMotion dur="6.5s" begin="-4s" repeatCount="indefinite"><mpath href="#tr-m2"/></animateMotion></circle>
+</svg>

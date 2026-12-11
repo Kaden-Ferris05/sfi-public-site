@@ -1,0 +1,13 @@
+---
+// SwitchingRoute.astro — a tangle that becomes one route.
+import RoutePanel from '../RoutePanel.astro';
+---
+<RoutePanel viewBox="0 0 560 340">
+  <path class="before" d="M40 170 C 90 50 150 290 180 170 S 130 70 222 100 S 320 280 262 226 S 222 130 318 120 S 404 268 360 236 S 352 96 444 142 S 500 196 520 170" fill="none" stroke="var(--muted)" stroke-width="1.6" stroke-dasharray="2 6"/>
+  <path id="sw-route" class="draw" d="M40 170 C 170 170 210 120 280 120 S 390 170 520 170" fill="none" stroke="var(--accent)" stroke-width="3" stroke-linecap="round" style="--d:500"/>
+  <circle cx="40" cy="170" r="7" fill="var(--surface)" stroke="var(--muted)" stroke-width="2"/>
+  <circle class="after" cx="520" cy="170" r="16" fill="var(--accent-soft)" style="--d:1800"/>
+  <circle class="after" cx="520" cy="170" r="8" fill="var(--accent)" style="--d:1850"/>
+  <circle class="packet" r="3.5"><animateMotion dur="3.6s" repeatCount="indefinite"><mpath href="#sw-route"/></animateMotion></circle>
+  <circle class="packet" r="3.5"><animateMotion dur="3.6s" begin="-1.8s" repeatCount="indefinite"><mpath href="#sw-route"/></animateMotion></circle>
+</RoutePanel>

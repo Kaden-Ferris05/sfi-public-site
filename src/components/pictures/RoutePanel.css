@@ -1,0 +1,9 @@
+/* RoutePanel.css — COMPONENT. The framed panel a route picture sits in. */
+
+@layer component {
+  .route-panel {
+    position: relative; border: 1px solid var(--line); border-radius: 22px; overflow: hidden;
+    background: radial-gradient(120% 90% at 30% 20%, var(--surface-2), var(--surface)); box-shadow: var(--shadow);
+  }
+  .route-panel > svg { display: block; width: 100%; height: auto; }
+}

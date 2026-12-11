@@ -1,7 +1,9 @@
 ---
 // ClosingBand.astro — the page's last call to talk: a large heading, paragraphs on glass cards, a button.
-//   words, prop  { heading, paragraphs?: [{ text }], button? }, and where they are in the content file
+//   words, prop  { heading, paragraphs?: [{ text }], button? }, and where they are in the content file; or, with an
+//                opening paragraph and a heading on each card, { heading, intro, panels: [{ heading, text }], button? }
 //   id, number   the section's id, and its number; left out, there is none
+//   large        the homepage's: a larger heading, its words rising in turn, and the button in the middle
 //   as           the heading's level: h2 (the default), or sfi.ca's
 //   Between its tags: anything more, such as the contact form, once that is built.
 import Button from '../ui/Button.astro';
@@ -10,26 +12,35 @@ import Text from '../ui/Text.astro';
 import './ClosingBand.css';
 
 interface Props {
-  words: { heading: string; paragraphs?: { text: string }[]; button?: { label: string; link: string } };
+  words: { heading: string; intro?: string; paragraphs?: { text: string }[]; panels?: { heading: string; text: string }[]; button?: { label: string; link: string } };
   id: string;
   number?: string;
+  large?: boolean;
   prop?: string;
   as?: 'h2' | 'h3';
 }
-const { words, id, number, prop = 'closing', as = 'h2' } = Astro.props;
+const { words, id, number, large = false, prop = 'closing', as = 'h2' } = Astro.props;
 ---
-<section class="section closing" id={id} aria-labelledby={`h-${id}`}>
+<section class:list={['section closing', { large }]} id={id} aria-labelledby={`h-${id}`}>
   <svg class="arcs" viewBox="0 0 1200 520" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
     <path d="M-260 560 Q 380 -140 1000 760"/><path d="M60 780 Q 560 -40 1460 400"/><path d="M420 780 Q 860 0 1460 460"/>
     <path d="M-260 300 Q 420 -140 1460 180"/><path d="M640 780 Q 990 200 1460 120"/><path d="M-260 60 Q 520 300 1460 -40"/>
   </svg>
   <div class="wrap">
     {number && <SectionNumber number={number} data-reveal="fade" />}
-    <Text as={as} class="big" id={`h-${id}`} data-reveal="fade" prop={`${prop}.heading`} text={words.heading} />
+    <Text as={as} class="big" id={`h-${id}`} data-reveal={large ? 'words' : 'fade'} prop={`${prop}.heading`} text={words.heading} />
+    {words.intro && <Text class="intro" prop={`${prop}.intro`} text={words.intro} />}
     {words.paragraphs && (
       <div class="glass" data-reveal="stagger" data-editable="array" data-prop={`${prop}.paragraphs`}>
         {words.paragraphs.map((paragraph) => (
           <p data-editable="array-item"><Text as="span" kind="rich" prop="text" text={paragraph.text} /></p>
+        ))}
+      </div>
+    )}
+    {words.panels && (
+      <div class="glass" data-reveal="stagger" data-editable="array" data-prop={`${prop}.panels`}>
+        {words.panels.map((panel) => (
+          <p data-editable="array-item"><Text as="strong" prop="heading" text={panel.heading} /><br><Text as="span" kind="rich" prop="text" text={panel.text} /></p>
         ))}
       </div>
     )}

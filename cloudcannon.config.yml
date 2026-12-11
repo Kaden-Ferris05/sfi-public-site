@@ -137,6 +137,14 @@ _inputs:
   notice: { type: object, label: "Section 321" }
   closing: { type: object, label: "Closing message" }
   faq: { type: object, label: "Questions" }
+  # The homepage's
+  news: { type: object, label: "News: the card and the banner", comment: "A switch here takes effect once you save and the site has rebuilt, in a minute or two." }
+  since: { type: object, label: "Over 1,000,000 shipments" }
+  awards: { type: object, label: "Awards" }
+  difference: { type: object, label: "Expect a difference" }
+  promise: { type: object, label: "Our promise" }
+  fulfilment: { type: object, label: "Canadian fulfilment" }
+  switching: { type: object, label: "Switching is easy" }
 
   # Google listing
   title: { type: text, label: Title, comment: "The blue link in Google. Around 60 characters.", options: { required: true } }
@@ -152,6 +160,14 @@ _inputs:
   name: { type: text, label: Name, options: { required: true } }
   question: { type: text, label: Question, options: { required: true } }
   label: { type: text, label: Words, options: { required: true } }
+  eyebrow: { type: text, label: "Small line above the heading", options: { required: true } }
+  link_label: { type: text, label: "Words on the small link", options: { required: true } }
+  badge: { type: text, label: "Words under the CTPAT logo", options: { required: true } }
+  banner_tag: { type: text, label: "Banner: small words on its left", options: { required: true } }
+  banner_button: { type: text, label: "Banner: words on its button", options: { required: true } }
+  caption: { type: text, label: "Words on the photo", options: { required: true } }
+  years: { type: text, label: "Years in business", comment: "Just the number: the + and the word years are added", options: { required: true, pattern: '^[0-9]+$', pattern_message: "Just a number, like 70" } }
+  signature: { type: text, label: "Line under the quote", options: { required: true } }
   link:
     type: url
     label: Goes to
@@ -168,9 +184,20 @@ _inputs:
   text_2: { type: html, label: "Second paragraph", options: *rich }
   after_list: { type: html, label: "Paragraph below the list", options: *rich }
   answer: { type: html, label: Answer, options: *rich }
+  quote: { type: html, label: Quote, options: *rich }
+  big_heading: { type: html, label: "Large heading", comment: "Bold words stand out: in blue, or underlined in red", options: { bold: true, removeformat: true, undo: true, redo: true, required: true } }
+
+  # Switches
+  show_card: { type: switch, label: "Show the news card" }
+  wide_card: { type: switch, label: "Make the card wide" }
+  show_banner: { type: switch, label: "Show the news banner, under the header" }
 
   # Lists an editor can add to, remove from and reorder
   buttons: { type: array, label: Buttons, options: { structures: _structures.button } }
+  linked_cards: { type: array, label: Cards, options: { structures: _structures.linked_card, min_items: 1 } }
+  points: { type: array, label: "Ticked list", options: { structures: _structures.paragraph, min_items: 1 } }
+  benefits: { type: array, label: "Ticked benefits", options: { structures: _structures.reason, min_items: 1 } }
+  panels: { type: array, label: Cards, options: { structures: _structures.panel, min_items: 1 } }
   links: { type: array, label: Links, options: { structures: _structures.button } }
   reasons: { type: array, label: Reasons, options: { structures: _structures.reason, min_items: 1 } }
   duties: { type: array, label: Duties, options: { structures: _structures.duty, min_items: 1, max_items: 4 } }   # a fifth starts a second row, and hides its line
@@ -216,6 +243,7 @@ _inputs:
   copyright: { type: text, label: Copyright, options: { required: true } }
   rights: { type: text, label: "Words after the copyright", options: { required: true } }
   legal_links: { type: array, label: "Legal links", options: { structures: _structures.button } }
+  award_badges: { type: array, label: "Award badges", options: { structures: _structures.award, min_items: 1 } }
 
   icon:
     type: select
@@ -262,6 +290,18 @@ _structures:
     values:
       - label: Card
         value: { photo: { src: "", alt: "" }, name: "", text: "" }
+  linked_card:
+    values:
+      - label: Card
+        value: { icon: box, heading: "", point: "", link: "" }
+  panel:
+    values:
+      - label: Card
+        value: { heading: "", text: "" }
+  award:
+    values:
+      - label: Award
+        value: { name: "", link: "", photo: { src: "", alt: "" } }
   paragraph:
     values:
       - label: Paragraph
