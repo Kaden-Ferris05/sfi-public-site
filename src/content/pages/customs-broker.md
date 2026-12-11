@@ -23,7 +23,7 @@ why:
   lede: "Choosing an international customs broker affects more than clearance speed. It influences cost control, regulatory exposure, and the reliability with which goods move through the supply chain."
   text: "SFI operates as an integrated customs and logistics provider rather than a standalone brokerage. Customs clearance is coordinated with transportation, warehousing, and compliance oversight, reducing handoffs and improving accountability throughout the process."
   photo:
-    src: "../../assets/images/photos/team-at-table.webp"
+    src: "/src/assets/images/photos/team-at-table.webp"
     alt: "Six colleagues in business dress gathered round a meeting table, smiling at the camera"
   list_intro: "Key reasons businesses choose SFI include:"
   reasons:
@@ -88,17 +88,17 @@ who:
   lede: "International customs brokerage requirements vary depending on shipping frequency, scale, and internal expertise. SFI supports a range of business profiles with services that adapt to operational complexity, including:"
   audiences:
     - photo:
-        src: "../../assets/images/photos/parcel-handover.jpg"
+        src: "/src/assets/images/photos/parcel-handover.jpg"
         alt: "A parcel handed from one person to another"
       name: "Small Business Shippers"
       text: "New to shipping? Would you benefit from clear guidance, accurate documentation, and support that reduces uncertainty during the customs process? SFI can help."
     - photo:
-        src: "../../assets/images/photos/warehouse-shelves.jpg"
+        src: "/src/assets/images/photos/warehouse-shelves.jpg"
         alt: "A warehouse floor stacked with boxes"
       name: "Frequent Importers and Exporters"
       text: "Businesses shipping regularly rely on consistent classification, predictable clearance timelines, and proactive compliance oversight that supports operational efficiency."
     - photo:
-        src: "../../assets/images/photos/container-port.jpg"
+        src: "/src/assets/images/photos/container-port.jpg"
         alt: "A container port from the air, cranes along the quay"
       name: "Enterprises with Cross-Border Supply Chains"
       text: "Larger organizations with complex trade flows work with SFI to coordinate brokerage, transportation, warehousing, and compliance within a single integrated framework."

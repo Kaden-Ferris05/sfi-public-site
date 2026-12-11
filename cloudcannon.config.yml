@@ -104,6 +104,7 @@ _inputs:
   pills: { type: array, label: Buttons, comment: "Eight at most: the map lights one route for each. The commas and the \"and\" add themselves.", options: { structures: _structures.button, min_items: 1, max_items: 8 } }
 
   # Photos. An upload is shrunk to 1,600 pixels and saved as WebP; the build then makes the smaller versions visitors get.
+  # Its location is written from the top of the project (/src/…). The editor can't show a photo written as ../../
   photo: { type: object, label: Photo }
   src:
     type: image
@@ -112,7 +113,7 @@ _inputs:
       required: true
       allowed_sources: [site-files]
       accepts_mime_types: [image/jpeg, image/png, image/webp]
-      paths: { uploads: src/assets/images/photos, uploads_use_relative_path: true }
+      paths: { uploads: src/assets/images/photos }
       width: 1600
       height: 1600
       resize_style: contain

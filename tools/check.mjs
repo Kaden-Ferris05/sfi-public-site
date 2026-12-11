@@ -154,6 +154,7 @@ try {
         } else if (kind === 'image') {
           used.add(`${at}.src`).add(`${at}.alt`);
           if (!v?.src) say('isn\'t a photo in the content file');
+          else if (!v.src.startsWith('/src/')) say(`is at "${v.src}". Start it with /src/, or CloudCannon's editor can't show it`);
         } else if (kind === 'array') {
           if (!Array.isArray(v)) say('isn\'t a list in the content file');
           else if (v.length !== items(e).length) say(`shows ${items(e).length} of its ${v.length} items`);

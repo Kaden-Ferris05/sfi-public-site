@@ -80,7 +80,8 @@ Layouts are fixed. In CloudCannon, editors change words and photos, and add, rem
 add a new kind of section.
 
 - **Words:** `<Text prop="why.heading" text={page.why.heading} as="h2" />`. `prop` is where the words are in the content file.
-- **A photo:** `<Photo photo={page.why.photo} prop="why.photo" sizes="…" />`
+- **A photo:** `<Photo photo={page.why.photo} prop="why.photo" sizes="…" />`. In the content file, write its location from
+  the top of the project, `/src/assets/images/photos/…`. CloudCannon's editor can't show one written as `../../`.
 - **A button:** `<Button button={page.why.button} prop="why.button" />`
 - **A list:** mark the list and each item, and name the words inside an item by the item's own field:
 
