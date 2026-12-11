@@ -1,7 +1,7 @@
 ---
 _schema: default
 heading: Test post, please ignore
-draft: true
+draft: false
 date: 2026-12-11T04:01:20Z
 updated:
 author: Jesse Mitchell
