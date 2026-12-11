@@ -3,8 +3,9 @@
 import { link } from './site';
 
 export const href = (address: string): string => {
-  const path = address.replace(/^https?:\/\/(www\.)?sfi\.ca(?=\/|$)/, '') || '/';   // the whole address works too, as editors paste it
-  return path.startsWith('/') ? link(path) : path;
+  // Editors paste an address every way there is: "https://sfi.ca/contact/", "www.sfi.ca/contact", "/contact".
+  const path = address.trim().replace(/^(https?:\/\/)?(www\.)?sfi\.ca(\/|(?=[?#])|$)/i, '/').replace(/^(\/[^?#.]*[^?#./])(?=[?#]|$)/, '$1/');
+  return /^\/(?!\/)/.test(path) ? link(path) : path;
 };
 
 // The same, for every link inside a piece of rich text.

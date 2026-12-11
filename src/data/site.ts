@@ -18,5 +18,6 @@ for (const [file, words] of Object.entries(posts)) {
 }
 
 export function link(path: string): string {
-  return BUILT.has(path) || POSTS.has(path) ? path : SITE + path;
+  const page = path.replace(/[?#].*/, '');
+  return BUILT.has(page) || POSTS.has(page) ? path : SITE + path;
 }

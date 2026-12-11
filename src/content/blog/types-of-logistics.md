@@ -1,5 +1,7 @@
 ---
+_schema: default
 heading: Types of Logistics
+draft: false
 date: 2022-01-21
 updated: 2024-10-16
 author: Jesse Mitchell
@@ -12,6 +14,9 @@ photo:
 seo:
   title: Types of Logistics - Strader-Ferris International
   description: Discover the three logistical procedures handled by a logistics company that relate to the three fundamental orientations. Learn more here!
+faq:
+  heading: Frequently Asked Questions
+  questions: []
 map: true
 ---
 

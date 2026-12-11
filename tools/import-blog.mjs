@@ -113,7 +113,7 @@ function toMarkdown(source) {
   // sfi.ca's boxes: "Ready to Simplify Your Logistics?" and a button.
   const callOut = (node) => {
     const words = tidy(node.querySelector('.blog-cta__text').textContent).trim(), a = node.querySelector('.blog-cta__link');
-    return `<p class="call-out"><strong>${words}</strong> <a href="${address(a.getAttribute('href'))}">${tidy(a.textContent).trim()}</a></p>`;
+    return `> **${escape(words)}** [${escape(tidy(a.textContent).trim())}](${address(a.getAttribute('href'))})`;   // PostBody.astro makes the box
   };
 
   function blocks(node) {
@@ -236,16 +236,19 @@ for (const post of posts) {
     const name = await keepPicture(image.src);
     markdown = markdown.replace(`(PICTURE-${i})`, `(../../assets/images/blog/${name})`);
   }
+  // Every box of CloudCannon's template, in its order (.cloudcannon/schemas/post.md), so opening a post there changes nothing.
   const front = {
+    _schema: 'default',
     heading: await decode(post.title.rendered),
+    draft: false,
     date: post.date.slice(0, 10),
-    ...(post.modified.slice(0, 10) === post.date.slice(0, 10) ? {} : { updated: post.modified.slice(0, 10) }),
+    updated: post.modified.slice(0, 10) === post.date.slice(0, 10) ? null : post.modified.slice(0, 10),
     author,
     categories: await Promise.all(post._embedded['wp:term'].flat().filter((t) => t.taxonomy === 'category').map((t) => decode(t.name))),
     photo: { src: `../../assets/images/blog/${await keepPicture(main.source_url)}`, alt: main.alt_text ?? '' },
     seo,
-    ...(body.map ? { map: true } : {}),
-    ...(body.faq ? { faq: body.faq } : {}),
+    faq: body.faq ?? { heading: 'Frequently Asked Questions', questions: [] },
+    map: body.map,
   };
   writeFileSync(file, `---\n${YAML.stringify(front, { lineWidth: 0 })}---\n\n${markdown}\n`);
   added++;

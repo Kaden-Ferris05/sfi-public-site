@@ -104,7 +104,7 @@ const content = (f) => { const s = read(f); return YAML.parse(f.endsWith('.md') 
 const labels = new Set([config, ...Object.values(config.collections_config)].flatMap((c) => Object.keys(c._inputs ?? {})));
 for (const f of [...files('src/content', '.md'), ...files('src/content', '.yml')]) (function walk(o) {
   if (Array.isArray(o)) o.forEach(walk);
-  else if (o && typeof o === 'object') for (const k in o) { if (!labels.has(k)) bad(f, `"${k}" has no label for editors. Add it to _inputs in cloudcannon.config.yml`); walk(o[k]); }
+  else if (o && typeof o === 'object') for (const k in o) { if (k !== '_schema' && !labels.has(k)) bad(f, `"${k}" has no label for editors. Add it to _inputs in cloudcannon.config.yml`); walk(o[k]); }
 })(content(f));
 const icons = new Set([...read('src/components/site/Sprite.astro').matchAll(/<symbol id="i-([\w-]+)"/g)].map((m) => m[1]));
 for (const i of config._inputs.icon?.options?.values ?? []) if (!icons.has(i)) bad('cloudcannon.config.yml', `it offers editors an icon that isn't drawn: "${i}"`);
@@ -170,8 +170,9 @@ try {
           else if (v.length !== items(e).length) say(`shows ${items(e).length} of its ${v.length} items`);
         } else if (kind === 'array-item' && e.parentElement.dataset.editable !== 'array') say('isn\'t directly inside its list');
       }
+      if (words.faq && !words.faq.questions?.length) delete words.faq;   // a post with no questions yet shows no heading for them
       (function walk(o, at) {
-        if (typeof o === 'string') { if (!used.has(at) && !/(^seo\.|(^|\.)(link|icon|src|alt)$|^(author|date|updated|categories\.\d+)$)/.test(at)) unclicked.push(at); }
+        if (typeof o === 'string') { if (!used.has(at) && !/(^seo\.|(^|\.)(link|icon|src|alt)$|^(_schema|author|date|updated|categories\.\d+)$)/.test(at)) unclicked.push(at); }
         else if (o && typeof o === 'object') for (const k in o) walk(o[k], at ? `${at}.${k}` : k);
       })(words, '');
 

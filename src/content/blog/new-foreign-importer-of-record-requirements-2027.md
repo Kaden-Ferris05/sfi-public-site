@@ -1,6 +1,9 @@
 ---
+_schema: default
 heading: "New Foreign Importer of Record Requirements for 2027: What Importers Need to Know"
+draft: false
 date: 2026-11-16
+updated: null
 author: Jesse Mitchell
 categories:
   - Blog
@@ -31,6 +34,7 @@ faq:
       answer: <p>A CTPAT-validated U.S. customs broker is a licensed customs broker that has successfully completed CBP’s CTPAT validation process. Under the new foreign IOR requirements, foreign importers that are not themselves CTPAT validated must use a CTPAT-validated U.S. customs broker for covered entries.</p><p>SFI is a CTPAT-validated U.S. customs broker.</p>
     - question: Is May 6, 2027 an extension of the foreign IOR rules?
       answer: <p>No. The rule takes effect January 5, 2027. May 6 is the final compliance date for customs brokers that receive delayed compliance for specified new verification and recordkeeping requirements.</p>
+map: false
 ---
 
 Foreign companies that act as importers of record in the United States will face new requirements beginning **January 5, 2027**.

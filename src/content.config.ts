@@ -51,19 +51,28 @@ const customsBroker = page('customs-broker', (photo) => ({
 const blogs = page('blogs', () => ({ hero, recent: z.object({ heading: words }), closing }));
 
 // One blog post: a file in src/content/blog/. The file's name is its address: types-of-logistics.md is /blog/types-of-logistics/.
+// The SEO team adds these without us, so each message says what to do in CloudCannon, which saves an empty box as null.
+const needed = (message: string) => z.string({ error: message }).trim().min(1, message);
+const box = <T extends z.ZodType>(type: T) => z.preprocess((v) => (v === null || v === '' ? undefined : v), type);
+const noPicture = 'This post has no main picture. Open it in CloudCannon and add one under "Main picture".';
+const noListing = 'This post has no Google listing. Open it in CloudCannon and fill in both boxes under "Google listing".';
 const blog = defineCollection({
   loader: glob({ pattern: '*.md', base: './src/content/blog' }),
   schema: ({ image }) => z.object({
-    heading: words,
-    date: z.coerce.date(),
-    updated: z.coerce.date().optional(),
-    author: words,
-    categories: z.array(words).default([]),
-    photo: z.object({ src: image(), alt: z.string().trim().default('') }),   // sfi.ca's older ones have no description
-    seo,
-    draft: z.boolean().default(false),   // written, but not on the site yet
-    map: z.boolean().default(false),     // ends with the map of SFI's office in Prescott
-    faq: faq.optional(),
+    heading: needed('This post has no title. Open it in CloudCannon and fill in the "Title" box.'),
+    draft: box(z.boolean().default(false)),   // written, but not on the site yet
+    date: box(z.coerce.date({ error: 'This post has no date. Open it in CloudCannon and fill in the "Date" box.' })),
+    updated: box(z.coerce.date().optional()),
+    author: needed('This post has no author. Open it in CloudCannon and choose one in the "Author" box.'),
+    categories: box(z.array(words).default([])),
+    photo: z.object({
+      src: needed(noPicture).pipe(image()),
+      alt: box(z.string().trim().default('')),   // sfi.ca's older ones have no description
+    }, { error: noPicture }),
+    seo: z.object({ title: needed(noListing), description: needed(noListing) }, { error: noListing }),
+    map: box(z.boolean().default(false)),     // ends with the map of SFI's office in Prescott
+    // The questions at the end. None yet is the same as no list.
+    faq: z.preprocess((v) => ((v as { questions?: unknown[] } | null)?.questions?.length ? v : undefined), faq.optional()),
   }),
 });
 

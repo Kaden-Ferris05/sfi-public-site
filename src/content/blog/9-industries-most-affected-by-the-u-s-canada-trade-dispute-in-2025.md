@@ -1,5 +1,7 @@
 ---
+_schema: default
 heading: 9 Industries Most Affected by the U.S.-Canada Trade Dispute in 2025
+draft: false
 date: 2025-08-20
 updated: 2025-09-11
 author: Jesse Mitchell
@@ -11,6 +13,10 @@ photo:
 seo:
   title: 9 Industries Most Affected by the U.S.-Canada Trade Dispute in 2025 - Strader-Ferris International
   description: As of 2025, the once-stable trading relationship between Canada and the United States is being tested by a new wave of tariffs, countermeasures, and political recalibration. Triggered initially by U.S. tariffs on Canadian goods like aluminum, dairy, and softwood lumber, Canada's April 2025 response, new duties on U.S. auto imports,…
+faq:
+  heading: Frequently Asked Questions
+  questions: []
+map: false
 ---
 
 As of 2025, the once-stable trading relationship between Canada and the United States is being tested by a new wave of tariffs, countermeasures, and political recalibration. Triggered initially by U.S. tariffs on Canadian goods like aluminum, dairy, and softwood lumber, Canada’s April 2025 response, new duties on U.S. auto imports, marked a significant escalation in the economic standoff.
