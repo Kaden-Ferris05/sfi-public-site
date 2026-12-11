@@ -378,6 +378,34 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
   dependency exact in `package.json`. Astro 7.4.13 needs **Node 22.23.4 or later** (`engines`); built locally on Node
   24.18.0. `NODE_VERSION` in Cloudflare: *not set yet.*
 
+### `/` (the homepage) — 11 Dec 2026
+
+- **Ported from** `sfi-prototype-public` at `25f864a`, its words from sfi.ca's live homepage. The hero's eyebrow, heading and
+  paragraph are the mock-up's, and sfi.ca's H1 is the next section's heading (an H2): one page, one H1. For SFI's SEO team.
+- **Every section is in a content file for CloudCannon,** except the credit under the map. The news card and the notice across
+  the top have switches there; they take effect once the change is saved and the site rebuilt.
+- **New shared pieces:** `AwardBadges`, `LargeQuote`, `TickPills`, `RoutePanel`, `TwoRouteMap`. **Changed:** `ClosingBand` (its
+  number can be left out; an opening paragraph, and a heading on each card; `large`), `TickPanel`, `Photo` (a caption),
+  `BaseLayout` (`overDark`: the header over a picture). `/customs-broker/` is pixel-identical to `a2a873e`; in its HTML, two
+  links to the homepage now stay on this site and the stylesheets' names have changed.
+- **Differences from the mock-up, each on purpose:**
+  - the two Get Started cards follow sfi.ca's order. The mock-up shows them swapped by accident (its `.team` photo class also
+    hits one of the cards);
+  - no loading screen, and the hero's words don't rise in (§8);
+  - links to `/customs/` go to `/customs-broker/`, where sfi.ca redirects them;
+  - on a phone the hero's picture is darker and its small words lighter, so they can be read (§10). In the light theme, the
+    header turns solid sooner, for the same reason;
+  - two columns start at 980 px, as on the rest of the site (the mock-up: 900);
+  - the map behind the hero is a still picture for now. The moving one's code is in `src/scenes/fly-over/`, and nothing loads
+    it until our own copies of its map pictures are made (`tools/fly-over.mjs`).
+- **Speed:** local Lighthouse, three runs: median **100 in all four categories**, FCP and LCP 0.90 s, blocking time 0 ms,
+  CLS 0.001, Speed Index 0.96 s (`benchmarkIndex` 1,834, 2,485 and 4,173, on a busy machine).
+- **Checked:** no sideways scroll from 320 to 1920 px; no console errors; reduced motion; a visible focus on every control;
+  contrast computed in both themes; section positions as the mock-up's.
+- **For SFI's SEO team to put right, as sfi.ca has it:** the business's data gives its closing time as 05:00; "U.S. customs
+  brokerage partners" reads oddly. sfi.ca's homepage also carries two Google verification tags, for launch.
+- **Not tested yet:** editing in CloudCannon itself; staging.
+
 ### `/customs-broker/` — pass one, 30 Nov 2026
 
 - **Ported from** `sfi-prototype-public` at `6bea5f3`, by `tools/port-customs-broker.py`, which copies the mock-up's
