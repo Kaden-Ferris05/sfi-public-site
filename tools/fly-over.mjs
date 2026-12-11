@@ -4,7 +4,7 @@
 //
 //   node tools/fly-over.mjs <the mock-up's flyover folder> <a folder to keep the originals in> [--pretend]
 //
-// It takes about 3,500 pictures (some 190 MB) from NASA and Amazon the first time, and nothing after that: the originals stay in
+// It takes about 3,600 pictures (some 200 MB) from NASA and Amazon the first time, and nothing after that: the originals stay in
 // the second folder, which can be deleted once the result looks right. --pretend downloads nothing and draws plain squares
 // instead, to try the code out.
 //
@@ -20,7 +20,7 @@ import * as chromeLauncher from 'chrome-launcher';
 import puppeteer from 'puppeteer-core';
 import sharp from 'sharp';
 
-const VERSION = 1, LAND = { quality: 40, effort: 6 }, NIGHT = { quality: 45, effort: 6 };
+const VERSION = 1, DAY = { quality: 50, chromaSubsampling: '4:2:0', effort: 6 }, DARK = { ...DAY, quality: 35 }, NIGHT = { quality: 45, effort: 6 };
 const [mockUp, originals] = process.argv.slice(2), PRETEND = process.argv.includes('--pretend');
 if (!mockUp || !originals) { console.error('name the mock-up\'s flyover folder, and a folder for the originals'); process.exit(2); }
 const OUT = fileURLToPath(new URL(`../public/fly-over/${VERSION}/`, import.meta.url));
@@ -35,7 +35,7 @@ const WMS = `${NASA}wms/epsg4326/best/wms.cgi?SERVICE=WMS&REQUEST=GetMap&VERSION
 const wms = (layer, box, w, h) => `${WMS}&LAYERS=${layer}&BBOX=${box}&WIDTH=${w}&HEIGHT=${h}`;
 const landUrl = (L, r, c) => `${NASA}wmts/epsg4326/best/Landsat_WELD_CorrectedReflectance_TrueColor_Global_Annual/default/default/31.25m/${L}/${r}/${c}.jpeg`;
 const heightUrl = (z, x, y) => `https://s3.amazonaws.com/elevation-tiles-prod/terrarium/${z}/${x}/${y}.png`;
-const taken = { files: 0, bytes: 0 }, plain = {};
+const taken = { files: 0, bytes: 0 }, plain = {}, MOST = 230e6;
 mkdirSync(originals, { recursive: true });
 
 async function original(url) {                     // a Buffer, or null where there is no such picture
@@ -48,6 +48,7 @@ async function original(url) {                     // a Buffer, or null where th
     if (!r.ok || !/^image/.test(r.headers.get('content-type'))) throw new Error(`${r.status} ${url}`);
     const got = Buffer.from(await r.arrayBuffer());
     writeFileSync(file, got); taken.files++; taken.bytes += got.length;
+    if (taken.bytes > MOST) { console.error('that is more than was expected, so it has stopped'); process.exit(1); }
     return got;
   } catch (e) { if (!left) throw e; await new Promise((wait) => setTimeout(wait, 1500 * (5 - left))); }
 }
@@ -75,6 +76,7 @@ for (const [from, name] of [
 swap('async function placeEnv(p, rot, scW, r1) {', 'async function placeEnv(p, rot, scW, r1, key) {');
 swap('FRINGE[tier].r1))', 'FRINGE[tier].r1, k))');
 swap('const px = g.getImageData(0, 0, N, N).data,', 'const px = window.__cities[key] = g.getImageData(0, 0, N, N).data,');
+swap('window.__fly = {', 'window.__drawn = () => leavesAt.map((list, k) => [k * DT, list.map((c) => [c.tile.L, c.tile.row, c.tile.col].join("/"))]);\nwindow.__fly = {');
 html = html.replaceAll('../assets/sfi-logo-dark.png', 'data:,').replace(/<link[^>]+fonts\.g[^>]+>/g, '');
 
 const kind = { '.js': 'text/javascript', '.html': 'text/html' };
@@ -107,14 +109,20 @@ async function ask(w, h, ratio, story) {
     const out = [], look = (t) => { if (t.firstNeed !== undefined || t.base) out.push([t.L, t.row, t.col]); if (t.kids) t.kids.forEach(look); };
     window.__fly.dev.ROOTS.forEach(look); return out;
   });
+  const times = await page.evaluate(() => window.__drawn());
   const said = story && await page.evaluate(() => ({ heights: window.__heights, cities: Object.entries(window.__cities).map(([k, px]) => [k, Array.from({ length: px.length / 4 }, (_, i) => px[i * 4])]) }));
   await page.close();
-  return { tiles, said };
+  return { tiles, times, said };
 }
 
 const { said } = await ask(1440, 900, 1, true);
-const drawn = new Set();
-for (const [w, h, ratio] of WINDOWS) for (const t of (await ask(w, h, ratio)).tiles) drawn.add(t.join('/'));
+// by day is when the land can be seen well: the first and last thirds of the lap. It is dusk or night between
+const drawn = new Set(), byDay = new Set();
+for (const [w, h, ratio] of WINDOWS) {
+  const { tiles, times } = await ask(w, h, ratio);
+  for (const t of tiles) drawn.add(t.join('/'));
+  for (const [t, keys] of times) if (t < 45 || t > 112) for (const key of keys) byDay.add(key);
+}
 await browser.close(); server.close();
 
 // With each tile come its three brothers, and those of every larger tile it lies in: the film swaps a tile for its four children
@@ -122,7 +130,7 @@ await browser.close(); server.close();
 const families = new Set();
 for (const t of drawn) for (let [L, r, c] = t.split('/').map(Number); L > 3; L--, r >>= 1, c >>= 1) families.add(`${L - 1}/${r >> 1}/${c >> 1}`);
 const children = (key) => { const [L, r, c] = key.split('/').map(Number); return [0, 1].flatMap((dr) => [0, 1].map((dc) => [L + 1, r * 2 + dr, c * 2 + dc])); };
-console.log(`${drawn.size} tiles are drawn; ${families.size * 4} to copy`);
+console.log(`${drawn.size} tiles are drawn, ${byDay.size} of them by day; ${families.size * 4} to copy`);
 
 // ---------- Heights: the mock-up's own arithmetic ----------
 const SEG = 48, M = SEG + 3, clamp = (x, a, b) => Math.min(b, Math.max(a, x));
@@ -200,7 +208,7 @@ await each([...families].flatMap((key) => children(key).map((t) => [key, ...t]))
   const land = await original(landUrl(L, r, c));
   if (!land) { missing.add(key); return; }
   const zipped = pack(await heightsOf(L, r, c)), length = Buffer.alloc(4); length.writeUInt32LE(zipped.length);
-  put(`land/${L}/${r}-${c}.tile`, Buffer.concat([length, zipped, PRETEND ? (plain.avif ??= await sharp(land).avif().toBuffer()) : await sharp(land).avif(LAND).toBuffer()]));
+  put(`land/${L}/${r}-${c}.tile`, Buffer.concat([length, zipped, PRETEND ? (plain.avif ??= await sharp(land).avif().toBuffer()) : await sharp(land).avif(byDay.has(`${L}/${r}/${c}`) ? DAY : DARK).toBuffer()]));
   weight.heights = (weight.heights ?? 0) + zipped.length;
   if (++done % 200 === 0) console.log(`${done} tiles`);
 });

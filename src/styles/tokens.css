@@ -156,6 +156,8 @@
     --scrim: linear-gradient(90deg, rgba(4, 6, 13, .78) 0%, rgba(4, 6, 13, .5) 32%, rgba(4, 6, 13, 0) 60%),
              linear-gradient(180deg, rgba(4, 6, 13, .66) 0%, rgba(4, 6, 13, .5) 9%, rgba(4, 6, 13, 0) 24%, rgba(4, 6, 13, 0) 78%, rgba(4, 6, 13, .6) 100%);
     --halo: 0 0 3px rgba(4, 6, 13, .85), 0 0 14px rgba(4, 6, 13, .9);   /* round its small words, which the moving map runs under */
+    --map-hub: #E6F7FF; --map-water: rgba(190, 225, 255, .75); --map-ring: rgba(56, 189, 248, .3);   /* on the moving map */
+    --map-cleared: #4ADE80; --map-cleared-ink: #06240F; --map-cleared-glow: rgba(74, 222, 128, .55);
     color-scheme: dark;
   }
 }

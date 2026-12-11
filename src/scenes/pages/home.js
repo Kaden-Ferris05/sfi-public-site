@@ -2,7 +2,8 @@
    1. The large headings' words rise in turn.
    2. The "70" counts up once.
    3. Lights that run along the drawn routes stop while their picture is out of view.
-   4. The rise: the first section comes up over the fly-over, which zooms and hazes over as its words fade, and the travel
+   4. The moving fly-over, on computers: it takes the still picture's place once it is ready.
+   5. The rise: the first section comes up over the fly-over, which zooms and hazes over as its words fade, and the travel
       paths draw themselves down out of it. One function of the scroll position, so scrolling up replays it backwards.
    Production changes: nothing runs until the page has loaded, or is scrolled; the travel paths are measured once, when the
    page's width changes, and not while it scrolls (BUILD-GUIDE §8); words and numbers are left alone in CloudCannon's editor. */
@@ -52,6 +53,30 @@ function restLights() {
   all('main animateMotion').map(function (a) { return a.ownerSVGElement; })
     .filter(function (svg, i, list) { return list.indexOf(svg) === i; })
     .forEach(function (svg) { svg.pauseAnimations(); seen.observe(svg); });
+}
+
+// The moving fly-over (src/scenes/fly-over/). Phones, people who have asked for less motion or less data, and CloudCannon's
+// editor keep the still, and so does a computer that cannot draw it.
+var moving = null, covered = false;
+function flyOver() {
+  var fly = document.querySelector('.fly'), canvas = document.createElement('canvas');
+  var computer = window.matchMedia('(min-width: 1100px) and (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference)');
+  if (!computer.matches || reduce || window.inEditorMode || (navigator.connection && navigator.connection.saveData)) return;
+  // it needs a graphics card: drawn by the processor alone, it would slow the whole computer down
+  var context = canvas.getContext('webgl2', { alpha: true, antialias: true, failIfMajorPerformanceCaveat: true });
+  var card = context && context.getExtension('WEBGL_debug_renderer_info');
+  if (!context || (card && /swiftshader|llvmpipe|software|basic render/i.test(context.getParameter(card.UNMASKED_RENDERER_WEBGL)))) return;
+  fly.prepend(canvas);
+  import('../fly-over/scene.js').then(function (scene) { return scene.flyOver(fly, canvas, context); })
+    .then(function (controls) {
+      moving = fly.flyOver = controls;
+      moving.hold(covered);
+      // a window made too narrow, then or while it was loading
+      var fits = function () { if (!computer.matches) moving.stop(); };
+      computer.addEventListener('change', fits);
+      fits();
+    })
+    .catch(function () { canvas.remove(); });
 }
 
 function rise() {
@@ -174,6 +199,8 @@ function rise() {
     fades.forEach(function (el) { el.style.opacity = y > 0 ? f : ''; });
     var solid = y > (root.getAttribute('data-theme') === 'light' ? G.solidAtLight : G.solidAt);
     header.classList.toggle('solid', solid); banner.classList.toggle('solid', solid);
+    covered = y > G.coverAt;
+    if (moving) moving.hold(covered);
     draw(y);
   }
 
@@ -194,4 +221,7 @@ document.addEventListener('DOMContentLoaded', function () {
   if (!window.inEditorMode && !reduce) { words(); countUp(); }
   restLights();
   rise();
+});
+window.addEventListener('load', function () {
+  (window.requestIdleCallback || function (f) { setTimeout(f, 1000); })(flyOver, { timeout: 4000 });
 });

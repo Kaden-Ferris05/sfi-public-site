@@ -488,7 +488,7 @@ class Tile {
     this.sphere = new THREE.Sphere(this.center, Math.max(...this.pts.map(p => p.distanceTo(this.center))) + 30);
     this.pts.push(this.center);
     this.state = 'idle'; this.kids = null; this.mesh = null; this.tex = null; this.geo = null; this.H = null; this.P = null; this.NR = null; this.pri = Infinity;
-    this.want = false; this.base = false; this.linked = false; this.needsParent = false; this.resetPlan();
+    this.want = false; this.base = false; this.dark = false; this.linked = false; this.needsParent = false; this.resetPlan();
     this.night = nightFor(L, row, col); this.nightP = parent ? nightFor(parent.L, parent.row, parent.col) : null; this.nights = null;   // v10
   }
   resetPlan() { this.pk = -9; this.split = false; this.cur = null; this.merge = -1; this.since = -1e9; this.born = -9; this.justSplit = -9; }
@@ -503,7 +503,8 @@ class Tile {
     const own = new Promise(res => { this.job = enqueue(async () => {
       try { res(await unpack(await get(`land/${this.L}/${this.row}-${this.col}.tile`))); } catch { res(null); }
     }, this.pri); });
-    Promise.all([own, nightFetch(this.night, this.pri), nightFetch(this.nightP, this.pri)]).then(([own]) => {
+    const lights = this.dark ? [nightFetch(this.night, this.pri), nightFetch(this.nightP, this.pri)] : [];
+    Promise.all([own, ...lights]).then(([own]) => {
       if (own) { this.blob = own.picture; this.H = own.heights; }
       this.state = 'loaded'; this.job = null;
       this.tryLink(); if (this.kids) for (const k of this.kids) k.tryLink();
@@ -746,6 +747,7 @@ function walk(t, k, rec, held) {
     if (rec) rec.push(c);
   }
 }
+const sunThen = V3(); let standIns = new Set();
 let planning = 0;                                  // a window that changes shape again starts the plan again: only the newest goes on
 async function makePlan(mine, dry = false) {        // dry: work the plan out and say how many textures it would hold, but keep the old plan
   sim.copy(camera); PXK = viewH * Math.min(devicePixelRatio, 1.25) / (2 * Math.tan(camera.fov * D2R / 2));
@@ -770,7 +772,10 @@ async function makePlan(mine, dry = false) {        // dry: work the plan out an
   const bases = new Set(); for (const tl of tiles) { let b = tl; while (b.L > BASE_L && b.parent) b = b.parent; bases.add(b); }       // held all lap, so they count against the budget too (v5)
   if (dry) return Math.max(...en.map(s => { let n = s.size; for (const b of bases) if (!s.has(b)) n++; return n; }));
   leavesAt = lv; ensureAt = en; planned = true; planStamp++;
-  for (const b of bases) if (!b.base) { b.base = true; b.request(-1); if (b.state === 'loaded') b.ensureTex(); }       // coarse tiles kept at hand in case a finer one is late
+  for (const b of bases) if (!b.base) { b.base = true; if (b.state === 'loaded') b.ensureTex(); }       // coarse tiles kept at hand in case a finer one is late
+  standIns = bases;
+  // a tile drawn only in broad daylight never shows its lights, so they are not downloaded (the shader lights them where dot < .20)
+  for (let s = 0; s < K; s++) { sunAt(s * DT, sunThen); for (const { tile } of lv[s]) if (tile.center.dot(sunThen) / tile.center.length() < .25 + Math.sin(tile.s * .71 * D2R)) tile.dark = true; }
   for (const tl of tiles) if (tl.needsParent) tl.tryLink();
   queueTiles();
 }
@@ -778,7 +783,7 @@ async function makePlan(mine, dry = false) {        // dry: work the plan out an
 // looks for ten seconds downloads the tiles for those ten seconds and a little more, not the whole lap's
 const AHEAD = 18; let queue = [], queued = 0;
 function queueTiles() {
-  const from = Math.floor(t / DT), seen = new Set(); queue = []; queued = 0;
+  const from = Math.floor(t / DT), seen = new Set(standIns); queue = [...standIns].map(tl => [tl, played]); queued = 0;
   for (let j = 0; j < K; j++) for (const tl of ensureAt[(from + j) % K]) if (!seen.has(tl)) { seen.add(tl); queue.push([tl, played + j * DT]); }
 }
 function askAhead(seconds = AHEAD) {
@@ -1853,17 +1858,17 @@ function resize() {
   glareMat.uniforms.aspect.value = viewW / viewH;
   if (planned) { clearTimeout(planTimer); planTimer = setTimeout(fitPlan, 350); }
 }
+async function whole(uniform, name) { const tx = await tex(`base/${name}.avif`); renderer.initTexture(tx); U[uniform].value = tx; }
 async function build() {
-  const base = await Promise.all(['world-day', 'world-night', 'region-day', 'region-night'].map(name => tex(`base/${name}.avif`)));
-  [U.gDay.value, U.gNight.value, U.rDay.value, U.rNight.value] = base;
-  for (const tx of base) { renderer.initTexture(tx); await new Promise(next => setTimeout(next, 50)); }
+  await whole('gDay', 'world-day'); await whole('rDay', 'region-day');
   const globe = new THREE.Mesh(new THREE.SphereGeometry(R - 1.5, 256, 128), globeMat); globe.renderOrder = 0; scene.add(globe);
   resize(); await rest();
   await buildStory(); await rest();
-  await fitPlan(); askAhead(4);
+  await fitPlan();
+  // the still gives way only to a picture that is complete: the first moment's tiles, and nothing else yet
+  const opening = leavesAt[0].map(c => c.tile), late = performance.now() + 60000;
+  for (const tl of opening) tl.request(0);
   syncTextures(0); curStep = 0; syncStamp = planStamp;
-  // the still gives way only to a picture that is complete
-  const opening = [...ensureAt[0]], late = performance.now() + 60000;
   while (!opening.every(tl => tl.tex)) {
     if (over || performance.now() > late || opening.some(tl => tl.state === 'loaded' && !tl.blob)) throw new Error('its first pictures did not arrive');
     await new Promise(wait => setTimeout(wait, 100));
@@ -2162,6 +2167,8 @@ try { await build(); } catch (e) { giveUp(e.message); throw e; }
 sized.observe(hero); draw();
 last = performance.now(); turn = requestAnimationFrame(frame);
 hero.classList.add('playing');
+// the far lights, which show only once it gets dark
+whole('gNight', 'world-night').then(() => whole('rNight', 'region-night')).catch(() => {});
 return {
   hold, stop: () => giveUp('stopped'),
   // for checking it without watching it: holds any moment of the lap, as it is on the first lap or on a later one
