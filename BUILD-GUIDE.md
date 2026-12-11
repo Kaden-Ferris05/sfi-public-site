@@ -289,7 +289,8 @@ fails, shows everything at rest.
   `engines` in `package.json` is a floor, not a pin.
 - **`public/_headers`:**
   - `/_astro/*` → `Cache-Control: public, max-age=31536000, immutable`: everything the build fingerprints, the fonts
-    included. Files in `public/` keep their names, so they are never marked `immutable`;
+    included. Files in `public/` keep their names, so they are never marked `immutable`, except the fly-over's, whose
+    folder's number changes when they do;
   - pages: Pages already serves HTML with `Cache-Control: public, max-age=0, must-revalidate`, so no rule;
   - `/*` → the security headers:
     - `X-Frame-Options: SAMEORIGIN` stops other sites framing the page. `SAMEORIGIN` rather than `DENY`, because the
@@ -395,11 +396,25 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
   - links to `/customs/` go to `/customs-broker/`, where sfi.ca redirects them;
   - on a phone the hero's picture is darker and its small words lighter, so they can be read (§10). In the light theme, the
     header turns solid sooner, for the same reason;
-  - two columns start at 980 px, as on the rest of the site (the mock-up: 900);
-  - the map behind the hero is a still picture for now. The moving one's code is in `src/scenes/fly-over/`, and nothing loads
-    it until our own copies of its map pictures are made (`tools/fly-over.mjs`).
-- **Speed:** local Lighthouse, three runs: median **100 in all four categories**, FCP and LCP 0.90 s, blocking time 0 ms,
-  CLS 0.001, Speed Index 0.96 s (`benchmarkIndex` 1,834, 2,485 and 4,173, on a busy machine).
+  - two columns start at 980 px, as on the rest of the site (the mock-up: 900).
+- **The moving fly-over** (`src/scenes/fly-over/`) takes the still's place once its first view is complete, about 6 s after
+  the page has loaded. It is the mock-up's: held frames differ by under 1% (2.4 in 255 at most).
+  - *Who gets it:* a computer with a graphics card and a window at least 1,100 px wide. Phones, less motion, data saver and
+    CloudCannon's editor keep the still, and so does anyone whose download or graphics card fails.
+  - *What it loads:* nothing from other sites. 3.4 MB of pictures before it starts, 20 MB after a minute, 37 MB for the whole
+    2½-minute lap (the mock-up: 166 MB), and nothing while it is scrolled out of sight.
+  - *Its pictures:* 44 MB in `public/fly-over/1/`, made by `tools/fly-over.mjs` from 197 MB of originals, which are not kept
+    here. Git keeps every version for good, so change them rarely; when you do, raise the tool's `VERSION` and the folder's
+    number in `scene.js`, since browsers hold them for a year.
+  - *How it runs:* 60 frames a second on an Apple M4; in a whole lap, 5 frames of 8,808 were late. Starting it takes a few
+    stretches of 60–160 ms, after the page is idle. It gives the still back if a computer can't keep up.
+  - ⚠ *Contrast:* the hero's words pass over the map nearly all the time, but where a bright road, a place name or a city's
+    lights slide behind them, some letters drop below AA for a moment: as low as 1.3:1 for the small blue line above the
+    heading, and 2.1:1 for the paragraph. So do some of the menu's words, at 3.7:1. The mock-up's design; not changed.
+  - ⚠ *No pause button:* WCAG 2.2.2 asks for one on anything that moves by itself for more than 5 seconds. Neither the mock-up
+    nor sfi.ca settles it.
+- **Speed:** local Lighthouse, three runs: median **100 in all four categories**, FCP and LCP 0.92 s, blocking time 0 ms,
+  CLS 0.001, Speed Index 0.92 s (`benchmarkIndex` 4,144 to 4,198), with the moving fly-over in place.
 - **Checked:** no sideways scroll from 320 to 1920 px; no console errors; reduced motion; a visible focus on every control;
   contrast computed in both themes; section positions as the mock-up's.
 - **For SFI's SEO team to put right, as sfi.ca has it:** the business's data gives its closing time as 05:00; "U.S. customs
