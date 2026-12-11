@@ -55,6 +55,7 @@ const blogs = page('blogs', () => ({ hero, recent: z.object({ heading: words }),
 const needed = (message: string) => z.string({ error: message }).trim().min(1, message);
 const box = <T extends z.ZodType>(type: T) => z.preprocess((v) => (v === null || v === '' ? undefined : v), type);
 const noPicture = 'This post has no main picture. Open it in CloudCannon and add one under "Main picture".';
+const halfQuestion = 'One of the questions at the end of this post is missing its question or its answer. Open it in CloudCannon and fill in both, or delete it.';
 const noListing = 'This post has no Google listing. Open it in CloudCannon and fill in both boxes under "Google listing".';
 const blog = defineCollection({
   loader: glob({
@@ -78,7 +79,10 @@ const blog = defineCollection({
     seo: z.object({ title: needed(noListing), description: needed(noListing) }, { error: noListing }),
     map: box(z.boolean().default(false)),     // ends with the map of SFI's office in Prescott
     // The questions at the end. None yet is the same as no list.
-    faq: z.preprocess((v) => ((v as { questions?: unknown[] } | null)?.questions?.length ? v : undefined), faq.optional()),
+    faq: z.preprocess((v) => ((v as { questions?: unknown[] } | null)?.questions?.length ? v : undefined), z.object({
+      heading: needed('The questions at the end of this post have no heading. Open it in CloudCannon and fill in the "Heading" box above them.'),
+      questions: z.array(z.object({ question: needed(halfQuestion), answer: needed(halfQuestion) })),
+    }).optional()),
   })]),
 });
 

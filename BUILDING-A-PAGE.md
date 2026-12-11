@@ -36,9 +36,12 @@ Use these before writing anything. Each file's first lines say what to give it.
 | `sections/Notice` | A card with a red edge, for dated news |
 | `sections/ClosingBand` | The last "talk to us" |
 | `sections/Faq` | Questions that open and close |
+| `sections/PostBody` | The words of a blog post, made safe and fast |
 | `ui/Section`, `ui/SectionHeading` | Every section, and its number, heading and opening paragraph |
 | `ui/Text` | Any words an editor can change |
 | `ui/Button`, `ui/Card`, `ui/Icon`, `ui/Photo` | As named |
+| `ui/PostCard` | A blog post as a card that opens it |
+| `ui/OfficeMap` | Google's map of an SFI office |
 | `pictures/PictureBox` | The small map a moving picture sits on |
 | `pictures/RouteBand`, `pictures/MarkBackground` | The route under a heading; the large SFI mark behind a section |
 
@@ -97,6 +100,37 @@ add a new kind of section.
 
 Lock words only when changing them would break something: the industries sentence on the customs broker page is locked
 because its map has one light per link. Say why in a comment. `npm run check` lists what's locked.
+
+## The blog
+
+**SFI's SEO team writes the posts in CloudCannon, and no post needs a change to the code.** Each is one file,
+`src/content/blog/<name>.md`. Adding one adds its page, its card on `/blogs/`, its line in the sitemap and, while it's one of
+the ten newest, its place in the feed. It doesn't go in `BUILT`.
+
+| To | In CloudCannon |
+|---|---|
+| Add a post | **Blog posts**, then **Add a blog post**. The first save asks for its address |
+| Keep it off the site | Leave **Draft** on. A draft can be half-written |
+| Publish it | Turn **Draft** off, and save. A date in the future doesn't hold it back |
+| Add a picture or a table | The buttons above the words |
+| Add a box with a red button | A quote holding only **bold words**, then a link |
+| Add questions that open and close | **Questions at the end** |
+| Change or remove a post | Open it, or delete it. Other posts' links to a deleted one then go to the live sfi.ca |
+
+**The build looks after the rest:** pictures are shrunk, given a size and loaded late; links to sfi.ca's pages go where every
+other link goes; wide tables slide in their own box; styles pasted in from Word come off.
+
+**Only these stop the build,** and the site stays as it was until they're put right. The message names the post and what to do:
+- a post that isn't a draft has no title, date, author, main picture or Google listing;
+- a link or a picture in a post goes nowhere, or a question at the end has no answer;
+- a post starts with a line across the page;
+- a post's file name couldn't be an address.
+
+A post's boxes are in three places, so a new one goes in all three: `.cloudcannon/schemas/post.md` (what a new post starts
+with), `cloudcannon.config.yml` (what editors see) and `src/content.config.ts` (what a post must have).
+
+**Until launch, SFI's new posts still appear on sfi.ca.** `node tools/import-blog.mjs` brings over any that aren't here. It
+never changes one that is.
 
 ## Don't rename
 

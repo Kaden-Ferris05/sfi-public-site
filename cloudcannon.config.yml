@@ -88,7 +88,7 @@ collections_config:
         prevent_resize_existing_files: true
     _inputs:
       heading: { type: text, label: Title, options: { required: true } }
-      photo: { type: object, label: "Main picture", comment: "At the top of the post, and on its card on the blog page." }
+      photo: { type: object, label: "Main picture", comment: "At the top of the post, and on its card on the blog page. Choose a wide one with no words in it: its edges are trimmed to fit." }
       src:
         type: image
         label: Picture
