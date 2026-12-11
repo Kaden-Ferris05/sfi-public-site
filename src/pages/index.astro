@@ -1,0 +1,195 @@
+---
+// The homepage, /. Its words are in src/content/pages/index.md, where SFI's editors change them in CloudCannon.
+// How a page is put together: BUILDING-A-PAGE.md.
+import { getEntry } from 'astro:content';
+import { href } from '../data/content';
+import { SITE } from '../data/site';
+
+import BaseLayout from '../layouts/BaseLayout.astro';
+import AwardBadges from '../components/sections/AwardBadges.astro';
+import TickPanel from '../components/sections/TickPanel.astro';
+import LargeQuote from '../components/sections/LargeQuote.astro';
+import ClosingBand from '../components/sections/ClosingBand.astro';
+import Section from '../components/ui/Section.astro';
+import SectionHeading from '../components/ui/SectionHeading.astro';
+import Button from '../components/ui/Button.astro';
+import Card from '../components/ui/Card.astro';
+import Icon from '../components/ui/Icon.astro';
+import Photo from '../components/ui/Photo.astro';
+import Text from '../components/ui/Text.astro';
+import TickPills from '../components/ui/TickPills.astro';
+import MarkBackground from '../components/pictures/MarkBackground.astro';
+import TwoRouteMap from '../components/pictures/TwoRouteMap.astro';
+import FlyOver from '../components/pictures/home/FlyOver.astro';
+import CtpatBadge from '../components/pictures/home/CtpatBadge.astro';
+import TravelPaths from '../components/pictures/home/TravelPaths.astro';
+import RouteLine from '../components/pictures/home/RouteLine.astro';
+import Flags from '../components/pictures/home/Flags.astro';
+import Bend from '../components/pictures/home/Bend.astro';
+import YearsRing from '../components/pictures/home/YearsRing.astro';
+import SwitchingRoute from '../components/pictures/home/SwitchingRoute.astro';
+import { stills } from '../components/pictures/home/still';
+
+import '../styles/pages/home.css';   // always the last import
+
+const { data: page } = (await getEntry('home', 'index'))!;
+
+// What sfi.ca's homepage tells search engines about SFI, as it had it on 2026-12-11.
+const weekdays = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'];
+const about = [
+  {
+    '@context': 'https://schema.org', '@type': 'WebSite', '@id': `${SITE}/#website`, name: 'Strader-Ferris International',
+    alternateName: 'Strader-Ferris International', description: 'Easy International Logistics', url: SITE,
+  },
+  {
+    '@context': 'https://schema.org', '@type': 'LocalBusiness',
+    image: `${SITE}/wp-content/uploads/2018/09/10-SFI-GENERAL-rectangle-ver1-150-500w.png`, '@id': `${SITE}/#organization`,
+    name: 'Strader-Ferris International', url: `${SITE}/`, telephone: '+1(613) 925-4271',
+    address: {
+      '@type': 'PostalAddress', streetAddress: '850 Sophia St', addressLocality: 'Prescott', addressRegion: 'Ontario',
+      postalCode: 'K0E1T0', addressCountry: 'Canada',
+    },
+    openingHoursSpecification: weekdays.map((day) => ({
+      '@type': 'OpeningHoursSpecification', opens: '08:30', closes: '05:00', dayOfWeek: `https://schema.org/${day}`,
+    })),
+  },
+];
+---
+<BaseLayout address="/" seo={page.seo} overDark>
+<Fragment slot="head">
+  {stills.map(({ media, sizes, srcset }) => (
+    <link rel="preload" as="image" type="image/avif" media={media} imagesizes={sizes} imagesrcset={srcset} fetchpriority="high">
+  ))}
+  {about.map((block) => <script type="application/ld+json" is:inline set:html={JSON.stringify(block)} />)}
+</Fragment>
+
+<!-- The news banner, under the header. SFI's staff switch it on and off in CloudCannon (news.show_banner); switched off it
+     is still here, hidden -->
+<aside class="news-banner" aria-label="News" hidden={!page.news.show_banner}>
+  <a href={href(page.news.button.link)}>
+    <span class="tag"><Text as="span" prop="news.banner_tag" text={page.news.banner_tag} /></span>
+    <Text as="span" class="title" prop="news.heading" text={page.news.heading} />
+    <span class="go"><Text as="span" prop="news.banner_button" text={page.news.banner_button} /><Icon name="arrow" /></span>
+  </a>
+</aside>
+
+<main id="main">
+
+<!-- The hero stays put while the first section rises over it -->
+<div class="stage">
+
+<section class="home-hero" id="hero" aria-labelledby="h-page">
+  <FlyOver />
+  <div class="hero-copy">
+    <p class="eyebrow"><Text as="span" prop="hero.eyebrow" text={page.hero.eyebrow} /></p>
+    <Text as="h1" id="h-page" prop="hero.heading" text={page.hero.heading} />
+    <Text class="hero-line" prop="hero.intro" text={page.hero.intro} />
+    <div class="cta">
+      <Button button={page.hero.button} prop="hero.button" />
+      <a class="secondary" href="#services"><Text as="span" prop="hero.link_label" text={page.hero.link_label} /></a>
+    </div>
+  </div>
+  <!-- The news card. SFI's staff switch it on and off, and wide or not, in CloudCannon (news.show_card, news.wide_card) -->
+  <aside class:list={['news', { wide: page.news.wide_card }]} aria-labelledby="h-news" hidden={!page.news.show_card}>
+    <Card class="news-card">
+      <CtpatBadge prop="news.badge" text={page.news.badge} />
+      <Text as="h2" id="h-news" prop="news.heading" text={page.news.heading} />
+      <Text class="sub" kind="plain" prop="news.subheading" text={page.news.subheading} />
+      <Text class="more" prop="news.text" text={page.news.text} />
+      <Button button={page.news.button} prop="news.button" />
+    </Card>
+  </aside>
+</section>
+
+<!-- Over 1,000,000 shipments -->
+<Section id="since" look="dots" class="since">
+  <TravelPaths slot="behind" />
+  <Text as="h2" kind="rich" id="h-since" class="huge" data-reveal="words" prop="since.big_heading" text={page.since.big_heading} />
+  <RouteLine />
+  <div class="staff">
+    <Text as="h2" class="second" data-reveal="fade" prop="since.subheading" text={page.since.subheading} />
+    <div class="staff-photo" data-reveal="fade">
+      <Photo photo={page.since.photo} prop="since.photo" caption={page.since.caption} captionProp="since.caption" widths={[400, 520, 680, 918]} sizes="(min-width: 1264px) 630px, (min-width: 860px) 52vw, 100vw" />
+    </div>
+  </div>
+</Section>
+
+</div>
+
+<!-- Services -->
+<Section id="services" look="dots">
+  <h2 class="svc-head" id="h-services"><Flags /><Text as="span" prop="services.heading" text={page.services.heading} /></h2>
+  <ul class="svc-grid" data-reveal="stagger" data-editable="array" data-prop="services.linked_cards">
+    {page.services.linked_cards.map((card, i) => (
+      <li data-editable="array-item">
+        <Card as="a" class="svc" href={href(card.link)}>
+          <span class="top-row"><Icon name={card.icon} tile /><span class="num mono" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span></span>
+          <Text as="h3" prop="heading" text={card.heading} />
+          <Text kind="plain" prop="point" text={card.point} />
+          <span class="go"><Icon name="arrow" /></span>
+        </Card>
+      </li>
+    ))}
+  </ul>
+  <p class="talk-row"><Button button={page.services.button} prop="services.button" /></p>
+</Section>
+
+<!-- Awards -->
+<Section id="awards" look="band" wrap="awards-row">
+  <MarkBackground slot="behind" />
+  <Text as="h2" id="h-awards" data-reveal="fade" prop="awards.heading" text={page.awards.heading} />
+  <AwardBadges />
+</Section>
+
+<!-- Expect a Difference -->
+<Section id="difference" look="dots">
+  <Text as="h2" kind="rich" id="h-difference" class="huge" data-reveal="words" prop="difference.big_heading" text={page.difference.big_heading} />
+  <Bend />
+</Section>
+
+<!-- Why SFI?, and the promise -->
+<Section id="why" look="dots">
+  <div class="why-grid cols">
+    <div>
+      <SectionHeading section="why" prop="why" words={page.why} />
+      <TickPanel intro={page.why.list_intro} introProp="why.list_intro" items={page.why.points} itemsProp="why.points" />
+    </div>
+    <YearsRing years={page.why.years} prop="why.years" />
+  </div>
+  <LargeQuote words={page.promise} prop="promise">
+    <Button button={page.promise.button} prop="promise.button" />
+  </LargeQuote>
+</Section>
+
+<!-- Canadian Fulfilment -->
+<Section id="fulfilment" look="band" wrap="cols pair-row">
+  <MarkBackground slot="behind" />
+  <div>
+    <SectionHeading section="fulfilment" prop="fulfilment" words={page.fulfilment} />
+    <Text prop="fulfilment.text" text={page.fulfilment.text} />
+    <TickPills items={page.fulfilment.benefits} prop="fulfilment.benefits" />
+    <Button button={page.fulfilment.button} prop="fulfilment.button" />
+  </div>
+  <TwoRouteMap />
+</Section>
+
+<!-- Switching Is Easy -->
+<Section id="switching" look="dots" wrap="cols pair-row flip">
+  <div>
+    <SectionHeading section="switching" prop="switching" words={page.switching} />
+    <Text prop="switching.text" text={page.switching.text} />
+    <Text prop="switching.text_2" text={page.switching.text_2} />
+    <Button button={page.switching.button} prop="switching.button" />
+  </div>
+  <SwitchingRoute />
+</Section>
+
+<!-- Get Started -->
+<ClosingBand id="start" words={page.closing} large />
+
+</main>
+<script>
+  import '../scenes/site.js';
+  import '../scenes/pages/home.js';
+</script>
+</BaseLayout>

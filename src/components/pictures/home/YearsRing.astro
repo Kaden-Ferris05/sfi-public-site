@@ -1,0 +1,18 @@
+---
+// YearsRing.astro — the years SFI has been in business, in a ring that draws itself. The number counts up once.
+//   years, prop  the number, and where it is in the content file
+import Text from '../../ui/Text.astro';
+
+interface Props { years: string; prop: string }
+const { years, prop } = Astro.props;
+---
+<div class="ring drawn" data-reveal="draw" aria-hidden="true">
+  <svg viewBox="0 0 400 400" focusable="false">
+    <circle cx="200" cy="200" r="186" fill="none" stroke="var(--line)" stroke-width="1"/>
+    <circle cx="200" cy="200" r="160" fill="none" stroke="var(--line)" stroke-width="1" stroke-dasharray="2 8"/>
+    <path id="why-ring" class="draw" d="M200 14 A 186 186 0 1 1 199.9 14" fill="none" stroke="var(--accent)" stroke-width="2.5" stroke-linecap="round"/>
+    <circle class="after" cx="200" cy="14" r="7" fill="var(--accent)" style="--d:1400"/>
+    <circle class="packet" r="4"><animateMotion dur="14s" repeatCount="indefinite"><mpath href="#why-ring"/></animateMotion></circle>
+  </svg>
+  <span class="figure"><span class="n"><Text as="span" class="count" prop={prop} text={years} /><sup>+</sup></span><span class="mono">years</span></span>
+</div>

@@ -35,15 +35,18 @@ Use these before writing anything. Each file's first lines say what to give it.
 | `sections/StopCards` | Up to four cards on a line that draws itself |
 | `sections/Notice` | A card with a red edge, for dated news |
 | `sections/ClosingBand` | The last "talk to us" |
+| `sections/AwardBadges` | The award badges. Which ones is in `src/content/site/awards.yml` |
+| `sections/LargeQuote` | A quote set large |
 | `sections/Faq` | Questions that open and close |
 | `ui/Section`, `ui/SectionHeading` | Every section, and its number, heading and opening paragraph |
 | `ui/Text` | Any words an editor can change |
 | `ui/Button`, `ui/Card`, `ui/Icon`, `ui/Photo` | As named |
+| `ui/TickPills` | A short ticked list, as pills |
 | `pictures/PictureBox` | The small map a moving picture sits on |
 | `pictures/RouteBand`, `pictures/MarkBackground` | The route under a heading; the large SFI mark behind a section |
+| `pictures/RoutePanel`, `pictures/TwoRouteMap` | A framed picture whose routes draw themselves; the two ways to fulfil Canadian orders, in one |
 
-**In the mock-ups but not built here yet:** the contact form (23 pages), ticked pills (5), award badges, the two-route map,
-the large quote and the office maps (2 pages each). The first page that needs one builds it as a component.
+**In the mock-ups but not built here yet:** the contact form (23 pages) and the office maps (2 pages). The first page that needs one builds it as a component.
 
 **When a page needs something these don't do**, take the first that fits:
 

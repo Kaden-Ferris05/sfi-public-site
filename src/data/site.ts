@@ -8,7 +8,7 @@ export const THEME: 'dark' | 'light' = import.meta.env.PUBLIC_THEME === 'light' 
 
 // The addresses this site builds so far. A link to any other sfi.ca address goes to the live sfi.ca until its page is
 // built here (BUILD-GUIDE §11, point 9). Add a page's address here when the page is accepted.
-export const BUILT = new Set<string>(['/customs-broker/']);
+export const BUILT = new Set<string>(['/', '/customs-broker/']);
 
 export function link(path: string): string {
   return BUILT.has(path) ? path : SITE + path;

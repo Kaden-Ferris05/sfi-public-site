@@ -47,6 +47,25 @@ const customsBroker = page('customs-broker', (photo) => ({
   faq,
 }));
 
+const home = page('index', (photo) => ({
+  hero: z.object({ eyebrow: words, heading: words, intro: words, button, link_label: words }),
+  news: z.object({
+    show_card: z.boolean(), wide_card: z.boolean(), show_banner: z.boolean(),
+    badge: words, heading: words, subheading: words, text: words, button, banner_tag: words, banner_button: words,
+  }),
+  since: z.object({ big_heading: words, subheading: words, photo, caption: words }),
+  services: z.object({
+    heading: words, linked_cards: z.array(z.object({ icon: words, heading: words, point: words, link: address })), button,
+  }),
+  awards: z.object({ heading: words }),
+  difference: z.object({ big_heading: words }),
+  why: z.object({ heading: words, list_intro: words, points: z.array(z.object({ text: words })), years: words }),
+  promise: z.object({ quote: words, signature: words, button }),
+  fulfilment: z.object({ heading: words, text: words, benefits: z.array(z.object({ point: words })), button }),
+  switching: z.object({ heading: words, text: words, text_2: words, button }),
+  closing: closing.extend({ intro: words, panels: z.array(z.object({ heading: words, text: words })) }),
+}));
+
 // What every page shows: the menu, and the footer's offices and legal line. One file each, so one edit changes every page.
 const shared = (file: string) => glob({ pattern: file, base: './src/content/site' });
 
@@ -70,5 +89,14 @@ const footer = defineCollection({
   }),
 });
 
+// The award badges, on the pages that show them.
+const awards = defineCollection({
+  loader: shared('awards.yml'),
+  schema: ({ image }) => z.object({
+    award_badges: z.array(z.object({ name: words, link: address, photo: photoOf(image) })),
+  }),
+});
+
 // A page's collection is named for its address, with a dash for each slash: /customs-broker/nri/ is customs-broker-nri.
-export const collections = { 'customs-broker': customsBroker, menu, footer };
+// The homepage, /, is home.
+export const collections = { 'customs-broker': customsBroker, home, menu, footer, awards };

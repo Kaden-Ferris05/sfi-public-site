@@ -1,0 +1,7 @@
+---
+// Flags.astro — the Canadian and U.S. flags, side by side.
+import { Image } from 'astro:assets';
+import canada from '../../../assets/images/flags/flag-canada.png';
+import us from '../../../assets/images/flags/flag-us.png';
+---
+<Image src={canada} alt="" width={35} height={20} /><Image src={us} alt="" width={35} height={20} />

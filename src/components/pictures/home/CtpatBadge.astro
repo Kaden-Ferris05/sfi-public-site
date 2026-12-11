@@ -1,0 +1,14 @@
+---
+// CtpatBadge.astro — the CTPAT logo on white, over a blue band with words on it.
+//   text, prop  the words, and where they are in the content file
+import { Picture } from 'astro:assets';
+import ctpat from '../../../assets/images/badges/badge-ctpat.jpg';
+import Text from '../../ui/Text.astro';
+
+interface Props { text: string; prop: string }
+const { text, prop } = Astro.props;
+---
+<div class="ctpat">
+  <Picture src={ctpat} alt="CTPAT" formats={['avif', 'webp']} widths={[200, 400, 560]} width={280} sizes="(min-width: 1100px) 280px, 136px" loading="eager" />
+  <Text as="span" prop={prop} text={text} />
+</div>
