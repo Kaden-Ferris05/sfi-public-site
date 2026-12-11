@@ -1,11 +1,12 @@
 // blog.ts — the blog's posts, as its two pages need them.
 import { getCollection, type CollectionEntry } from 'astro:content';
 
-export type Post = CollectionEntry<'blog'>;
+type Entry = CollectionEntry<'blog'>;
+export type Post = Entry & { data: Exclude<Entry['data'], { draft: true }> };
 
 // Every post that isn't a draft, the newest first.
 export const getPosts = async (): Promise<Post[]> =>
-  (await getCollection('blog', ({ data }) => !data.draft))
+  (await getCollection('blog', (entry: Entry): entry is Post => !entry.data.draft))
     .sort((a, b) => b.data.date.valueOf() - a.data.date.valueOf() || a.id.localeCompare(b.id));
 
 export const addressOf = (post: Post): string => `/blog/${post.id}/`;

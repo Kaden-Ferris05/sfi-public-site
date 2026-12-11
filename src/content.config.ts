@@ -57,10 +57,16 @@ const box = <T extends z.ZodType>(type: T) => z.preprocess((v) => (v === null ||
 const noPicture = 'This post has no main picture. Open it in CloudCannon and add one under "Main picture".';
 const noListing = 'This post has no Google listing. Open it in CloudCannon and fill in both boxes under "Google listing".';
 const blog = defineCollection({
-  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
-  schema: ({ image }) => z.object({
+  loader: glob({
+    pattern: '*.md', base: './src/content/blog',
+    generateId: ({ entry }) => {
+      if (/^[a-z0-9-]+\.md$/.test(entry)) return entry.slice(0, -3);
+      throw new Error(`The blog post "${entry}" needs another file name, because its name is its address. Rename it in CloudCannon with small letters, numbers and dashes only, like types-of-logistics.md.`);
+    },
+  }),
+  schema: ({ image }) => z.discriminatedUnion('draft', [z.object({ draft: z.literal(true) }), z.object({   // a draft can be half-written
+    draft: z.literal([false, null]).optional(),   // not a draft: it's on the site
     heading: needed('This post has no title. Open it in CloudCannon and fill in the "Title" box.'),
-    draft: box(z.boolean().default(false)),   // written, but not on the site yet
     date: box(z.coerce.date({ error: 'This post has no date. Open it in CloudCannon and fill in the "Date" box.' })),
     updated: box(z.coerce.date().optional()),
     author: needed('This post has no author. Open it in CloudCannon and choose one in the "Author" box.'),
@@ -73,7 +79,7 @@ const blog = defineCollection({
     map: box(z.boolean().default(false)),     // ends with the map of SFI's office in Prescott
     // The questions at the end. None yet is the same as no list.
     faq: z.preprocess((v) => ((v as { questions?: unknown[] } | null)?.questions?.length ? v : undefined), faq.optional()),
-  }),
+  })]),
 });
 
 // What every page shows: the menu, and the footer's offices and legal line. One file each, so one edit changes every page.

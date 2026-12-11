@@ -30,10 +30,10 @@ async function picture(tag: string): Promise<string> {
   const file = new URL(img.src, `file:///${post.filePath}`).pathname, load = pictures[decodeURI(file)];
   if (!load) throw new Error(`${post.filePath}: one of the pictures in this post isn't in the website's files: "${img.src}". Open the post in CloudCannon and upload it again, or delete it.`);
   const { default: src } = await load();
-  const widths = [...new Set([400, 640, 960, 1280, 1600].filter((w) => w < src.width).concat(Math.min(src.width, 1600)))];
+  const width = Math.min(src.width, 1600), widths = [...new Set([400, 640, 960, 1280].filter((w) => w < width).concat(width))];
   const sizes = '(min-width: 1264px) 740px, (min-width: 980px) 60vw, 100vw';
-  const [avif, webp] = await Promise.all((['avif', 'webp'] as const).map((format) => getImage({ src, format, widths, sizes })));
-  const { width, height } = webp.attributes;
+  const [avif, webp] = await Promise.all((['avif', 'webp'] as const).map((format) => getImage({ src, format, width, widths, sizes })));
+  const height = Math.round(width * src.height / src.width);
   return `<picture><source type="image/avif" srcset="${avif.srcSet.attribute}" sizes="${sizes}"><img src="${webp.src}" srcset="${webp.srcSet.attribute}" sizes="${sizes}" width="${width}" height="${height}" alt="${escape(img.alt ?? '')}" loading="lazy" decoding="async"></picture>`;
 }
 
@@ -54,7 +54,7 @@ const tags = [...new Set(body.match(/<img\b[^>]*>/g) ?? [])];
 const made = new Map(await Promise.all(tags.map(async (tag) => [tag, await picture(tag)] as const)));
 body = html(body)
   .replace(/<img\b[^>]*>/g, (tag) => made.get(tag)!)
-  .replace(/<p>\s*(<picture>(?:(?!<\/picture>).)*<\/picture>)\s*<\/p>/gs, '<figure>$1</figure>')
+  .replace(/<p>\s*(<picture>(?:(?!<\/picture>).)*<\/picture>)\s*<\/p>|^(<picture>.*<\/picture>)$/gms, '<figure>$1$2</figure>')
   .replace(/<(\/?)h1\b/g, '<$1h2')
   .replace(/<table\b/g, '<div class="sideways" tabindex="0"><table').replace(/<\/table>/g, '</table></div>')
   .replace(/<blockquote>\s*<p><strong>((?:(?!<\/?(?:strong|p)>).)*)<\/strong>\s*(?:<br>\s*)?<a href="([^"]*)"[^>]*>((?:(?!<\/a>).)*)<\/a><\/p>\s*<\/blockquote>/gs,
