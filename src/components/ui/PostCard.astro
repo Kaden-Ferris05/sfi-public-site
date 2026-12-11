@@ -4,19 +4,20 @@
 //   as      the title's heading level
 //   large   twice as wide on a wide screen, with the post's description: the newest, at the top of the list
 //   first   its picture shows as soon as the page opens
+//   fade    it fades in on its own as it comes into view, for a list too long to fade in together
 import Card from './Card.astro';
 import Photo from './Photo.astro';
 import { addressOf, day, isoDay, topics, type Post } from '../../data/blog';
 import { link } from '../../data/site';
 import './PostCard.css';
 
-interface Props { post: Post; as?: 'h2' | 'h3'; large?: boolean; first?: boolean }
-const { post, as: Heading = 'h2', large = false, first = false } = Astro.props;
+interface Props { post: Post; as?: 'h2' | 'h3'; large?: boolean; first?: boolean; fade?: boolean }
+const { post, as: Heading = 'h2', large = false, first = false, fade = false } = Astro.props;
 const sizes = large
   ? '(min-width: 1264px) 795px, (min-width: 980px) 65vw, 100vw'
   : '(min-width: 1264px) 390px, (min-width: 980px) 32vw, (min-width: 640px) 50vw, 100vw';
 ---
-<Card as="li" class:list={['post-card', { large }]}>
+<Card as="li" class:list={['post-card', { large }]} data-reveal={fade ? 'fade' : undefined}>
   <Photo photo={post.data.photo} sizes={sizes} widths={large ? [400, 640, 960, 1280, 1600] : [400, 600, 800, 1200]} first={first} />
   <p class="about mono"><time datetime={isoDay(post.data.date)}>{day(post.data.date)}</time>{topics(post).map((topic) => <span>{topic}</span>)}</p>
   <Heading><a href={link(addressOf(post))}>{post.data.heading}</a></Heading>

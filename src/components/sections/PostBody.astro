@@ -37,8 +37,9 @@ async function picture(tag: string): Promise<string> {
   return `<picture><source type="image/avif" srcset="${avif.srcSet.attribute}" sizes="${sizes}"><img src="${webp.src}" srcset="${webp.srcSet.attribute}" sizes="${sizes}" width="${width}" height="${height}" alt="${escape(img.alt ?? '')}" loading="lazy" decoding="async"></picture>`;
 }
 
-// A link to another site needs its "https://", and an email address its "mailto:".
+// A link to another site needs its "https://", an email address its "mailto:", and a phone number no spaces.
 function mend(address: string): string {
+  if (address.startsWith('tel:')) return address.replace(/\s|%20/g, '');
   if (/^(https?:\/\/|\/|mailto:|tel:|#)/.test(address) || /^(www\.)?sfi\.ca(\/|$)/i.test(address)) return address;
   if (/^[^\s/@]+@[\w.-]+\.\w+$/.test(address)) return `mailto:${address}`;
   if (/^[\w-]+(\.[\w-]+)+([/?#]|$)/.test(address)) return `https://${address}`;

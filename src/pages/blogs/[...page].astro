@@ -36,8 +36,8 @@ const addressOf = (n: number) => (n === 1 ? '/blogs/' : `/blogs/page/${n}/`);
 
 <!-- The posts. The section is named by the page's title. -->
 <Section id="page" look="band" wrap="list">
-  <ul class="posts" data-reveal="stagger">
-    {posts.map((post, i) => <PostCard post={post} large={number === 1 && i === 0} first={i === 0} />)}
+  <ul class="posts">
+    {posts.map((post, i) => <PostCard post={post} large={number === 1 && i === 0} first={i === 0} fade={i > 0} />)}
   </ul>
   {pages > 1 && (
     <nav class="pages mono" aria-label={page.hero.heading}>

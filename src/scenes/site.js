@@ -723,9 +723,12 @@
     if (reduce || !('IntersectionObserver' in window)) { items.forEach(show); return; }
     var io = new IntersectionObserver(function (entries) {
       entries.forEach(function (e) {
-        if (e.isIntersecting) { show(e.target); io.unobserve(e.target); }
+        /* Production change: something so tall that 18% of it can never be on the screen shows as soon as it's reached, such as
+           the questions under a long blog post, on a phone. */
+        var tall = e.boundingClientRect.height * 0.18 > window.innerHeight * 0.9;
+        if (e.isIntersecting && (tall || e.intersectionRatio >= 0.18)) { show(e.target); io.unobserve(e.target); }
       });
-    }, { threshold: 0.18, rootMargin: '0px 0px -6% 0px' });
+    }, { threshold: [0, 0.18], rootMargin: '0px 0px -6% 0px' });
     items.forEach(function (el) { io.observe(el); });
   });
 })();
