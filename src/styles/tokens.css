@@ -14,6 +14,13 @@
     --runner-edge: rgba(56, 189, 248, .14);
     --ping-end: rgba(56, 189, 248, 0);
     --clear-glow: rgba(74, 222, 128, .5);   /* round "customs cleared" */
+    /* a tag on a photo */
+    --tag-bg: rgba(6, 11, 22, .7); --tag-line: rgba(226, 234, 250, .18); --tag-fg: #F3F7FF; --tag-dot: #38BDF8;
+    /* the homepage's news: the slim banner's SFI blue, the light along its foot and its tag's dot; the CTPAT badge's band */
+    --news-blue: linear-gradient(90deg, #003B73 0%, #0053A0 26%, #0061BA 50%, #0053A0 74%, #003B73 100%);
+    --news-foot: linear-gradient(90deg, transparent 4%, #38BDF8 30%, #38BDF8 46%, #E42C24 72%, transparent 96%);
+    --news-dot: #FF4B44; --badge-band: #0053A0;
+    --notice-h: 0px;   /* the banner's height, while it is on */
   }
 
   /* ---------- The dark theme, then the light one ---------- */
@@ -43,6 +50,7 @@
     --cta-bg: #0A1426;
     --cta-fg: #F3F7FF;
     --cta-body: #D3DBEA;
+    --cta-heading: #FF6B63;   /* on its glass cards */
     --shadow: 0 1px 0 rgba(255, 255, 255, .03) inset;
     --card-hover: rgba(56, 189, 248, .45);
     --spot: rgba(56, 189, 248, .18);   /* the cursor spotlight's centre, screened over the page */
@@ -76,6 +84,7 @@
     --cta-bg: #0053A0;
     --cta-fg: #FFFFFF;
     --cta-body: #E8F0F9;      /* 6.6 : 1 on the blue */
+    --cta-heading: #FFFFFF;
     --shadow: 0 1px 2px rgba(11, 27, 51, .05), 0 8px 24px -12px rgba(11, 27, 51, .12);
     --card-hover: rgba(0, 83, 160, .45);
     --spot: rgba(0, 83, 160, .07);     /* fainter on white: a tint, not a light */
@@ -99,6 +108,9 @@
     --grid-dot: rgba(56, 189, 248, .22); --ping-rgb: 56, 189, 248;
     --rm-stop: #C3CEE6; --rm-time-w: #9FDCFF; --rm-dot-w: #DFF3FF; --rm-dot-wo: #FFD3CF;
     --mk-run: #FFFFFF;   /* the light that runs along a solid SFI mark */
+    /* the homepage's rise over the fly-over: the page's colour and its haze as it comes up, and the travel paths' light */
+    --tide-rgb: 4, 6, 13; --haze-rgb: 4, 6, 13; --haze2-rgb: 4, 6, 13;
+    --trail-core: #E6F7FF; --trail-glow: #38BDF8; --trail-tip: #FFFFFF;
   }
   :root[data-theme="light"] {
     --map-bg: #F2F7FC; --map-grid: rgba(0, 83, 160, .09);
@@ -113,6 +125,8 @@
     --grid-dot: rgba(0, 83, 160, .2); --ping-rgb: 0, 83, 160;
     --rm-stop: #56657C; --rm-time-w: #0053A0; --rm-dot-w: #0053A0; --rm-dot-wo: #E42C24;
     --mk-run: #7DD3FC;
+    --tide-rgb: 255, 255, 255; --haze-rgb: 226, 236, 247; --haze2-rgb: 246, 249, 253;
+    --trail-core: #0053A0; --trail-glow: #0053A0; --trail-tip: #0053A0;
   }
 
   /* ---------- The closing band's own colours: SFI blue in the light theme, with everything on it white ---------- */
@@ -130,5 +144,18 @@
   [data-header="over-dark"] .site-header:not(.solid) {
     --bg: #04060D; --fg: #F3F7FF; --body: #D3DBEA; --muted: #B4BFD2; --accent: #38BDF8; --accent-soft: rgba(56, 189, 248, .14);
     --surface: #0B1120; --line: rgba(226, 234, 250, .14); --line-strong: rgba(226, 234, 250, .3); color-scheme: dark;
+  }
+
+  /* ---------- The homepage's hero, over the fly-over: the dark theme's colours in both themes ---------- */
+  .home-hero {
+    --bg: #04060D; --fg: #F3F7FF; --body: #D3DBEA; --muted: #A9B4C6; --accent: #38BDF8; --accent-soft: rgba(56, 189, 248, .12);
+    --accent-line: rgba(56, 189, 248, .55); --surface: #0B1120; --surface-2: #101829; --line: rgba(226, 234, 250, .16);
+    --line-strong: rgba(242, 245, 250, .28); --card-hover: rgba(56, 189, 248, .45);
+    --glass: linear-gradient(180deg, rgba(16, 24, 41, .8), rgba(11, 17, 32, .86));
+    --scrim-narrow: linear-gradient(180deg, rgba(4, 6, 13, .66) 0%, rgba(4, 6, 13, .6) 62%, rgba(4, 6, 13, .78) 100%);   /* where the words run right across */
+    --scrim: linear-gradient(90deg, rgba(4, 6, 13, .78) 0%, rgba(4, 6, 13, .5) 32%, rgba(4, 6, 13, 0) 60%),
+             linear-gradient(180deg, rgba(4, 6, 13, .66) 0%, rgba(4, 6, 13, .5) 9%, rgba(4, 6, 13, 0) 24%, rgba(4, 6, 13, 0) 78%, rgba(4, 6, 13, .6) 100%);
+    --halo: 0 0 3px rgba(4, 6, 13, .85), 0 0 14px rgba(4, 6, 13, .9);   /* round its small words, which the moving map runs under */
+    color-scheme: dark;
   }
 }

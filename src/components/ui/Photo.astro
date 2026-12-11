@@ -4,8 +4,11 @@
 //   prop   where it is in the content file, e.g. "why.photo" (inside a list's item: just "photo")
 //   sizes  how wide it is shown, so each screen downloads the right one: "(min-width: 980px) 50vw, 100vw"
 //   widths the versions to make, in pixels
+//   caption, captionProp  words on a tag over its lower left corner, and where they are in the content file; left out,
+//          there is none
 // The page's own styles set its shape (aspect-ratio).
 import { Picture } from 'astro:assets';
+import Text from './Text.astro';
 import './Photo.css';
 
 interface Props {
@@ -13,8 +16,10 @@ interface Props {
   prop: string;
   sizes: string;
   widths?: number[];
+  caption?: string;
+  captionProp?: string;
   class?: string;
 }
-const { photo, prop, sizes, widths = [400, 640, 960, 1280], class: className } = Astro.props;
+const { photo, prop, sizes, widths = [400, 640, 960, 1280], caption, captionProp, class: className } = Astro.props;
 ---
-<figure class:list={['photo', className]}><Picture src={photo.src} alt={photo.alt} formats={['avif']} fallbackFormat="webp" widths={widths} sizes={sizes} data-editable="image" data-prop={prop} /></figure>
+<figure class:list={['photo', className]}><Picture src={photo.src} alt={photo.alt} formats={['avif']} fallbackFormat="webp" widths={widths} sizes={sizes} data-editable="image" data-prop={prop} />{caption && captionProp && <figcaption><Text as="span" prop={captionProp} text={caption} /></figcaption>}</figure>

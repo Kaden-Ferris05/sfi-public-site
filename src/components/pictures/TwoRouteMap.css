@@ -1,0 +1,6 @@
+/* TwoRouteMap.css — COMPONENT. The SFI mark on its warehouse, its light running every four seconds once the routes are drawn. */
+
+@layer component {
+  .wh-mk { color: var(--accent); }
+  .js:not(.reduce) .drawn.in .wh-mk .mk-l { opacity: 1; animation: mk-run 4s linear infinite; animation-delay: calc(2.2s + var(--k, 0s)); }
+}

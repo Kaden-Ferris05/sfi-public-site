@@ -1,0 +1,18 @@
+---
+// LargeQuote.astro — a quote set large, beside a large quotation mark, under a line.
+//   words, prop  { quote, signature }, and where they are in the content file
+//   Between its tags: anything more, such as a button.
+import Text from '../ui/Text.astro';
+import './LargeQuote.css';
+
+interface Props { words: { quote: string; signature: string }; prop: string }
+const { words, prop } = Astro.props;
+---
+<div class="large-quote">
+  <span class="qm" aria-hidden="true">“</span>
+  <div data-reveal="fade">
+    <Text class="quote" prop={`${prop}.quote`} text={words.quote} />
+    <Text class="sign" kind="plain" prop={`${prop}.signature`} text={words.signature} />
+    <slot />
+  </div>
+</div>

@@ -20,8 +20,9 @@ interface Props {
   robots?: string;
   og?: Record<string, string>;         // only what sfi.ca's page has differently from the usual, or on top of it
   lang?: string;
-}
-const { address, seo, og = {}, lang = 'en-US' } = Astro.props;
+  overDark?: boolean;                  // the page opens on a dark picture: its header is clear over it, and the page's own
+}                                      // script turns the header solid (the homepage's, over the fly-over)
+const { address, seo, og = {}, lang = 'en-US', overDark = false } = Astro.props;
 // The usual, read from sfi.ca on 2026-11-30. Check them against each page's own as it is built (BUILD-GUIDE §2).
 const { robots = 'index, follow, max-snippet:-1, max-image-preview:large, max-video-preview:-1' } = Astro.props;
 const icon = `${SITE}/icons/sfi-icon.png`;
@@ -61,7 +62,7 @@ const social = {
 {Object.entries(social).map(([k, v]) => (k.startsWith('twitter:') ? <meta name={k} content={v}> : <meta property={k} content={v}>))}
 <slot name="head" />
 </head>
-<body>
+<body data-header={overDark ? 'over-dark' : undefined} data-header-solid={overDark ? 'page' : undefined}>
 <Sprite />
 <Header />
 <slot />

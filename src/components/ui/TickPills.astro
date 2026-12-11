@@ -1,0 +1,15 @@
+---
+// TickPills.astro — a short list as ticked pills, side by side.
+//   items, prop  the list, [{ point }], and where it is in the content file
+import Icon from './Icon.astro';
+import Text from './Text.astro';
+import './TickPills.css';
+
+interface Props { items: { point: string }[]; prop: string }
+const { items, prop } = Astro.props;
+---
+<ul class="pills" data-reveal="stagger" data-editable="array" data-prop={prop}>
+  {items.map((item) => (
+    <li data-editable="array-item"><Icon name="tick" /><Text as="span" prop="point" text={item.point} /></li>
+  ))}
+</ul>
