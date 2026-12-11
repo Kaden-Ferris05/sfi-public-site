@@ -1,7 +1,7 @@
 ---
 // Faq.astro — a whole section of questions that open and close, the first one open.
 //   words, prop  { heading, questions: [{ question, answer }] }, and where they are in the content file
-//   number       its section number
+//   number       its section number; left out, there is none
 import Card from '../ui/Card.astro';
 import Icon from '../ui/Icon.astro';
 import Section from '../ui/Section.astro';
@@ -11,7 +11,7 @@ import './Faq.css';
 
 interface Props {
   words: { heading: string; questions: { question: string; answer: string }[] };
-  number: string;
+  number?: string;
   id?: string;
   prop?: string;
   look?: 'band' | 'dots';

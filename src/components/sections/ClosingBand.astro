@@ -1,7 +1,7 @@
 ---
 // ClosingBand.astro — the page's last call to talk: a large heading, paragraphs on glass cards, a button.
 //   words, prop  { heading, paragraphs?: [{ text }], button? }, and where they are in the content file
-//   id, number   the section's id, and its number
+//   id, number   the section's id, and its number; left out, there is none
 //   as           the heading's level: h2 (the default), or sfi.ca's
 //   Between its tags: anything more, such as the contact form, once that is built.
 import Button from '../ui/Button.astro';
@@ -12,7 +12,7 @@ import './ClosingBand.css';
 interface Props {
   words: { heading: string; paragraphs?: { text: string }[]; button?: { label: string; link: string } };
   id: string;
-  number: string;
+  number?: string;
   prop?: string;
   as?: 'h2' | 'h3';
 }
@@ -24,7 +24,7 @@ const { words, id, number, prop = 'closing', as = 'h2' } = Astro.props;
     <path d="M-260 300 Q 420 -140 1460 180"/><path d="M640 780 Q 990 200 1460 120"/><path d="M-260 60 Q 520 300 1460 -40"/>
   </svg>
   <div class="wrap">
-    <SectionNumber number={number} data-reveal="fade" />
+    {number && <SectionNumber number={number} data-reveal="fade" />}
     <Text as={as} class="big" id={`h-${id}`} data-reveal="fade" prop={`${prop}.heading`} text={words.heading} />
     {words.paragraphs && (
       <div class="glass" data-reveal="stagger" data-editable="array" data-prop={`${prop}.paragraphs`}>

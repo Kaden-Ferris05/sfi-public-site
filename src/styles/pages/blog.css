@@ -1,0 +1,33 @@
+/* blog.css — THE BLOG'S PAGES ONLY: /blogs/, and each post. How a post's words look is in src/components/sections/PostBody.css,
+   and how its card looks in src/components/ui/PostCard.css. */
+
+@layer page {
+  /* The posts as cards, one across on a phone, two, then three; the newest takes up four of their places */
+  .posts { display: grid; gap: 16px; }
+  @media (min-width: 640px) { .posts { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  @media (min-width: 980px) { .posts { grid-template-columns: repeat(3, minmax(0, 1fr)); } .posts .large { grid-column: span 2; grid-row: span 2; } }
+  .recent h2 { margin-bottom: 32px; }
+
+  .pages { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 40px; font-size: .9rem; }
+  .pages > * {
+    display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid var(--line-strong); border-radius: 50%;
+    color: var(--fg); text-decoration: none;
+  }
+  .pages a:hover { border-color: var(--accent); color: var(--accent); }
+  .pages [aria-current] { border-color: var(--accent-line); background: var(--accent-soft); color: var(--accent); }
+
+  /* A post: who wrote it and when, under its title; its picture beside them */
+  .byline { margin-top: 26px; color: var(--muted); }
+  .byline span { margin-inline: .4em; opacity: .5; }
+  .main-photo { aspect-ratio: 16 / 10; }
+
+  /* Its words in one column, at a comfortable width to read; who wrote them in the other */
+  .reading { --cols-left: 1.75fr; --cols-right: 1fr; --cols-stack: 48px; }
+  .reading article { min-width: 0; max-width: 740px; }
+  .reading .where { margin-top: 2em; }
+  .reading .posted { margin-top: 3em; padding-top: 1.6em; border-top: 1px solid var(--line); color: var(--muted); }
+  .reading .author { padding: 26px; font-size: .95rem; }
+  .reading .author h2 { font-size: 1.24rem; line-height: 1.3; letter-spacing: -.01em; margin-bottom: 8px; }
+  .reading .author .mono { color: var(--accent); font-size: .72rem; }
+  @media (min-width: 980px) { .reading aside { position: sticky; top: calc(var(--header-h) + 8px); align-self: start; } }
+}

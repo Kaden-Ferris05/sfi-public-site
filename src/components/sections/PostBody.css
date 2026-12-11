@@ -1,0 +1,41 @@
+/* PostBody.css — COMPONENT. The words of a blog post: everything an editor can put in one. */
+
+@layer component {
+  .post-body { overflow-wrap: anywhere; }   /* a long web address breaks rather than widening a phone's page */
+  .post-body > :first-child { margin-top: 0; }
+  .post-body > :last-child { margin-bottom: 0; }
+  .post-body > :where(p, ul, ol, blockquote) { margin: 0 0 1.25em; }   /* :where() so each can set its own, below */
+
+  .post-body :is(h2, h3, h4, h5, h6) { text-wrap: balance; }
+  .post-body h2 { margin: 2.1em 0 .7em; font-size: clamp(1.55rem, 1.25rem + 1.1vw, 2.1rem); }
+  .post-body h3 { margin: 1.9em 0 .6em; font-size: 1.32rem; }
+  .post-body :is(h4, h5, h6) { margin: 1.7em 0 .5em; color: var(--accent); font-size: 1.08rem; font-weight: 600; letter-spacing: -.01em; line-height: 1.3; }
+  .post-body :is(h2, h3, h4) + :is(h3, h4, h5) { margin-top: 0; }
+
+  .post-body :is(ul, ol) { padding-left: 1.35em; }
+  .post-body ol { padding-left: 1.75em; }
+  .post-body li { margin-top: .5em; padding-left: .2em; }
+  .post-body li > :is(ul, ol) { margin-top: 0; }
+  .post-body li::marker { color: var(--accent); }
+  .post-body ol > li::marker { font-family: var(--font-mono); font-size: .86em; }
+
+  .post-body blockquote { margin: 1.6em 0; padding: 2px 0 2px 1.2em; border-left: 2px solid var(--accent-line); color: var(--fg); }
+  .post-body hr { height: 1px; margin-block: 2.4em; border: 0; background: var(--line); }
+
+  .post-body figure { margin: 2em 0; }
+  .post-body picture { display: block; overflow: hidden; border: 1px solid var(--line); border-radius: 16px; background: var(--map-bg); box-shadow: var(--shadow); }
+  .post-body picture img { display: block; width: 100%; height: auto; }
+
+  /* A table: small headings over ruled rows, in a frame it can slide about in */
+  .post-body .sideways { margin-block: 2em; overflow-x: auto; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); }
+  .post-body table { width: 100%; border-collapse: collapse; font-size: .95rem; line-height: 1.5; }
+  .post-body :is(th, td) { min-width: 9.5em; padding: 14px 18px; text-align: left; vertical-align: top; }
+  .post-body th { color: var(--muted); font: 500 .72rem/1.4 var(--font-mono); letter-spacing: .12em; text-transform: uppercase; }
+  .post-body th strong { color: inherit; font-weight: inherit; }
+  .post-body td { border-top: 1px solid var(--line); }
+  .post-body :is(th, td) + :is(th, td) { border-left: 1px solid var(--line); }
+
+  /* A box with a question and a button */
+  .post-body .call-out { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 24px; margin-block: 2.2em; padding: 24px 26px; }
+  .post-body .call-out p { flex: 1 1 12em; margin: 0; color: var(--fg); font-size: 1.24rem; font-weight: 600; line-height: 1.3; letter-spacing: -.01em; }
+}

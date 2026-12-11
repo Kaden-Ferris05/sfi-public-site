@@ -126,6 +126,18 @@ _inputs:
       required: true
       values: [box, calc, cart, chip, clock, compass, doc, gift, inspect, medical, pallet, phone, return, screen, shelves, shield, store, swap, tag, truck]
 
+  # The blog
+  recent: { type: object, label: "More posts, under each post" }
+  date: { type: date, label: Date, options: { required: true } }
+  updated: { type: date, label: "Last changed" }
+  author: { type: text, label: Author, options: { required: true } }
+  categories: { type: multiselect, label: Categories }
+  draft: { type: switch, label: Draft }
+  map: { type: switch, label: "End with the map of SFI in Prescott" }
+  authors: { type: array, label: Authors }
+  role: { type: text, label: "What they do", options: { required: true } }
+  bio: { type: textarea, label: "About them", options: { required: true } }
+
 # What a new item in each list starts as.
 _structures:
   button:

@@ -1,0 +1,95 @@
+---
+// /blog/<name>/ — one blog post. Each is a file in src/content/blog/, which SFI's SEO team writes in CloudCannon; adding one
+// there adds its page, its card on /blogs/ and its line in the sitemap. How to write one: BUILDING-A-PAGE.md.
+import { getImage } from 'astro:assets';
+import { getEntry } from 'astro:content';
+import { addressOf, day, getPosts, isoDay, related, topics } from '../../data/blog';
+import { SITE } from '../../data/site';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import PostBody from '../../components/sections/PostBody.astro';
+import Faq from '../../components/sections/Faq.astro';
+import ClosingBand from '../../components/sections/ClosingBand.astro';
+import Section from '../../components/ui/Section.astro';
+import SectionHeading from '../../components/ui/SectionHeading.astro';
+import Card from '../../components/ui/Card.astro';
+import OfficeMap from '../../components/ui/OfficeMap.astro';
+import Photo from '../../components/ui/Photo.astro';
+import PostCard from '../../components/ui/PostCard.astro';
+
+import '../../styles/pages/blog.css';   // always the last import
+
+export const getStaticPaths = async () => (await getPosts()).map((post) => ({ params: { name: post.id }, props: { post } }));
+
+const { post } = Astro.props;
+const { data } = post, address = addressOf(post), subjects = topics(post);
+const { data: blogs } = (await getEntry('blogs', 'blogs'))!;
+const author = (await getEntry('authors', 'authors'))!.data.authors.find((a) => a.name === data.author);
+const more = related(post, await getPosts());
+
+// The picture social networks and Google show: a JPEG, which all of them can read.
+const shared = await getImage({ src: data.photo.src, format: 'jpg', width: Math.min(data.photo.src.width, 1200) });
+const image = new URL(shared.src, SITE).href, { width, height } = shared.attributes;
+const og = {
+  'og:type': 'article',
+  'og:image': image, 'og:image:secure_url': image, 'og:image:width': String(width), 'og:image:height': String(height), 'og:image:alt': data.photo.alt,
+  'twitter:image': image,
+};
+const google = [
+  {
+    '@context': 'https://schema.org', '@type': 'BlogPosting',
+    headline: data.heading, mainEntityOfPage: SITE + address,
+    datePublished: isoDay(data.date), dateModified: isoDay(data.updated ?? data.date),
+    author: { '@type': 'Person', name: data.author },
+    publisher: { '@type': 'Organization', name: 'Strader-Ferris International', logo: { '@type': 'ImageObject', url: `${SITE}/icons/sfi-icon.png` } },
+    image: { '@type': 'ImageObject', url: image, width, height },
+  },
+  ...(data.faq ? [{
+    '@context': 'https://schema.org', '@type': 'FAQPage',
+    mainEntity: data.faq.questions.map((q) => ({ '@type': 'Question', name: q.question, acceptedAnswer: { '@type': 'Answer', text: q.answer } })),
+  }] : []),
+];
+// sfi.ca's map of its Prescott office, which five of its posts end with
+const prescott = 'https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d22681.395237952966!2d-75.50422981883598!3d44.71605200827114!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4ccdac0283f787bf%3A0x8da47a8ada7415c4!2sStrader%20Ferris%20International!5e0!3m2!1sen!2sca!4v1613703353732!5m2!1sen!2sca';
+---
+<BaseLayout address={address} seo={data.seo} og={og}>
+{google.map((about) => <script is:inline type="application/ld+json" slot="head" set:html={JSON.stringify(about).replace(/</g, '\\u003c')} />)}
+<main id="main">
+
+<PageHero trail={[{ name: data.heading }]} words={{ heading: data.heading }} prop="">
+  <p slot="more" class="byline">By {data.author} <span aria-hidden="true">|</span> <time datetime={isoDay(data.date)}>{day(data.date)}</time></p>
+  <Photo class="main-photo" photo={data.photo} prop="photo" first sizes="(min-width: 1264px) 458px, (min-width: 980px) 38vw, 100vw" />
+</PageHero>
+
+<!-- The post. Its section is named by the page's title. -->
+<Section id="page" look="band" wrap="cols reading">
+  <article>
+    <PostBody post={post} />
+    {data.map && <div class="where"><OfficeMap embed={prescott} title="Map: Strader Ferris International" /></div>}
+    {subjects.length > 0 && <p class="posted mono">Posted in {subjects.join(', ')}</p>}
+  </article>
+  {author && (
+    <aside>
+      <Card class="author">
+        <h2>About {author.name}</h2>
+        <p class="mono">{author.role}</p>
+        <p>{author.bio}</p>
+      </Card>
+    </aside>
+  )}
+</Section>
+
+{data.faq && <Faq id="post-questions" words={data.faq} />}
+
+<Section id="recent" look={data.faq ? 'band' : 'dots'} wrap="recent">
+  <SectionHeading section="recent" prop="@file[/src/content/pages/blogs.md].recent" words={blogs.recent} />
+  <ul class="posts" data-reveal="stagger">
+    {more.map((one) => <PostCard post={one} as="h3" />)}
+  </ul>
+</Section>
+
+<ClosingBand id="talk" words={blogs.closing} prop="@file[/src/content/pages/blogs.md].closing" />
+
+</main>
+</BaseLayout>

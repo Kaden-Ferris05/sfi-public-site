@@ -47,6 +47,26 @@ const customsBroker = page('customs-broker', (photo) => ({
   faq,
 }));
 
+// The blog's list, /blogs/, and the words every post ends with.
+const blogs = page('blogs', () => ({ hero, recent: z.object({ heading: words }), closing }));
+
+// One blog post: a file in src/content/blog/. The file's name is its address: types-of-logistics.md is /blog/types-of-logistics/.
+const blog = defineCollection({
+  loader: glob({ pattern: '*.md', base: './src/content/blog' }),
+  schema: ({ image }) => z.object({
+    heading: words,
+    date: z.coerce.date(),
+    updated: z.coerce.date().optional(),
+    author: words,
+    categories: z.array(words).default([]),
+    photo: z.object({ src: image(), alt: z.string().trim().default('') }),   // sfi.ca's older ones have no description
+    seo,
+    draft: z.boolean().default(false),   // written, but not on the site yet
+    map: z.boolean().default(false),     // ends with the map of SFI's office in Prescott
+    faq: faq.optional(),
+  }),
+});
+
 // What every page shows: the menu, and the footer's offices and legal line. One file each, so one edit changes every page.
 const shared = (file: string) => glob({ pattern: file, base: './src/content/site' });
 
@@ -70,5 +90,11 @@ const footer = defineCollection({
   }),
 });
 
+// Who writes the blog.
+const authors = defineCollection({
+  loader: shared('authors.yml'),
+  schema: z.object({ authors: z.array(z.object({ name: words, role: words, bio: words })) }),
+});
+
 // A page's collection is named for its address, with a dash for each slash: /customs-broker/nri/ is customs-broker-nri.
-export const collections = { 'customs-broker': customsBroker, menu, footer };
+export const collections = { 'customs-broker': customsBroker, blogs, blog, authors, menu, footer };

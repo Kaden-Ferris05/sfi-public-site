@@ -1,0 +1,51 @@
+---
+// /blogs/ — every blog post, the newest first, 24 to a page: /blogs/, /blogs/page/2/ … The pages make themselves from the
+// posts in src/content/blog/. This page's own words are in src/content/pages/blogs.md.
+import { getEntry } from 'astro:content';
+import { getPosts, type Post } from '../../data/blog';
+import { SITE } from '../../data/site';
+
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PageHero from '../../components/sections/PageHero.astro';
+import ClosingBand from '../../components/sections/ClosingBand.astro';
+import Section from '../../components/ui/Section.astro';
+import PostCard from '../../components/ui/PostCard.astro';
+
+import '../../styles/pages/blog.css';   // always the last import
+
+export async function getStaticPaths() {
+  const posts = await getPosts(), EACH = 24, pages = Math.ceil(posts.length / EACH);
+  return Array.from({ length: pages }, (_, i) => ({
+    params: { page: i ? `page/${i + 1}` : undefined },
+    props: { posts: posts.slice(i * EACH, (i + 1) * EACH), number: i + 1, pages },
+  }));
+}
+
+interface Props { posts: Post[]; number: number; pages: number }
+const { posts, number, pages } = Astro.props;
+const { data: page } = (await getEntry('blogs', 'blogs'))!;
+const addressOf = (n: number) => (n === 1 ? '/blogs/' : `/blogs/page/${n}/`);
+---
+<BaseLayout address={addressOf(number)} seo={page.seo}>
+{number > 1 && <link rel="prev" href={SITE + addressOf(number - 1)} slot="head" />}
+{number < pages && <link rel="next" href={SITE + addressOf(number + 1)} slot="head" />}
+<main id="main">
+
+<PageHero trail={[{ name: page.hero.heading }]} words={page.hero} />
+
+<!-- The posts. The section is named by the page's title. -->
+<Section id="page" look="band" wrap="list">
+  <ul class="posts" data-reveal="stagger">
+    {posts.map((post, i) => <PostCard post={post} large={number === 1 && i === 0} first={i === 0} />)}
+  </ul>
+  {pages > 1 && (
+    <nav class="pages mono" aria-label={page.hero.heading}>
+      {Array.from({ length: pages }, (_, i) => i + 1).map((n) => (n === number ? <span aria-current="page">{n}</span> : <a href={addressOf(n)}>{n}</a>))}
+    </nav>
+  )}
+</Section>
+
+<ClosingBand id="talk" words={page.closing} />
+
+</main>
+</BaseLayout>

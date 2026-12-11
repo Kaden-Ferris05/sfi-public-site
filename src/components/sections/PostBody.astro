@@ -1,0 +1,49 @@
+---
+// PostBody.astro — the words of a blog post, as the SEO team wrote them in CloudCannon.
+//   post  the post
+// The build turns the post's Markdown into HTML; this then makes it safe and fast, so an editor never has to think about it:
+//   pictures  become small AVIF and WebP copies with their size written in, and load only as they come near the screen
+//   links     to sfi.ca, however they are written, go where every other link on the site goes
+//   tables    slide sideways in their own box, so a wide one never widens the page
+//   headings  start at h2: a page has one h1, and that is the post's title
+//   boxes     <p class="call-out"><strong>A question?</strong> <a href="/contact/">Contact Us</a></p> becomes a box and a button
+import { getImage } from 'astro:assets';
+import { html } from '../../data/content';
+import type { Post } from '../../data/blog';
+import '../ui/Card.css';
+import '../ui/Button.css';
+import './PostBody.css';
+
+interface Props { post: Post }
+const { post } = Astro.props;
+
+const pictures = import.meta.glob<{ default: ImageMetadata }>('/src/assets/images/**/*.{jpg,jpeg,png,webp,avif,gif}');
+const unescape = (s: string) => s.replace(/&(?:quot|#x22|#34);/g, '"').replace(/&(?:apos|#x27|#39);/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&(?:amp|#x26|#38);/g, '&');
+const escape = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+const attribute = (tag: string, name: string) => unescape(tag.match(new RegExp(`\\s${name}="([^"]*)"`))?.[1] ?? '');
+
+// <img> as Markdown leaves it → the fast one. Astro marks a picture kept in this repository with __ASTRO_IMAGE_.
+async function picture(tag: string): Promise<string> {
+  const mark = attribute(tag, '__ASTRO_IMAGE_'), img = mark ? JSON.parse(mark) : { src: attribute(tag, 'src'), alt: attribute(tag, 'alt') };
+  const file = new URL(img.src, `file:///${post.filePath}`).pathname, load = pictures[decodeURI(file)];
+  if (!load) throw new Error(`${post.filePath}: no picture is at "${img.src}". Upload it again, or take it out of the post.`);
+  const { default: src } = await load();
+  const widths = [...new Set([400, 640, 960, 1280, 1600].filter((w) => w < src.width).concat(Math.min(src.width, 1600)))];
+  const sizes = '(min-width: 1264px) 740px, (min-width: 980px) 60vw, 100vw';
+  const [avif, webp] = await Promise.all((['avif', 'webp'] as const).map((format) => getImage({ src, format, widths, sizes })));
+  const { width, height } = webp.attributes;
+  return `<picture><source type="image/avif" srcset="${avif.srcSet.attribute}" sizes="${sizes}"><img src="${webp.src}" srcset="${webp.srcSet.attribute}" sizes="${sizes}" width="${width}" height="${height}" alt="${escape(img.alt ?? '')}" loading="lazy" decoding="async"></picture>`;
+}
+
+let body = post.rendered?.html ?? '';
+const tags = [...new Set(body.match(/<img\b[^>]*>/g) ?? [])];
+const made = new Map(await Promise.all(tags.map(async (tag) => [tag, await picture(tag)] as const)));
+body = html(body)
+  .replace(/<img\b[^>]*>/g, (tag) => made.get(tag)!)
+  .replace(/<p>\s*(<picture>(?:(?!<\/picture>).)*<\/picture>)\s*<\/p>/gs, '<figure>$1</figure>')
+  .replace(/<(\/?)h1\b/g, '<$1h2')
+  .replace(/<table\b/g, '<div class="sideways" tabindex="0"><table').replace(/<\/table>/g, '</table></div>')
+  .replace(/<p class="call-out"><strong>(.*?)<\/strong>\s*<a href="([^"]*)">(.*?)<\/a><\/p>/gs,
+    '<div class="c3 call-out"><p>$1</p><a class="btn btn-action" href="$2">$3 <svg aria-hidden="true"><use href="#i-arrow"/></svg></a></div>');
+---
+<div class="post-body" set:html={body} />
