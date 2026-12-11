@@ -10,6 +10,10 @@ collections_config:
     icon: article
     description: Every page of the website. Open one to edit its words.
     _enabled_editors: [visual, data]
+    # A page is listed by its file's name, unless its content file says what else to call it: the homepage's, index.md, does.
+    preview: { text: [{ key: page_name }] }
+    _inputs:
+      page_name: { type: text, label: "What CloudCannon calls this page", hidden: true }
     # A page's address comes from its file name, so adding, renaming or deleting one is our job, not an editor's.
     disable_add: true
     disable_add_folder: true
@@ -138,7 +142,7 @@ _inputs:
   closing: { type: object, label: "Closing message" }
   faq: { type: object, label: "Questions" }
   # The homepage's
-  news: { type: object, label: "News: the card and the banner", comment: "A switch here takes effect once you save and the site has rebuilt, in a minute or two." }
+  news: { type: object, label: "News: the card and the banner", comment: "A switch here takes effect a few minutes after you save." }
   since: { type: object, label: "Over 1,000,000 shipments" }
   awards: { type: object, label: "Awards" }
   difference: { type: object, label: "Expect a difference" }

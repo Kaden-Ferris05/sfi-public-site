@@ -1,4 +1,6 @@
 ---
+page_name: "Homepage"
+
 seo:
   title: "Logistics Solutions | International Customs Clearance | SFI"
   description: "Strader-Ferris International (SFI) - Simplified logistics, customs, cross-border shipping, eCommerce, and data integrations in Canada & the U.S. since 1953."

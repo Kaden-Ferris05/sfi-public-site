@@ -173,7 +173,7 @@ try {
       }
       if (words.faq && !words.faq.questions?.length) delete words.faq;   // a post with no questions yet shows no heading for them
       (function walk(o, at) {
-        if (typeof o === 'string') { if (!used.has(at) && !/(^seo\.|(^|\.)(link|icon|src|alt)$|^(_schema|author|date|updated|categories\.\d+)$)/.test(at)) unclicked.push(at); }
+        if (typeof o === 'string') { if (!used.has(at) && !/(^seo\.|(^|\.)(link|icon|src|alt)$|^(_schema|page_name|author|date|updated|categories\.\d+)$)/.test(at)) unclicked.push(at); }
         else if (o && typeof o === 'object') for (const k in o) walk(o[k], at ? `${at}.${k}` : k);
       })(words, '');
 
