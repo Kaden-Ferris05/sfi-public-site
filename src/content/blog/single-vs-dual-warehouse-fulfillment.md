@@ -22,8 +22,12 @@ faq:
 map: false
 ---
 
-| *Key Takeaways*<br>**Single-warehouse fulfillment** is often a practical starting point for businesses testing cross-border demand, managing lower order volumes, or prioritizing centralized inventory control.<br>**Dual-warehouse fulfillment** can support faster delivery and lower domestic shipping costs when demand is consistent in both Canada and the U.S.<br>**The right model depends on total fulfillment cost**, including shipping, customs, returns, inventory carrying costs, technology, and operational complexity.<br>**Warehouse proximity can make dual fulfillment easier to manage.** When Canadian and U.S. facilities are close to the border, inventory can move between markets more efficiently.<br>**SFI supports both models.** At SFI, we help businesses evaluate single and dual-warehouse fulfillment options through connected warehousing, transportation, customs, and eCommerce fulfillment services. |
-| --- |
+> *Key Takeaways*\
+> **Single-warehouse fulfillment** is often a practical starting point for businesses testing cross-border demand, managing lower order volumes, or prioritizing centralized inventory control.\
+> **Dual-warehouse fulfillment** can support faster delivery and lower domestic shipping costs when demand is consistent in both Canada and the U.S.\
+> **The right model depends on total fulfillment cost**, including shipping, customs, returns, inventory carrying costs, technology, and operational complexity.\
+> **Warehouse proximity can make dual fulfillment easier to manage.** When Canadian and U.S. facilities are close to the border, inventory can move between markets more efficiently.\
+> **SFI supports both models.** At SFI, we help businesses evaluate single and dual-warehouse fulfillment options through connected warehousing, transportation, customs, and eCommerce fulfillment services.
 
 For businesses serving customers in both Canada and the U.S., fulfillment strategy often comes down to one practical question: where should inventory be stored?
 

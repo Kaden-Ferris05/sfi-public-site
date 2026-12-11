@@ -31,7 +31,7 @@ async function ask(address) {
 
 // ---------- A post's HTML into Markdown. This runs inside Chrome, so it has a real page to read ----------
 // Anything it doesn't recognise is reported rather than dropped.
-function toMarkdown(source) {
+function toMarkdown(source, hasQuestions) {
   const doc = new DOMParser().parseFromString(source, 'text/html');
   const images = [], problems = [];
   let map = false;
@@ -111,6 +111,9 @@ function toMarkdown(source) {
     return [row(rows[0]), `|${' --- |'.repeat(wide)}`, ...rows.slice(1).map(row)].join('\n');
   }
 
+  // A table of one cell is a box on sfi.ca, and a quote here.
+  const quote = (words) => words.split('\n').map((l) => `> ${l}`.trimEnd()).join('\n');
+
   // sfi.ca's boxes: "Ready to Simplify Your Logistics?" and a button.
   const callOut = (node) => {
     const words = tidy(node.querySelector('.blog-cta__text').textContent).trim(), a = node.querySelector('.blog-cta__link');
@@ -135,10 +138,11 @@ function toMarkdown(source) {
         if (words) out.push(`${'#'.repeat(Number(tag[1]))} ${words}`);
       }
       else if (tag === 'ul' || tag === 'ol') out.push(list(n, ''));
+      else if (tag === 'table' && n.querySelectorAll('td, th').length === 1) out.push(quote(line(n.querySelector('td, th')).replace(/(\\\n){2,}/g, '\n\n')));
       else if (tag === 'table') out.push(table(n));
-      else if (tag === 'blockquote') out.push(blocks(n).join('\n\n').split('\n').map((l) => `> ${l}`.trimEnd()).join('\n'));
+      else if (tag === 'blockquote') out.push(quote(blocks(n).join('\n\n')));
       else if (tag === 'img') out.push(picture(n));
-      else if (tag === 'hr') out.push('---');
+      else if (tag === 'hr') out.push(out.length ? '---' : '');   // not as the first thing: see PostBody.astro
       else if (tag === 'iframe' && n.src.includes('google.com/maps')) map = true;
       else if (['div', 'figure', 'section', 'strong', 'a', 'span'].includes(tag)) out.push(...blocks(n));
       else if (tag !== 'br') problems.push(`<${tag}>`);
@@ -151,8 +155,8 @@ function toMarkdown(source) {
     }, []);
   }
 
-  // The questions at the end of a post become a list of their own, which the page opens and closes. Only when they are
-  // the last thing in it: each a heading, then its answer.
+  // The questions at the end of a post become a list of their own, which the page opens and closes, and Google is told of. Only
+  // when they are on sfi.ca, and are the last thing in the post: each a heading, then its answer.
   let faq = null;
   const plainWords = (n) => tidy(n.textContent).trim();
   const flat = [];   // the post's own pieces, with the boxes round them taken away
@@ -164,7 +168,7 @@ function toMarkdown(source) {
   })(doc.body);
   const start = flat.findIndex((n) => n.localName === 'h2' && /^(frequently asked questions|faqs?)$/i.test(plainWords(n)));
   const after = flat.slice(start + 1).filter((n) => n.localName !== 'script' && (plainWords(n) || n.querySelector('img')));
-  if (start >= 0 && after[0]?.localName === 'h3' && after.every((n) => ['h3', 'p', 'ul', 'ol'].includes(n.localName))) {
+  if (hasQuestions && start >= 0 && after[0]?.localName === 'h3' && after.every((n) => ['h3', 'p', 'ul', 'ol'].includes(n.localName))) {
     const answerHtml = (n) => {   // the same few tags the site's other answers use
       const copy = n.cloneNode(true);
       for (const e of [copy, ...copy.querySelectorAll('*')]) {
@@ -229,7 +233,7 @@ for (const post of posts) {
     const d = new DOMParser().parseFromString(x, 'text/html');
     return { author: d.querySelector('[itemprop="author"] [itemprop="name"]')?.content.trim(), title: d.title.trim(), description: d.querySelector('meta[name="description"]')?.content.trim() ?? '' };
   }, page);
-  const body = await reader.evaluate(toMarkdown, post.content.rendered);
+  const body = await reader.evaluate(toMarkdown, post.content.rendered, /FAQPage|wp-block-accordion/.test(page));
   for (const p of body.problems) console.log(`  ${post.slug}: look at ${p}`);
 
   const main = post._embedded['wp:featuredmedia']?.[0];

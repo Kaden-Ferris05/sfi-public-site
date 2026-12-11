@@ -45,6 +45,9 @@ function mend(address: string): string {
   throw new Error(`${post.filePath}: one of the links in this post doesn't go anywhere: "${address}". Open the post in CloudCannon and change it. A page on this site starts with "/", like /contact/; a page on another site starts with "https://".`);
 }
 
+// Two lines across the page, the first at the very top: the Markdown engine would take what's between them for settings, and drop it.
+if (/^---\s*\n(.*\n)*?---\s*(\n|$)/.test(post.body ?? '')) throw new Error(`${post.filePath}: this post starts with a line across the page. Open the post in CloudCannon and delete the line.`);
+
 let body = (post.rendered?.html ?? '')
   .replace(/<[a-z][^>]*>/g, (tag) => tag.replace(/\s(?:style|class|align|bgcolor)="[^"]*"/g, ''))
   .replace(/(<a\b[^>]*\shref=")([^"]*)"/g, (_, start, address) => `${start}${mend(address.trim())}"`);

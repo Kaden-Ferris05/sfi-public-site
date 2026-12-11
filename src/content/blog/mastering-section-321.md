@@ -19,26 +19,8 @@ seo:
   description: Cut U.S. shipping costs with Section 321. Learn how SFI helps E-commerce brands streamline fulfillment, stay compliant, and scale fast.
 faq:
   heading: Frequently Asked Questions
-  questions:
-    - question: Can I ship multiple orders to the same U.S. customer in a single day?
-      answer: <p>No. Section 321 is limited to one shipment per day, per recipient. Sending multiple parcels to the same customer on the same day—even from different warehouses or carriers—will violate the rule and may trigger customs scrutiny or additional duties.</p>
-    - question: What happens if my shipment exceeds the $800 USD threshold?
-      answer: <p>That shipment no longer qualifies under Section 321 and must be processed through a formal customs entry, which may involve duties, brokerage fees, and longer clearance times.</p>
-    - question: Can I ship regulated products like supplements or cosmetics under Section 321?
-      answer: <p>No. Items regulated by agencies such as the FDA or USDA are not permitted under Section 321. These goods require different processing, often through Entry Type 86.</p>
-    - question: What if I don’t use Shopify? Can I still integrate?
-      answer: <p>Absolutely. SFI supports integration with a wide range of platforms, including WooCommerce, Magento, BigCommerce, and others. We also offer API and EDI support for custom integrations.</p>
-    - question: Do I have to file anything with U.S. Customs myself?
-      answer: <p>No. That’s one of the biggest advantages of working with SFI. We handle all customs documentation and submission through our in-house brokerage. You don’t need to fill out forms or manage CBP filings on your end.</p>
-    - question: Can I split my inventory between Canada and the U.S.?
-      answer: <p>Yes—and in fact, many growing businesses do just that. You might use Section 321 fulfillment from Canada for eligible shipments, while maintaining U.S. warehouse inventory for same-day delivery or wholesale distribution.</p>
-    - question: What kind of shipping speeds can I expect?
-      answer: <p>Most orders ship from SFI’s Canadian warehouse and clear U.S. customs within one business day. Final delivery to most U.S. destinations is completed within 2–4 business days, depending on the location and carrier.</p>
-    - question: Is there a minimum volume requirement to use SFI for Section 321?
-      answer: <p>There’s no hard minimum, but Section 321 fulfillment works best for businesses shipping to the U.S. regularly—especially daily or near-daily orders with values below $800. Our onboarding team can help assess fit based on your volume and growth goals.</p>
+  questions: []
 map: false
----
-
 ---
 
 📅 March 3, 2025 – Section 321 Status Update
@@ -262,3 +244,37 @@ Section 321 gives Canadian E-commerce brands a meaningful way to compete in the 
 At SFI, Section 321 isn’t just something we support. It’s part of our core offering. We help brands design their entire fulfillment strategy around it—with the infrastructure, technology, and team to make it seamless.
 
 If your U.S. customers expect fast delivery, competitive pricing, and a smooth experience—Section 321 might be the bridge that gets you there.
+
+## Frequently Asked Questions
+
+### Can I ship multiple orders to the same U.S. customer in a single day?
+
+No. Section 321 is limited to one shipment per day, per recipient. Sending multiple parcels to the same customer on the same day—even from different warehouses or carriers—will violate the rule and may trigger customs scrutiny or additional duties.
+
+### What happens if my shipment exceeds the $800 USD threshold?
+
+That shipment no longer qualifies under Section 321 and must be processed through a formal customs entry, which may involve duties, brokerage fees, and longer clearance times.
+
+### Can I ship regulated products like supplements or cosmetics under Section 321?
+
+No. Items regulated by agencies such as the FDA or USDA are not permitted under Section 321. These goods require different processing, often through Entry Type 86.
+
+### What if I don’t use Shopify? Can I still integrate?
+
+Absolutely. SFI supports integration with a wide range of platforms, including WooCommerce, Magento, BigCommerce, and others. We also offer API and EDI support for custom integrations.
+
+### Do I have to file anything with U.S. Customs myself?
+
+No. That’s one of the biggest advantages of working with SFI. We handle all customs documentation and submission through our in-house brokerage. You don’t need to fill out forms or manage CBP filings on your end.
+
+### Can I split my inventory between Canada and the U.S.?
+
+Yes—and in fact, many growing businesses do just that. You might use Section 321 fulfillment from Canada for eligible shipments, while maintaining U.S. warehouse inventory for same-day delivery or wholesale distribution.
+
+### What kind of shipping speeds can I expect?
+
+Most orders ship from SFI’s Canadian warehouse and clear U.S. customs within one business day. Final delivery to most U.S. destinations is completed within 2–4 business days, depending on the location and carrier.
+
+### Is there a minimum volume requirement to use SFI for Section 321?
+
+There’s no hard minimum, but Section 321 fulfillment works best for businesses shipping to the U.S. regularly—especially daily or near-daily orders with values below $800. Our onboarding team can help assess fit based on your volume and growth goals.

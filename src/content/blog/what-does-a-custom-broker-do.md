@@ -15,12 +15,8 @@ seo:
   title: What Does A Custom Broker Do? I SFI
   description: Do you require the services of a customs broker to help you navigate the complexities of international trade and customs regulations? Contact SFI today!
 faq:
-  heading: FAQs
-  questions:
-    - question: What Does a Customs Broker do?
-      answer: <p>A customs broker is a professional that helps businesses and individuals comply with customs laws and regulations. They are also responsible for preparing all the paperwork needed to process imports. This can include filing documents, calculating duties/tariffs, assisting with audits/inspections, providing advice on trade regulations, etc.</p>
-    - question: What is 3PL Warehousing?
-      answer: <p>A 3PL (third party logistics) company is a type of service provider that handles all your storage and shipping needs. They usually offer services such as pick/pack, inventory management, order fulfillment, kitting, etc. These companies can be contracted to provide warehousing services only or they can also handle the transportation process.&nbsp;</p>
+  heading: Frequently Asked Questions
+  questions: []
 map: false
 ---
 
@@ -103,3 +99,13 @@ In conclusion, customs brokers play an important role in international trade by 
 ## Contact SFI For The Best Custom Brokerage Services
 
 At SFI, we understand the complexities of international trade and can help with all aspects of customs clearance. Our team of experienced and professional custom brokers will ensure your goods are cleared quickly and efficiently while keeping you compliant with all applicable laws. Contact us today at \[phone\] to learn more about our customs brokerage services.
+
+## FAQs
+
+### What Does a Customs Broker do?
+
+A customs broker is a professional that helps businesses and individuals comply with customs laws and regulations. They are also responsible for preparing all the paperwork needed to process imports. This can include filing documents, calculating duties/tariffs, assisting with audits/inspections, providing advice on trade regulations, etc.
+
+### What is 3PL Warehousing?
+
+A 3PL (third party logistics) company is a type of service provider that handles all your storage and shipping needs. They usually offer services such as pick/pack, inventory management, order fulfillment, kitting, etc. These companies can be contracted to provide warehousing services only or they can also handle the transportation process.

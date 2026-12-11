@@ -132,8 +132,15 @@ By aligning warehousing and customs services under one provider, businesses gain
 
 ## Fulfillment Transition Checklist for Post-De Minimis Shipping
 
-| **🗓️ Before August 29: Your Section 321 Transition Checklist**<br><br>▢ **Review** all U.S.-bound SKUs and shipping volumes<br>▢ **Decide** which products to move to U.S. warehouse stock<br>▢ **Plan** consolidated transfers from Canadian facilities to reduce costs<br>▢ **Update** customs documentation processes for the new rules<br>▢ **Confirm** timelines to prioritize orders before rules change<br><br>[Talk to SFI about your plan](/contact/) |
-| --- |
+> **🗓️ Before August 29: Your Section 321 Transition Checklist**
+>
+> ▢ **Review** all U.S.-bound SKUs and shipping volumes\
+> ▢ **Decide** which products to move to U.S. warehouse stock\
+> ▢ **Plan** consolidated transfers from Canadian facilities to reduce costs\
+> ▢ **Update** customs documentation processes for the new rules\
+> ▢ **Confirm** timelines to prioritize orders before rules change
+>
+> [Talk to SFI about your plan](/contact/)
 
 ## How SFI Helps Businesses Stay Compliant & Competitive
 
