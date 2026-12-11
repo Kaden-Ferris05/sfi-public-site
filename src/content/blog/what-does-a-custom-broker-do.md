@@ -9,7 +9,7 @@ categories:
   - Blog
   - Customs
 photo:
-  src: ../../assets/images/blog/2023-02-customs-broker.webp
+  src: /src/assets/images/blog/2023-02-customs-broker.webp
   alt: customs form
 seo:
   title: What Does A Custom Broker Do? I SFI

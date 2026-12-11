@@ -10,7 +10,7 @@ categories:
   - Uncategorized
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2021-09-outsourcing-your-warehousing.webp
+  src: /src/assets/images/blog/2021-09-outsourcing-your-warehousing.webp
   alt: warehouse
 seo:
   title: Pros Of Outsourcing Warehousing & Fulfillment Logistics - SFI

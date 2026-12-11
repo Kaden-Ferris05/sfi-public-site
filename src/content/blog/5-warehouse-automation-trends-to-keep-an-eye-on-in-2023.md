@@ -9,7 +9,7 @@ categories:
   - Blog
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2023-07-warehouse-automation.webp
+  src: /src/assets/images/blog/2023-07-warehouse-automation.webp
   alt: warehouse automation
 seo:
   title: 5 Warehouse Automation Trends to Keep an Eye on in 2023 | SFI

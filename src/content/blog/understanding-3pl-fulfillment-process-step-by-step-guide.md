@@ -9,7 +9,7 @@ categories:
   - 3PL
   - E-commerce fulfillment
 photo:
-  src: ../../assets/images/blog/2025-09-understanding-the-3pl-fulfillment-process-step-by-step-guide-1.webp
+  src: /src/assets/images/blog/2025-09-understanding-the-3pl-fulfillment-process-step-by-step-guide-1.webp
   alt: 3PL logistics processes in ecommerce retail business. Man with tablet near conveyor belt. Warehouse racks with boxes. Truck for delivering goods to warehouse. Logistician controls fulfillment
 seo:
   title: "Understanding the 3PL Fulfillment Process: Step‑by‑Step Guide - Strader-Ferris International"
@@ -96,7 +96,7 @@ With a partner like SFI, returns are optimized, measured, and folded back into y
 
 ## Visualizing the 3PL Fulfillment Process
 
-![](../../assets/images/blog/2025-09-image.webp)
+![](/src/assets/images/blog/2025-09-image.webp)
 
 ## Benefits of a Well‑run 3PL Fulfillment Process
 

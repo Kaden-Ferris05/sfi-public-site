@@ -9,7 +9,7 @@ categories:
   - Blog
   - E-commerce fulfillment
 photo:
-  src: ../../assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-1.webp
+  src: /src/assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-1.webp
   alt: A collage of e-commerce images including a person making an order and trucks on their way to deliver product, all overlayed with digital imagery of maps and routes
 seo:
   title: The Journey of an E-commerce Order from Click to Doorstep | SFI
@@ -24,7 +24,7 @@ In today’s digital age, E-commerce has revolutionized the way we shop. The con
 
 ## Step 1: The Click
 
-![Woman using tablet to make an e-commerce purchase](../../assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep.webp)
+![Woman using tablet to make an e-commerce purchase](/src/assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep.webp)
 
 The journey begins with the online shopping experience, where various factors influence a customer’s decision to make a purchase.
 
@@ -36,7 +36,7 @@ The combination of these elements—intuitive navigation, detailed product infor
 
 ## Step 2: Order Processing
 
-![Woman using a tablet in a warehouse to process an e-commerce order for shipping](../../assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-3.webp)
+![Woman using a tablet in a warehouse to process an e-commerce order for shipping](/src/assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-3.webp)
 
 Once the customer clicks “buy,” the order processing phase begins. E-commerce platforms immediately handle order confirmation and payment processing. This involves validating the payment method, checking for fraud, and confirming the order details. An order confirmation email is typically sent to the customer, providing reassurance that their purchase is being processed. This step is crucial for maintaining customer trust and ensuring that the order moves smoothly to the next stage.
 
@@ -50,7 +50,7 @@ Effective inventory management is vital to ensure product availability and timel
 
 ## Step 3: Shipping Strategies
 
-![Man using a pallet jack to load an e-commerce product order onto a truck for delivery](../../assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-4-1.webp)
+![Man using a pallet jack to load an e-commerce product order onto a truck for delivery](/src/assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-4-1.webp)
 
 [Shipping strategies](/blog/7-packaging-tips-for-shipping-your-goods-efficiently/) vary based on the size, weight, and destination of the order, ensuring flexibility and cost-efficiency.
 
@@ -66,13 +66,13 @@ By selecting the appropriate shipping method based on the specific needs of each
 
 ## Step 4: Customs Clearance for Cross-Border Shipping
 
-![Trucks going through customs on their way to deliver e-commerce order](../../assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-5.webp)
+![Trucks going through customs on their way to deliver e-commerce order](/src/assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-5.webp)
 
 Cross-border E-commerce presents unique challenges, particularly in [customs clearance](/customs-broker/). Navigating the complexities of international shipping regulations, tariffs, and documentation requires expertise and precision. Ensuring smooth customs processes is critical to avoid delays and additional costs. Partnering with experienced logistics providers, like our team at SFI, can help manage these challenges and ensure that international orders reach customers without unnecessary hurdles.
 
 ## Step 5: Last-Mile Delivery
 
-![Man outside of his delivery truck holding a tablet with package under his arm getting ready to deliver it to the customer's home](../../assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-6.webp)
+![Man outside of his delivery truck holding a tablet with package under his arm getting ready to deliver it to the customer's home](/src/assets/images/blog/2024-07-behind-the-scenes-the-journey-of-an-e-commerce-order-from-click-to-doorstep-6.webp)
 
 The final phase of the E-commerce order journey, last-mile delivery, is often the most challenging. This critical stage involves transporting the package from a local distribution center to the customer’s doorstep. Factors such as traffic congestion, delivery density, and address accuracy can significantly impact delivery times and overall efficiency. These challenges necessitate innovative solutions to ensure that packages reach customers promptly and in perfect condition.
 

@@ -10,7 +10,7 @@ categories:
   - Fulfilment
   - Uncategorized
 photo:
-  src: ../../assets/images/blog/2021-12-fulfilment-challenges.webp
+  src: /src/assets/images/blog/2021-12-fulfilment-challenges.webp
   alt: online store
 seo:
   title: Common In-House Fulfilment Challenges for eCommerce - SFI

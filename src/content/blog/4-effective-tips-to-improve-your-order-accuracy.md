@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-07-improve-your-order-accuracy.webp
+  src: /src/assets/images/blog/2023-07-improve-your-order-accuracy.webp
   alt: box with shipping label
 seo:
   title: 4 Effective Tips To Improve Your Order Accuracy | SFI

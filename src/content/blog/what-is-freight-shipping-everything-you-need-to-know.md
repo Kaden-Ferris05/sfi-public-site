@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-02-freight-shipping.webp
+  src: /src/assets/images/blog/2023-02-freight-shipping.webp
   alt: freight shipping
 seo:
   title: What Is Freight Shipping? Everything You Need To Know! I SFI

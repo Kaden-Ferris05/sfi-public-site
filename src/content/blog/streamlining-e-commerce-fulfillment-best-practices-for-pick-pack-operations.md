@@ -14,7 +14,7 @@ categories:
   - Shipping
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2025-02-streamlining-e-commerce-fulfillment-best-practices-for-pick-pack-operations-1.webp
+  src: /src/assets/images/blog/2025-02-streamlining-e-commerce-fulfillment-best-practices-for-pick-pack-operations-1.webp
   alt: High-tech warehouse with organized shelves, workers using barcode scanners, and an automated packing station, highlighting efficient E-commerce fulfillment
 seo:
   title: "Streamlining E-commerce Fulfillment: Best Practices for Pick & Pack Operations | SFI"

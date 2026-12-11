@@ -11,7 +11,7 @@ categories:
   - E-commerce fulfillment
   - Shipping
 photo:
-  src: ../../assets/images/blog/2025-07-understanding-de-minimis-value-1.webp
+  src: /src/assets/images/blog/2025-07-understanding-de-minimis-value-1.webp
   alt: Small ecommerce shipping boxes with shopping cart icons stacked on a laptop, symbolizing online retail and cross-border parcel delivery
 seo:
   title: "Understanding De Minimis Value: A Practical Guide for Global E-commerce Success | SFI"
@@ -82,7 +82,7 @@ Even if a shipment’s value is below the de minimis threshold, these items are 
 
 - Special categories like cannabis products, publications, and select luxury goods fall outside de minimis coverage, even if they meet the standard value test.
 
-![Customs agents inspecting ecommerce packages at an international border facility, reviewing shipping documents and scanning parcels for compliance](../../assets/images/blog/2025-06-understanding-de-minimis-value-customs-officers-inspecting-ecommerce-packages.webp)
+![Customs agents inspecting ecommerce packages at an international border facility, reviewing shipping documents and scanning parcels for compliance](/src/assets/images/blog/2025-06-understanding-de-minimis-value-customs-officers-inspecting-ecommerce-packages.webp)
 
 ## Why De Minimis Value Matters for E-commerce Businesses
 

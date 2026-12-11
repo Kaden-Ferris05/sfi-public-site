@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-04-shipping-delays.webp
+  src: /src/assets/images/blog/2023-04-shipping-delays.webp
   alt: cargo ship
 seo:
   title: What Causes Shipping Delays? Common Shipping Problems In 2023 | SFI

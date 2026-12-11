@@ -10,7 +10,7 @@ categories:
   - Customs
   - Shipping
 photo:
-  src: ../../assets/images/blog/2026-11-new-foreign-importer-of-record-requirements-for-2027-1.webp
+  src: /src/assets/images/blog/2026-11-new-foreign-importer-of-record-requirements-for-2027-1.webp
   alt: ""
 seo:
   title: New Foreign Importer of Record Requirements for 2027 | SFI

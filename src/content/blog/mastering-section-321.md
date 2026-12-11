@@ -12,7 +12,7 @@ categories:
   - Logistics
   - Shipping
 photo:
-  src: ../../assets/images/blog/2025-03-mastering-section-321-fulfillment-a-strategic-advantage-for-cross-border-e-commerce-1-cropped.webp
+  src: /src/assets/images/blog/2025-03-mastering-section-321-fulfillment-a-strategic-advantage-for-cross-border-e-commerce-1-cropped.webp
   alt: Man using electronic inventory management for third party logistics in a warehouse near the Canada-US border
 seo:
   title: "Mastering Section 321 Fulfillment: A Strategic Advantage for Cross-Border E-commerce | SFI"
@@ -113,7 +113,7 @@ For most orders, the process from “buy” to “border” takes just one busin
 
 This speed is made possible by SFI’s control over every step of the journey. There are no third-party handoffs, no miscommunications between warehouses and brokers, and no need for clients to fill out customs paperwork manually.
 
-![Women warehouse staff using digital tablets with a Smart warehouse management system, supply chain and logistic network technology](../../assets/images/blog/2025-04-mastering-section-321-fulfillment-a-strategic-advantage-for-cross-border-e-commerce-2.webp)
+![Women warehouse staff using digital tablets with a Smart warehouse management system, supply chain and logistic network technology](/src/assets/images/blog/2025-04-mastering-section-321-fulfillment-a-strategic-advantage-for-cross-border-e-commerce-2.webp)
 
 ### During Peak Seasons or Sales Surges
 
@@ -181,7 +181,7 @@ Manual entry of product data, HS codes, or consignee details can result in incon
 
 SFI’s integrated fulfillment model proactively addresses these issues before shipments leave the warehouse. Whether it’s automated flagging, in-house customs oversight, or system-driven compliance scheduling, clients can rely on a smooth, worry-free cross-border operation.
 
-![Distribution center and communication network concept](../../assets/images/blog/2025-04-mastering-section-321-fulfillment-a-strategic-advantage-for-cross-border-e-commerce-3.webp)
+![Distribution center and communication network concept](/src/assets/images/blog/2025-04-mastering-section-321-fulfillment-a-strategic-advantage-for-cross-border-e-commerce-3.webp)
 
 ## Is Section 321 Right for Your Business?
 

@@ -9,7 +9,7 @@ categories:
   - Fulfilment
   - Uncategorized
 photo:
-  src: ../../assets/images/blog/2021-12-distribution-center.webp
+  src: /src/assets/images/blog/2021-12-distribution-center.webp
   alt: distribution centre
 seo:
   title: "Fulfillment Center vs Distribution Center: The Differences - SFI"

@@ -9,7 +9,7 @@ categories:
   - Blog
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2023-04-warehouse-management.webp
+  src: /src/assets/images/blog/2023-04-warehouse-management.webp
   alt: man in warehouse
 seo:
   title: What Is A Warehouse Management System (WMS)? How Does It Work? | SFI

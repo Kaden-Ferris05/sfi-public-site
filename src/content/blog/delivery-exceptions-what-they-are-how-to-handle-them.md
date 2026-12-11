@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-04-delivery-exceptions.webp
+  src: /src/assets/images/blog/2023-04-delivery-exceptions.webp
   alt: delivery
 seo:
   title: "Delivery Exceptions: What They Are & How To Handle Them | SFI"

@@ -9,7 +9,7 @@ categories:
   - Blog
   - E-commerce fulfillment
 photo:
-  src: ../../assets/images/blog/2023-04-demand-forecasting.webp
+  src: /src/assets/images/blog/2023-04-demand-forecasting.webp
   alt: charts on computer
 seo:
   title: Importance Of Demand Forecasting for Your E-commerce Business | SFI

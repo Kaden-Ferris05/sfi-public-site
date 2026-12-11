@@ -9,7 +9,7 @@ categories:
   - 3PL
   - Blog
 photo:
-  src: ../../assets/images/blog/2023-10-shutterstock-2042952230-1.webp
+  src: /src/assets/images/blog/2023-10-shutterstock-2042952230-1.webp
   alt: A delivery van parked outside a 3PL provider warehouse.
 seo:
   title: What do Third-Party Logistics (3PL) Companies Do? | SFI
@@ -73,7 +73,7 @@ The strategic importance of 3PL warehouses lies in their location. Many 3PL prov
 
 Partnering with a 3PL provider that offers advanced warehousing capabilities can significantly improve overall supply chain efficiency. Whether it’s reducing shipping times or handling complex inventory management tasks, 3PLs ensure that goods are stored, managed, and delivered with precision and care.
 
-![](../../assets/images/blog/2024-05-image5-2.webp)
+![](/src/assets/images/blog/2024-05-image5-2.webp)
 
 ## Core Functions of 3PL Companies
 
@@ -113,7 +113,7 @@ Before the exemption ended, we offered [Section 321 fulfillment](/section-321-fu
 
 Some 3PLs offer kitting, bundling, and assembly services as part of their value-added offerings. These services involve assembling multiple products into a single package (kitting) or bundling items for promotions, making it easier for businesses to manage product offerings and meet specific customer needs. Such services enhance supply chain efficiency and improve overall customer satisfaction.
 
-![](../../assets/images/blog/2024-05-image4.webp)
+![](/src/assets/images/blog/2024-05-image4.webp)
 
 ## Benefits of Using 3PL Services
 
@@ -157,7 +157,7 @@ Review the pricing models of 3PL services, including any upfront fees, ongoing c
 
 A scalable 3PL can adapt to your evolving needs as your business expands. Discuss your growth expectations with potential partners and ensure they have the flexibility to accommodate. This foresight ensures a long-term, fruitful partnership.
 
-![](../../assets/images/blog/2024-05-image3.webp)
+![](/src/assets/images/blog/2024-05-image3.webp)
 
 ## 3PL vs. 4PL Explanation
 
@@ -189,7 +189,7 @@ After the order is packed, it can be shipped. Most 3PLs will buy and print shipp
 
 Once the order has shipped, the 3PL will automatically send tracking information to you and the customer. This will be updated at each step of the shipping process, including any foreseen delivery difficulties and when the item arrives at the correct doorstep.
 
-![](../../assets/images/blog/2023-10-image6.webp)
+![](/src/assets/images/blog/2023-10-image6.webp)
 
 ## SFI Service Highlights
 
@@ -259,7 +259,7 @@ Each and every 3PL uses technology in various ways to enhance their offerings an
 
 By harnessing the power of technology and integration capabilities, Strader Ferris International delivers modern and efficient 3PL services that enable businesses to thrive in today’s dynamic marketplace.
 
-![](../../assets/images/blog/2023-10-image1.webp)
+![](/src/assets/images/blog/2023-10-image1.webp)
 
 ## Trust Strader-Ferris International with Your 3PL Needs
 

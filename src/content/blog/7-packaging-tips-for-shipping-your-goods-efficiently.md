@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-07-7-packaging-tips.webp
+  src: /src/assets/images/blog/2023-07-7-packaging-tips.webp
   alt: man holding package
 seo:
   title: 7 Packaging Tips for Shipping Your Goods Efficiently | SFI

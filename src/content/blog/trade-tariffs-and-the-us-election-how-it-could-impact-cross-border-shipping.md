@@ -10,7 +10,7 @@ categories:
   - Customs
   - Shipping
 photo:
-  src: ../../assets/images/blog/2024-11-trade-tariffs-and-the-u-s-election-how-it-could-impact-cross-border-shipping-1.webp
+  src: /src/assets/images/blog/2024-11-trade-tariffs-and-the-u-s-election-how-it-could-impact-cross-border-shipping-1.webp
   alt: A shipping site at dusk that features only one USA flag and only one Canada flag, symbolizing the close trade relationship of the two countries. The design incorporates clear sightlines, visibility into the shipping dock area with the focal point being the flags flying. Shipping containers are stacked around the area with forklifts and equipment moving goods around the dock. In the background, the ocean can be seen and ships are in the distance.
 seo:
   title: "Trade, Tariffs, and the U.S. Election: How It Could Impact Cross-Border Shipping | SFI"

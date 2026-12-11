@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-04-small-parcel-shipping.webp
+  src: /src/assets/images/blog/2023-04-small-parcel-shipping.webp
   alt: boxes on desk
 seo:
   title: The Complete Guide To Small Parcel Shipping | SFI

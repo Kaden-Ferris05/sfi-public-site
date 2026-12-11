@@ -8,7 +8,7 @@ author: Jesse Mitchell
 categories:
   - Uncategorized
 photo:
-  src: ../../assets/images/blog/2025-08-9-industries-most-affected-by-the-u-s-canada-trade-dispute-in-2025-1.webp
+  src: /src/assets/images/blog/2025-08-9-industries-most-affected-by-the-u-s-canada-trade-dispute-in-2025-1.webp
   alt: Canada and USA flags map painted on the concrete wall with word TARIFFS. Duty, trade, customs and tariffs war
 seo:
   title: 9 Industries Most Affected by the U.S.-Canada Trade Dispute in 2025 - Strader-Ferris International
@@ -21,7 +21,7 @@ map: false
 
 As of 2025, the once-stable trading relationship between Canada and the United States is being tested by a new wave of tariffs, countermeasures, and political recalibration. Triggered initially by U.S. tariffs on Canadian goods like aluminum, dairy, and softwood lumber, Canada’s April 2025 response, new duties on U.S. auto imports, marked a significant escalation in the economic standoff.
 
-![](../../assets/images/blog/2025-08-sfi-1-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-1-1.webp)
 
 The economic stakes are high, and, according to [RBC Thought Leadership](https://thoughtleadership.rbc.com/125b-exposed-whats-at-risk-for-canada-as-trump-eyes-5-strategic-sectors/), as much as $125 billion in Canadian economic activity is tied to sectors exposed to trade disruptions. These ripple effects are being felt not only in boardrooms and policy meetings, but also in auto assembly plants, farmland, fulfilment centres, and hospitals. Dennis Darby, CEO of Canadian Manufacturers & Exporters, [aptly described the moment](https://cme-mec.ca/blog/statement-from-dennis-darby-president-ceo-canadian-manufacturers-exporters-regarding-u-s-reciprocal-tariffs/) as *“a critical inflection point for Canadian industry”*. Let’s explore how this inflection is playing out across nine of Canada’s most exposed sectors.
 
@@ -31,7 +31,7 @@ The economic stakes are high, and, according to [RBC Thought Leadership](https:/
 - **Tariff impact**: U.S. tariffs on Canadian vehicles, steel, and aluminum have dramatically raised production costs.
 - **Affected inputs**: Raw steel, aluminum, cross-border auto parts.
 
-![](../../assets/images/blog/2025-08-sfi-2-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-2-1.webp)
 
 The Canada–U.S. auto manufacturing ecosystem is one of the most integrated in the world. Vehicles assembled in Ontario routinely cross the border several times before final delivery. This model, born of the [1965 Auto Pact](https://www.thecanadianencyclopedia.ca/en/article/canada-us-automotive-products-agreement) and reshaped by both [NAFTA](https://www.cbp.gov/trade/north-american-free-trade-agreement) and [CUSMA](https://www.international.gc.ca/trade-commerce/trade-agreements-accords-commerciaux/agr-acc/cusma-aceum/index.aspx?lang=eng), is now under pressure from dual-sided tariffs and policy unpredictability.
 
@@ -49,7 +49,7 @@ Across the board, the automotive industry is being pushed to reconfigure logisti
 - **Tariff impact**: Disruptions in copper, machinery, and steel imports from the U.S.
 - **Affected inputs**: Copper, aluminum, machinery, electronics.
 
-![](../../assets/images/blog/2025-08-sfi-3-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-3-1.webp)
 
 From fabrication shops to major OEMs, Canadian manufacturers are navigating a cascade of cost escalations and logistical bottlenecks. The sector’s just-in-time model is now under pressure from border delays and vendor renegotiations.
 
@@ -65,7 +65,7 @@ Industry response strategies include bulk ordering, exploring non-U.S. suppliers
 - **Tariff impact**: Higher costs on packaged goods, electronics, and apparel.
 - **Affected inputs**: U.S.-made household goods, private-label products.
 
-![](../../assets/images/blog/2025-08-sfi-4-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-4-1.webp)
 
 Retailers are caught in the downstream impact of costlier imports and shipping delays. According to [Retail Insider](https://retail-insider.com/retail-insider/2025/05/tariff-troubles-inflation-coming-to-a-store-near-you-op-ed/), even large retailers like Walmart and Costco are dealing with pricing volatility and longer lead times.
 
@@ -81,7 +81,7 @@ Meanwhile, [*Global News* highlights](https://globalnews.ca/news/11181443/canada
 - **Tariff impact**: Tariffs and customs slowdowns on semiconductors and PCBs.
 - **Affected inputs**: Sensors, boards, chipsets.
 
-![](../../assets/images/blog/2025-08-sfi-5-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-5-1.webp)
 
 Canadian tech companies are navigating a quieter, but equally disruptive, trade war. The 2025 U.S. tariff package included select electronics categories, leading to uncertainty around pricing, sourcing, and development timelines.
 
@@ -95,7 +95,7 @@ Startups in clean tech, IoT, and medical devices are especially exposed, with ri
 - **Tariff impact**: Indirect, but lumber and pipe steel are heavily affected.
 - **Affected inputs**: Lumber, minerals, construction metals.
 
-![](../../assets/images/blog/2025-08-sfi-6-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-6-1.webp)
 
 Oil and gas exports to the U.S. continue to flow, but the softwood lumber dispute has intensified, raising concerns across the entire energy and construction ecosystem.
 
@@ -109,7 +109,7 @@ Industry resilience is strong, with many firms pursuing value-added processing a
 - **Tariff impact**: Threat of restrictions on diagnostic tools and generics.
 - **Affected inputs**: PPE, diagnostics, and generic APIs.
 
-![](../../assets/images/blog/2025-08-sfi-7-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-7-1.webp)
 
 Healthcare may not make headlines in a tariff dispute, but even minor disruptions here have massive consequences. The U.S. has hinted at using pharmaceutical exports as leverage, potentially targeting low-cost generics and critical components.
 
@@ -123,7 +123,7 @@ The focus is now on strategic sourcing, bonded warehousing, and enhanced collabo
 - **Tariff impact**: Scrutiny of Section 321 fulfilment, higher parcel rates.
 - **Affected inputs**: Warehousing, cross-border shipping infrastructure.
 
-![](../../assets/images/blog/2025-08-sfi-8-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-8-1.webp)
 
 For online retailers, 2025 has been a year of recalibration. Increased scrutiny of Section 321, which allows duty-free shipments under USD $800, has led to compliance headaches and margin squeezes. [As reported by CBC](https://www.cbc.ca/news/canada/tariffs-online-shopping-canadians-1.7507786), Canadian consumers are seeing delays and higher fees on U.S. parcels.
 
@@ -135,7 +135,7 @@ Chinese imports entering the U.S. under Section 321 De Minimis no longer qualify
 - **Tariff impact**: Cost hikes on steel, aluminum, and softwood.
 - **Affected inputs**: HVAC, windows, framing lumber.
 
-![](../../assets/images/blog/2025-08-sfi-9-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-9-1.webp)
 
 Tariffs on construction materials are pushing projects over budget and delaying builds by weeks or months. For infrastructure funded by government grants, these overruns create political tension and execution risk.
 
@@ -149,7 +149,7 @@ Developers are turning to local substitutions and phased procurement to manage c
 - **Tariff impact**: New tariffs on Canadian wines, seafood, and specialty snacks.
 - **Affected inputs**: Packaging, ingredients, and bottling equipment.
 
-![](../../assets/images/blog/2025-08-sfi-10-1.webp)
+![](/src/assets/images/blog/2025-08-sfi-10-1.webp)
 
 Canada’s wineries and craft distilleries are among the most directly impacted by the latest U.S. tariff packages. Shipments to the U.S. are being cancelled or rerouted, with [Global News reporting growing concern among B.C. producers](https://globalnews.ca/news/11005983/okanagan-wineries-call-for-elimination-of-interprovincial-trade-barriers-in-wake-of-looming-us-tariffs/).
 
@@ -174,4 +174,4 @@ Looking forward, the CUSMA review period is shaping up to be a pivotal moment. B
 
 In the meantime, businesses should focus on flexibility and execution, not just to survive the current wave of uncertainty, but to build sustainable, cross-border trade strategies for whatever comes next.
 
-![](../../assets/images/blog/2025-08-table-1.webp)
+![](/src/assets/images/blog/2025-08-table-1.webp)

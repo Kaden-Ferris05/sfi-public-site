@@ -8,7 +8,7 @@ author: Jesse Mitchell
 categories:
   - Customs
 photo:
-  src: ../../assets/images/blog/2026-04-8-common-customs-clearance-delays-and-how-to-avoid-them-1.webp
+  src: /src/assets/images/blog/2026-04-8-common-customs-clearance-delays-and-how-to-avoid-them-1.webp
   alt: Customs agent assessing packages and deciding on clearance through the Canada US border
 seo:
   title: How to Avoid Common Customs Clearance Delays | SFI

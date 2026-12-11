@@ -10,7 +10,7 @@ categories:
   - Logistics
   - Shipping
 photo:
-  src: ../../assets/images/blog/2024-03-shutterstock-1848610945.webp
+  src: /src/assets/images/blog/2024-03-shutterstock-1848610945.webp
   alt: Woman holding a tablet in a shipping warehouse
 seo:
   title: "From Packages to Pallets: Unraveling Logistics | SFI"
@@ -47,7 +47,7 @@ One of the primary advantages of using full truckload shipments is efficiency. B
 
 However, managing full truckload shipments requires careful logistical planning and consideration. Factors such as route optimization, scheduling, truck capacity, regulatory requirements, and the type of goods being transported can impact their efficiency.
 
-![](../../assets/images/blog/2024-04-from-packages-to-pallets-unraveling-logistics-1.webp)
+![](/src/assets/images/blog/2024-04-from-packages-to-pallets-unraveling-logistics-1.webp)
 
 ## Tailoring Your Logistics Solutions
 
@@ -67,7 +67,7 @@ Modern warehouses are transforming to become more adaptable, incorporating flexi
 
 Businesses can significantly enhance their flexibility by collaborating with a logistics provider that offers [warehousing solutions](/warehousing/). Such partnerships enable companies to respond more effectively to market demands, scale operations up or down as needed, and improve overall customer satisfaction through faster and more reliable delivery services.
 
-![](../../assets/images/blog/2024-04-from-packages-to-pallets-unraveling-logistics-2.webp)
+![](/src/assets/images/blog/2024-04-from-packages-to-pallets-unraveling-logistics-2.webp)
 
 ## Technology Integrations to Streamline Logistics
 

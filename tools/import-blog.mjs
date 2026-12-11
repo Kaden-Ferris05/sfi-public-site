@@ -240,7 +240,7 @@ for (const post of posts) {
   let { markdown } = body;
   for (const [i, image] of body.images.entries()) {
     const name = await keepPicture(image.src, post, i + 1);
-    markdown = markdown.replace(`(PICTURE-${i})`, `(../../assets/images/blog/${name})`);
+    markdown = markdown.replace(`(PICTURE-${i})`, `(/src/assets/images/blog/${name})`);
   }
   // Every box of CloudCannon's template, in its order (.cloudcannon/schemas/post.md), so opening a post there changes nothing.
   const front = {
@@ -251,7 +251,7 @@ for (const post of posts) {
     updated: post.modified.slice(0, 10) === post.date.slice(0, 10) ? null : post.modified.slice(0, 10),
     author,
     categories: await Promise.all(post._embedded['wp:term'].flat().filter((t) => t.taxonomy === 'category').map((t) => decode(t.name))),
-    photo: { src: `../../assets/images/blog/${await keepPicture(main.source_url, post)}`, alt: main.alt_text ?? '' },
+    photo: { src: `/src/assets/images/blog/${await keepPicture(main.source_url, post)}`, alt: main.alt_text ?? '' },
     seo,
     faq: body.faq ?? { heading: 'Frequently Asked Questions', questions: [] },
     map: body.map,

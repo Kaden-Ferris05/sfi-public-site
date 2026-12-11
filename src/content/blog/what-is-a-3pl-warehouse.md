@@ -9,7 +9,7 @@ categories:
   - 3PL
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2026-08-shutterstock-2509434127.webp
+  src: /src/assets/images/blog/2026-08-shutterstock-2509434127.webp
   alt: Warehouse worker pulling a pallet close up on their hand in warehouse setting
 seo:
   title: What Is a 3PL Warehouse? | Strader-Ferris International

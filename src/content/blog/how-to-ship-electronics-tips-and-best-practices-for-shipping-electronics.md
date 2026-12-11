@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-07-ship-electronics.webp
+  src: /src/assets/images/blog/2023-07-ship-electronics.webp
   alt: box with fragile sticker
 seo:
   title: "How to Ship Electronics: Tips and Best Practices | SFI"

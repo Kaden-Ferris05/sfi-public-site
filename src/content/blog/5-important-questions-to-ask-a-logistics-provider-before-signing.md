@@ -9,7 +9,7 @@ categories:
   - Blog
   - Logistics
 photo:
-  src: ../../assets/images/blog/2023-07-logistics-provider.webp
+  src: /src/assets/images/blog/2023-07-logistics-provider.webp
   alt: truck at warehouse
 seo:
   title: 5 Important Questions To Ask A Logistics Provider | SFI

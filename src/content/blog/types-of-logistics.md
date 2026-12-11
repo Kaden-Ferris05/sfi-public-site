@@ -9,7 +9,7 @@ categories:
   - Logistics
   - Uncategorized
 photo:
-  src: ../../assets/images/blog/2022-01-types-of-logistics.webp
+  src: /src/assets/images/blog/2022-01-types-of-logistics.webp
   alt: shipping
 seo:
   title: Types of Logistics - Strader-Ferris International

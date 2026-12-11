@@ -11,7 +11,7 @@ categories:
   - E-commerce fulfillment
   - Logistics
 photo:
-  src: ../../assets/images/blog/2025-06-keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada-3.webp
+  src: /src/assets/images/blog/2025-06-keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada-3.webp
   alt: Businessperson using digital tablet with logistics icons overlaid, representing automation and supply chain technology integration
 seo:
   title: Strategies for Scaling Operations in the U.S. and Canada | SFI
@@ -48,7 +48,7 @@ As operations scale across the U.S. and Canada, such automation becomes essentia
 
 ### Flexible Warehousing Solutions
 
-![Warehouse worker in safety gear using a digital tablet among high shelves of inventory, illustrating modern fulfillment operations](../../assets/images/blog/2025-06-keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada-2.webp)
+![Warehouse worker in safety gear using a digital tablet among high shelves of inventory, illustrating modern fulfillment operations](/src/assets/images/blog/2025-06-keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada-2.webp)
 
 Scalability often hinges on warehouse adaptability. [Multi-location warehousing](/blog/the-impact-of-location-why-proximity-to-borders-matters-in-warehousing/)—especially when it spans both U.S. and Canadian borders—helps businesses store inventory closer to key markets, reducing delivery time and cost.
 
@@ -74,7 +74,7 @@ For cross-border operators, route optimization and the placement of regional off
 
 ### Agility and Adaptability
 
-![Two freight trucks driving on a divided highway surrounded by trees, symbolizing cross-border transportation and logistics movement](../../assets/images/blog/2025-06-keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada-1.webp)
+![Two freight trucks driving on a divided highway surrounded by trees, symbolizing cross-border transportation and logistics movement](/src/assets/images/blog/2025-06-keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada-1.webp)
 
 The ability to pivot during disruption (e.g., labour shortages, weather events, global pandemics) often determines whether businesses thrive or stall. Insights from [HBR](https://hbr.org/2020/09/global-supply-chains-in-a-post-pandemic-world) and [SCMR](https://www.scmr.com/article/the_importance_of_supply_chain_resiliency_in_a_post_pandemic_world) emphasize the role of decentralized fulfillment and flexible networks in weathering supply chain shocks.
 

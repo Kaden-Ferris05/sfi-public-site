@@ -10,7 +10,7 @@ categories:
   - E-commerce fulfillment
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2023-04-warehouses-ecomm.webp
+  src: /src/assets/images/blog/2023-04-warehouses-ecomm.webp
   alt: warehouse
 seo:
   title: 8 Types Of Warehouses For Your E-Commerce Business | SFI

@@ -10,7 +10,7 @@ categories:
   - Blog
   - Fulfilment
 photo:
-  src: ../../assets/images/blog/2023-04-outsourcing-fulfilment.webp
+  src: /src/assets/images/blog/2023-04-outsourcing-fulfilment.webp
   alt: scanning package
 seo:
   title: 4 Benefits Of Outsourcing Fulfillment To A Third-Party Logistics Company

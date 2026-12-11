@@ -80,7 +80,7 @@ collections_config:
           src: { type: url, label: Picture, options: { required: true, hide_link_to_page: true, hide_link_to_email_address: true, hide_link_to_telephone: true } }
           alt: { type: text, label: "What the picture shows", comment: "One short sentence, for people who can't see it and for Google.", options: { required: true } }
         allowed_sources: [site-files]
-        paths: &blog_pictures { uploads: src/assets/images/blog, uploads_filename: "[asset_filename_without_ext|slugify][count].[asset_ext]", uploads_use_relative_path: true }
+        paths: &blog_pictures { uploads: src/assets/images/blog, uploads_filename: "[asset_filename_without_ext|slugify][count].[asset_ext]" }
         width: 1600
         height: 1600
         resize_style: contain

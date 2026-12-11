@@ -9,7 +9,7 @@ categories:
   - Customs
   - Uncategorized
 photo:
-  src: ../../assets/images/blog/2021-03-customs-broker.webp
+  src: /src/assets/images/blog/2021-03-customs-broker.webp
   alt: customs broker
 seo:
   title: Why Should You Work With A Customs Broker? - SFI

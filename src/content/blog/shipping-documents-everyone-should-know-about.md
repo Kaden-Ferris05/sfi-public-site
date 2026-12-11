@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-07-shipping-documents.webp
+  src: /src/assets/images/blog/2023-07-shipping-documents.webp
   alt: bill of lading
 seo:
   title: Shipping Documents Everyone Should Know About | SFI

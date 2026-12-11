@@ -9,7 +9,7 @@ categories:
   - Blog
   - Shipping
 photo:
-  src: ../../assets/images/blog/2023-07-what-does-a-backorder-mean.webp
+  src: /src/assets/images/blog/2023-07-what-does-a-backorder-mean.webp
   alt: stock room shelves
 seo:
   title: What Does A Backorder Mean & What Causes Them | SFI

@@ -8,7 +8,7 @@ author: Jesse Mitchell
 categories:
   - Customs
 photo:
-  src: ../../assets/images/blog/2026-01-ai-automation-in-customs-brokerage-whats-next-1.webp
+  src: /src/assets/images/blog/2026-01-ai-automation-in-customs-brokerage-whats-next-1.webp
   alt: "Robotic Vision Concept in a Warehouse: Workers Managing Inventory at Customs Brokerage and Logistics Center. Holographic Data Overlays on Boxes and Providing Insights, AI Optimizing Productivity in a High Tech Environment"
 seo:
   title: "AI & Automation in Customs Brokerage: What’s Next? | Strader-Ferris International"

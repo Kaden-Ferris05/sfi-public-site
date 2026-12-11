@@ -13,7 +13,7 @@ categories:
   - Logistics
   - Uncategorized
 photo:
-  src: ../../assets/images/blog/2025-06-maximizing-section-321-de-minimis-cross-border-fulfillment-strategies-for-u-s-e-commerce-with-duty-free-imports-from-canada-1.webp
+  src: /src/assets/images/blog/2025-06-maximizing-section-321-de-minimis-cross-border-fulfillment-strategies-for-u-s-e-commerce-with-duty-free-imports-from-canada-1.webp
   alt: Canadian and U.S. flags flying side by side above a border facility, symbolizing cross-border trade and fulfillment partnerships.
 seo:
   title: "Maximizing Section 321 - De Minimis: Cross-Border Fulfillment Strategies for U.S. E-Commerce with Duty-Free Imports from Canada"
@@ -55,7 +55,7 @@ For brands scaling cross-border operations, customs shouldn’t be the bottlenec
 
 ## E-commerce Fulfillment Strategies
 
-![](../../assets/images/blog/2025-06-maximizing-section-321-de-minimis-cross-border-fulfillment-strategies-for-u-s-e-commerce-with-duty-free-imports-from-canada-2.webp)
+![](/src/assets/images/blog/2025-06-maximizing-section-321-de-minimis-cross-border-fulfillment-strategies-for-u-s-e-commerce-with-duty-free-imports-from-canada-2.webp)
 
 To fully benefit from Section 321, [fulfillment workflows](/ecommerce-fulfillment/) must be built around it.
 
@@ -85,7 +85,7 @@ If you’re evaluating whether near-border warehousing can match your customer�
 
 ## Compliance and Regulations
 
-![](../../assets/images/blog/2025-06-maximizing-section-321-de-minimis-cross-border-fulfillment-strategies-for-u-s-e-commerce-with-duty-free-imports-from-canada-3.webp)
+![](/src/assets/images/blog/2025-06-maximizing-section-321-de-minimis-cross-border-fulfillment-strategies-for-u-s-e-commerce-with-duty-free-imports-from-canada-3.webp)
 
 Staying compliant with Section 321 isn’t optional. Key pitfalls include:
 

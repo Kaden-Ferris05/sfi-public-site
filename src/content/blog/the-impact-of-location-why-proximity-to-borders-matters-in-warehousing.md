@@ -9,7 +9,7 @@ categories:
   - Blog
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2025-01-the-impact-of-location-why-proximity-1.webp
+  src: /src/assets/images/blog/2025-01-the-impact-of-location-why-proximity-1.webp
   alt: ""
 seo:
   title: "The Impact of Location: Why Proximity to Borders Matters in Warehousing | SFI"

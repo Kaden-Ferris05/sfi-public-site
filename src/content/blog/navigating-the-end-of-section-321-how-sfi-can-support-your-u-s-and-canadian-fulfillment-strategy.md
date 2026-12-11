@@ -13,7 +13,7 @@ categories:
   - Shipping
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2025-08-navigating-the-end-of-section-321-how-sfi-can-support-your-u-s-and-canadian-fulfillment-strategy-1.webp
+  src: /src/assets/images/blog/2025-08-navigating-the-end-of-section-321-how-sfi-can-support-your-u-s-and-canadian-fulfillment-strategy-1.webp
   alt: Trucks lined up at a border crossing with a clear sky above, overlaid with bold text reading “Section 321 Ends” and “August 29, 2025” on a red banner.
 seo:
   title: Navigating the End of Section 321 | SFI

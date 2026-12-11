@@ -11,7 +11,7 @@ categories:
   - Logistics
   - Warehouse
 photo:
-  src: ../../assets/images/blog/2026-06-shutterstock-1008220951.webp
+  src: /src/assets/images/blog/2026-06-shutterstock-1008220951.webp
   alt: Male warehouse worker pulling boxes
 seo:
   title: Single vs. Dual-Warehouse Fulfillment | SFI

@@ -9,7 +9,7 @@ categories:
   - Blog
   - Logistics
 photo:
-  src: ../../assets/images/blog/2023-02-logistics-service-provider.webp
+  src: /src/assets/images/blog/2023-02-logistics-service-provider.webp
   alt: ship yard and plane
 seo:
   title: Key Factors To Consider When Choosing A Logistics Service Provider I SFI

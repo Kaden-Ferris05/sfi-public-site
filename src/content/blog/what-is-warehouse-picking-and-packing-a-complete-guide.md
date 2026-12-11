@@ -9,7 +9,7 @@ categories:
   - Blog
   - Fulfilment
 photo:
-  src: ../../assets/images/blog/2026-10-shutterstock-2710119147-1.webp
+  src: /src/assets/images/blog/2026-10-shutterstock-2710119147-1.webp
   alt: Two warehouse workers packing an order in a warehouse
 seo:
   title: What Is Warehouse Picking and Packing? | SFI

@@ -10,7 +10,7 @@ categories:
   - E-commerce fulfillment
   - Logistics
 photo:
-  src: ../../assets/images/blog/2026-03-when-should-you-switch-to-a-3pl-7-signs-youve-outgrown-in-house-fulfillment-1.webp
+  src: /src/assets/images/blog/2026-03-when-should-you-switch-to-a-3pl-7-signs-youve-outgrown-in-house-fulfillment-1.webp
   alt: Stressed warehouse employee managing shipping paperwork and inventory, illustrating the challenges of in-house fulfillment growth.
 seo:
   title: When Should You Switch to a 3PL? 7 Signs You’ve Outgrown In-House Fulfillment | SFI
