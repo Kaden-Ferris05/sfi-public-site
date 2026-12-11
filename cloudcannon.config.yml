@@ -27,6 +27,22 @@ collections_config:
     disable_add_folder: true
     disable_file_actions: true
 
+# The Photos link in the left menu. It shows a whole folder, so a new photo appears by itself. The logos, badges and flags
+# are in folders of their own, because they're part of the design. No renaming or deleting: a page may be using the photo.
+assets_config:
+  photos:
+    name: Photos
+    icon: photo_library
+    path: src/assets/images/photos
+    description: Every photo the pages can use. To put one on a page, open the page and click the photo you want to change.
+    disable_file_actions: true
+    options:                        # an upload is made the same size as in the photo box, src below
+      accepts_mime_types: [image/jpeg, image/png, image/webp]
+      width: 1600
+      height: 1600
+      resize_style: contain
+      mime_type: image/webp
+
 # The boxes in the editor's sidebar, matched by the names used in the content files. One list for every page, so a name
 # means the same thing on all of them.
 _inputs:
@@ -52,6 +68,8 @@ _inputs:
   heading: { type: text, label: Heading, options: { required: true } }
   subheading: { type: text, label: Subheading, options: { required: true } }
   list_intro: { type: text, label: "Line above the list", options: { required: true } }
+  before_pills: { type: text, label: "Words before the buttons", options: { required: true } }
+  after_pills: { type: text, label: "Words after the buttons", options: { required: true } }
   point: { type: text, label: Words, options: { required: true } }
   name: { type: text, label: Name, options: { required: true } }
   question: { type: text, label: Question, options: { required: true } }
@@ -83,6 +101,7 @@ _inputs:
   questions: { type: array, label: Questions, options: { structures: _structures.question, min_items: 1 } }
 
   audiences: { type: array, label: Cards, options: { structures: _structures.audience, min_items: 1 } }
+  pills: { type: array, label: Buttons, comment: "Eight at most: the map lights one route for each. The commas and the \"and\" add themselves.", options: { structures: _structures.button, min_items: 1, max_items: 8 } }
 
   # Photos. An upload is shrunk to 1,600 pixels and saved as WebP; the build then makes the smaller versions visitors get.
   photo: { type: object, label: Photo }

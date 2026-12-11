@@ -106,6 +106,25 @@ who:
 industries:
   heading: "Industries We Serve"
   text: "SFI supports international customs brokerage across a wide range of industries, each with distinct regulatory, documentation, and operational requirements. Experience across multiple sectors allows customs processes to be aligned with how goods are manufactured, sold, transported, and distributed."
+  before_pills: "Industries supported include"
+  pills:
+    - label: "apparel and footwear"
+      link: "/industries/apparel-and-footwear/"
+    - label: "automotive"
+      link: "/industries/automotive/"
+    - label: "building materials"
+      link: "/industries/building-materials/"
+    - label: "consumer goods"
+      link: "/industries/consumer-goods/"
+    - label: "electronics"
+      link: "/industries/electronics/"
+    - label: "health and beauty"
+      link: "/industries/health-and-beauty/"
+    - label: "industrial equipment"
+      link: "/industries/industrial-equipment/"
+    - label: "pharmaceutical"
+      link: "/industries/pharmaceutical/"
+  after_pills: "among others."
   text_2: "This industry-specific experience supports accurate classification, compliance planning, and clearance strategies that reflect the realities of each sector rather than a one-size-fits-all approach."
 
 notice:

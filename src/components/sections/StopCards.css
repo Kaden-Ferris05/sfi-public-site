@@ -15,8 +15,6 @@
   }
 
   /* A card lights as the line's light passes it, or the mouse is over it */
-  .duties li.c3 .ic { transition: box-shadow .35s ease; }
   .duties li.c3.lit { border-color: var(--hub); box-shadow: 0 0 0 1px var(--hub-ring), 0 16px 36px -18px var(--hub-glow); }
   .duties li.c3:hover { border-color: var(--hub); box-shadow: 0 0 0 1px var(--hub-ring), 0 16px 36px -18px var(--hub-glow), 0 24px 60px -30px var(--accent-line); }
-  .duties li.c3.lit .ic, .duties li.c3:hover .ic { box-shadow: 0 0 0 4px var(--hub-ring), 0 0 18px var(--hub-glow); }
 }

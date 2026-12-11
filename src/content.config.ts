@@ -41,7 +41,11 @@ const customsBroker = page('customs-broker', (photo) => ({
   }),
   systems: z.object({ heading: words, lede: words, text: words, text_2: words }),
   who: z.object({ heading: words, lede: words, audiences: z.array(z.object({ photo, name: words, text: words })) }),
-  industries: z.object({ heading: words, text: words, text_2: words }),
+  industries: z.object({
+    heading: words, text: words, before_pills: words,
+    pills: z.array(button).min(1).max(8),   // the map has eight routes, one for each
+    after_pills: words, text_2: words,
+  }),
   notice: z.object({ heading: words, text: words, text_2: words }),
   closing,
   faq,

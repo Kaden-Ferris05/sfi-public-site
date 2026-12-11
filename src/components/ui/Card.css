@@ -29,11 +29,13 @@
   .js:not(.reduce) .c3[data-reveal="fade"] {
     transition: opacity .7s ease, transform .7s cubic-bezier(.2, .7, .2, 1), translate .3s cubic-bezier(.2, .7, .2, 1), border-color .3s ease, box-shadow .3s ease;
   }
-  /* Its icon, in a tile */
+  /* Its icon, in a tile that glows when the mouse is over the card */
   .c3 .ic {
     width: 52px; height: 52px; border-radius: 14px; display: grid; place-items: center; flex: none;
     color: var(--accent); background: var(--accent-soft); border: 1px solid var(--accent-line);
+    transition: box-shadow .35s ease;
   }
+  .c3:hover .ic, .c3.lit .ic { box-shadow: 0 0 0 4px var(--hub-ring), 0 0 18px var(--hub-glow); }
   .c3 .ic svg { width: 26px; height: 26px; margin: 0; }
   .reduce .c3::after { display: none; }
 }

@@ -95,8 +95,9 @@ add a new kind of section.
 - **Links** always go through `href()` (in a content file) or `link()` (in the code).
 - **The menu, offices and legal line** are in `src/content/site/`. One edit there changes every page.
 
-Lock words only when changing them would break something: the industries sentence on the customs broker page is locked
-because its map has one light per link. Say why in a comment. `npm run check` lists what's locked.
+Lock words only when changing them would break something, and say why in a comment. If only the number of them matters,
+limit that instead: the customs broker page's map has eight routes, so its industries list takes eight buttons at most.
+`npm run check` lists what's locked.
 
 ## Don't rename
 

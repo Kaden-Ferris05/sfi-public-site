@@ -165,7 +165,7 @@ try {
       })(words, '');
 
       const locked = new Set(), text = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
-      for (let n = text.nextNode(); n; n = text.nextNode()) if (/\p{L}{3}/u.test(n.data) && !n.parentElement.closest('[data-editable="text"], [aria-hidden="true"], .crumbs, script, style')) locked.add(plain(n.parentElement.closest('p, li, h1, h2, h3, h4')?.textContent ?? n.data));
+      for (let n = text.nextNode(); n; n = text.nextNode()) if (/\p{L}{3}/u.test(n.data) && !n.parentElement.closest('[data-editable="text"], [aria-hidden="true"], .crumbs, script, style')) locked.add(plain(n.data));
       return { errors, locked: [...locked] };
     }, words);
     for (const e of found.errors) bad(p, e);

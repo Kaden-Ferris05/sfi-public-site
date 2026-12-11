@@ -3,7 +3,6 @@
 // How a page is put together: BUILDING-A-PAGE.md.
 import { getEntry } from 'astro:content';
 import { href } from '../../data/content';
-import { link } from '../../data/site';
 
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import PageHero from '../../components/sections/PageHero.astro';
@@ -31,6 +30,9 @@ import StopMap from '../../components/pictures/customs-broker/StopMap.astro';
 import '../../styles/pages/customs-broker.css';   // always the last import
 
 const { data: page } = (await getEntry('customs-broker', 'customs-broker'))!;
+
+// Section 06's sentence: what follows pill number i. Commas, "and" before the last, and a comma after it.
+const joiner = (i: number, count: number) => (i === count - 2 ? ', and ' : ', ');
 ---
 <BaseLayout address="/customs-broker/" seo={page.seo}>
 <main id="main">
@@ -119,7 +121,7 @@ const { data: page } = (await getEntry('customs-broker', 'customs-broker'))!;
   </ul>
 </Section>
 
-<!-- 06 · Industries. The sentence's links are locked: the map's eight lights match them, one for one. -->
+<!-- 06 · Industries. The map has eight routes, one for each pill in order, so the content file allows no more than eight -->
 <Section id="industries" look="dots" wrap="cols industries">
   <div data-reveal="stagger">
     <SectionHeading section="industries" number="06" prop="industries" words={page.industries} />
@@ -127,7 +129,9 @@ const { data: page } = (await getEntry('customs-broker', 'customs-broker'))!;
     <IndustriesMap />
   </div>
   <div data-reveal="stagger">
-    <p class="chips">Industries supported include <a href={link('/industries/apparel-and-footwear/')}>apparel and footwear</a>, <a href={link('/industries/automotive/')}>automotive</a>, <a href={link('/industries/building-materials/')}>building materials</a>, <a href={link('/industries/consumer-goods/')}>consumer goods</a>, <a href={link('/industries/electronics/')}>electronics</a>, <a href={link('/industries/health-and-beauty/')}>health and beauty</a>, <a href={link('/industries/industrial-equipment/')}>industrial equipment</a>, and <a href={link('/industries/pharmaceutical/')}>pharmaceutical</a>, among others.</p>
+    <p class="chips"><Text as="span" prop="industries.before_pills" text={page.industries.before_pills} /> <span data-editable="array" data-prop="industries.pills">{page.industries.pills.map((pill, i) => (
+      <span data-editable="array-item"><a href={href(pill.link)}><Text as="span" prop="label" text={pill.label} /></a>{joiner(i, page.industries.pills.length)}</span>
+    ))}</span><Text as="span" prop="industries.after_pills" text={page.industries.after_pills} /></p>
     <Text prop="industries.text_2" text={page.industries.text_2} />
   </div>
 </Section>
