@@ -472,6 +472,55 @@ The playbook has nothing on a 3D hero, so this is planned here, and refined when
 - **Photos:** three on this page are Unsplash placeholders, and SFI has to clear the team photo. Neither goes live as is (§16).
 - **Not tested yet:** editing in CloudCannon itself; staging.
 
+### The blog — 11 Dec 2026
+
+- **What it is:** the list at `/blogs/`, 24 to a page; 43 posts; a feed. SFI's SEO team runs it in CloudCannon
+  (`BUILDING-A-PAGE.md`, "The blog").
+- **Brought over by** `tools/import-blog.mjs`, from sfi.ca on 11 Dec.
+- **Nothing was lost.** Each built post was compared with sfi.ca's, curly quotes and dashes aside: all 68,010 words, 786
+  headings and 304 links in the posts match, in order, as do the titles, descriptions, dates, authors, categories, and pictures
+  with their alt text, apart from the differences below.
+- **Differences from sfi.ca, each on purpose:**
+  - six pictures in `keeping-up-with-demand-strategies-for-scaling-operations-in-the-u-s-and-canada` are left out. They show as
+    broken on sfi.ca, because their files never left their author's computer;
+  - two pictures in `from-packages-to-pallets-unraveling-logistics` that sfi.ca loads from Google are our own copies;
+  - two boxes that are one-cell tables on sfi.ca are quotes; a line across the very top of one post is gone; lists one after
+    another are one list;
+  - **the questions at the end of a post:** sfi.ca's data for Google is broken on four posts (line breaks inside its text) and
+    empty on one, `what-is-a-3pl-warehouse`. Ours is right on all of them. `the-complete-guide-to-e-commerce-fulfillment` has
+    it here and not on sfi.ca;
+  - "Blog" and "Uncategorized" are kept in the posts' files, and not shown;
+  - `/blogs/page/2/` shows the older posts. sfi.ca's repeats the newest 24.
+- **Speed:** local Lighthouse, three runs each, the median, all 100 for Accessibility, Best Practices and SEO:
+
+  | | Performance | FCP | LCP | TBT | CLS |
+  |---|---|---|---|---|---|
+  | `/blogs/` | 99 | 0.91 s | 1.96 s | 0 ms | 0 |
+  | The longest post, `the-complete-guide-to-e-commerce-fulfillment` | 99 | 1.08 s | 1.94 s | 0 ms | 0 |
+  | A post with the map, `types-of-logistics` | 100 | 0.94 s | 1.57 s | 0 ms | 0 |
+
+  `benchmarkIndex` 4,100–4,200.
+- **Checked:** every page at 320, 390, 768 and 1440 px, and a phone on its side: nothing slides sideways, every picture loads
+  with its size written in, everything fades in, no console errors, no dead links between the site's own pages.
+- **`src/scenes/site.js` changed:** something too tall for 18% of it to be on the screen at once now fades in as soon as it's
+  reached. Before, it never did: on a phone, the whole list of posts and the longest posts' questions were blank.
+- **`/customs-broker/` is unchanged,** pixel for pixel, at seven widths from 320 to 1920 px. In its HTML, links to the blog now
+  stay on this site, and its styles are split between more files.
+- **For launch:**
+  - `/blog/e-commerce-fulfillment-definition-process-selection/` is in sfi.ca's sitemap but only forwards to
+    `/ecommerce-fulfillment/`. It needs a redirect;
+  - sfi.ca's category pages (`/blog/category/…`, hidden from search) have no page here. Redirect them to `/blogs/`;
+  - `/feed/` answers through `public/_redirects`, which is Cloudflare's. If CloudCannon serves the site (§16), it needs
+    CloudCannon's own way.
+- **For SFI's SEO team to put right, all of it as sfi.ca has it:**
+  - two main pictures (`new-foreign-importer-…`, `the-impact-of-location-…`) and 21 pictures inside posts have no alt text;
+  - four main pictures are square, so their tops and bottoms are trimmed. On `navigating-the-end-of-section-321-…` that
+    cuts into words in the picture;
+  - the description for Google on `9-industries-…` is cut off with "…";
+  - "Fulfilment" and "E-commerce fulfillment" are both categories;
+  - `mastering-section-321` and `maximizing-section-321` still describe Section 321 as open. It ended on 29 August 2025.
+- **Not tested yet:** CloudCannon itself, which needs this on the branch it reads; staging, `/feed/` included.
+
 ### Baseline — the mock-ups on PageSpeed, mobile, 30 Nov 2026 (one run each, `sfi-prototype-public` at `c2e5a1b`)
 
 | Page | Performance | Accessibility | Best Practices | SEO | LCP | Total Blocking Time | CLS |

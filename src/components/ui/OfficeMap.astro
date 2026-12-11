@@ -1,0 +1,13 @@
+---
+// OfficeMap.astro — Google's map of an SFI office. It loads only as it comes near the screen (src/scenes/site.js).
+//   embed   Google's address for the map: the src of the <iframe> its "Share" button gives
+//   title   what the map shows, for people who can't see it
+import './OfficeMap.css';
+
+interface Props { embed: string; title: string }
+const { embed, title } = Astro.props;
+---
+<div class="om-map">
+  <iframe data-src={embed} title={title} allowfullscreen></iframe>
+  <noscript><iframe src={embed} title={title} loading="lazy" allowfullscreen></iframe></noscript>
+</div>

@@ -27,6 +27,84 @@ collections_config:
     disable_add_folder: true
     disable_file_actions: true
 
+  # The blog, which the SEO team runs without us: they add, edit, rename and delete posts here themselves.
+  blog:
+    path: src/content/blog
+    url: "/blog/[slug]/"          # types-of-logistics.md shows up as /blog/types-of-logistics/
+    name: Blog posts
+    singular_name: Blog post
+    icon: edit_note
+    description: Every post on the blog. A new one starts as a draft. To publish it, turn Draft off and save.
+    # Words are written in the Content Editor. The Visual Editor shows the post as visitors see it.
+    _enabled_editors: [content, visual, data]
+    disable_add_folder: true      # a post's address has no folders
+    preview: { text: [{ key: heading }], subtext: [{ key: date }], image: [{ key: photo.src }] }
+    sort_options:
+      - { key: date, order: descending, label: Newest first }
+      - { key: heading, order: ascending, label: "By title, A to Z" }
+    # A new post starts as this file. An old one gets any box it doesn't have yet, so every post has the same boxes.
+    schemas:
+      default: { path: .cloudcannon/schemas/post.md, name: Blog post, icon: edit_note, remove_extra_inputs: false }
+    add_options:
+      - { name: Add a blog post, schema: default, editor: content, icon: add }
+    # The first save asks for the post's address, which is its file's name. Two can't share one: the second gets a "-1".
+    create:
+      path: "{slug|deburr|slugify}[count].md"
+      _inputs:
+        slug:
+          type: text
+          label: Address
+          comment: 'What comes after sfi.ca/blog/, such as types-of-logistics. Small letters and dashes. Changing it later breaks links to the post.'
+          options: { required: true }
+    # The buttons above the words. What isn't listed is off: an editor sees only what the site has a style for.
+    _editables:
+      content:
+        format: p h2 h3 h4
+        bold: true
+        italic: true
+        link: true
+        bulletedlist: true
+        numberedlist: true
+        indent: true
+        outdent: true
+        blockquote: true
+        table: true
+        image: true
+        horizontalrule: true
+        removeformat: true
+        undo: true
+        redo: true
+        link_options:
+          href: { type: url, label: Goes to, comment: 'A page on this site starts and ends with "/", like /contact/', options: { required: true, hide_link_to_file: true } }
+        image_options:
+          src: { type: url, label: Picture, options: { required: true, hide_link_to_page: true, hide_link_to_email_address: true, hide_link_to_telephone: true } }
+          alt: { type: text, label: "What the picture shows", comment: "One short sentence, for people who can't see it and for Google.", options: { required: true } }
+        allowed_sources: [site-files]
+        paths: &blog_pictures { uploads: src/assets/images/blog, uploads_filename: "[asset_filename_without_ext|slugify][count].[asset_ext]" }
+        width: 1600
+        height: 1600
+        resize_style: contain
+        mime_type: image/webp
+        prevent_resize_existing_files: true
+    _inputs:
+      heading: { type: text, label: Title, options: { required: true } }
+      photo: { type: object, label: "Main picture", comment: "At the top of the post, and on its card on the blog page. Choose a wide one with no words in it: its edges are trimmed to fit." }
+      src:
+        type: image
+        label: Picture
+        options:
+          required: true
+          allowed_sources: [site-files]
+          accepts_mime_types: [image/jpeg, image/png, image/webp]
+          paths: *blog_pictures
+          width: 1600
+          height: 1600
+          resize_style: contain
+          mime_type: image/webp
+          prevent_resize_existing_files: true
+      faq: { type: object, label: "Questions at the end", comment: "Optional. Google can show these in its results." }
+      questions: { type: array, label: Questions, options: { structures: _structures.question } }
+
 # The Photos link in the left menu. It shows a whole folder, so a new photo appears by itself. The logos, badges and flags
 # are in folders of their own, because they're part of the design. No renaming or deleting: a page may be using the photo.
 assets_config:
@@ -146,6 +224,18 @@ _inputs:
       required: true
       values: [box, calc, cart, chip, clock, compass, doc, gift, inspect, medical, pallet, phone, return, screen, shelves, shield, store, swap, tag, truck]
 
+  # The blog
+  recent: { type: object, label: "More posts, under each post" }
+  draft: { type: switch, label: Draft, comment: "On: the post isn't on the website. Off: it is, a few minutes after you save." }
+  date: { type: date, label: Date, instance_value: NOW, options: { required: true } }
+  updated: { type: date, label: "Last changed", comment: "For Google only. Fill it in after a big change to an old post." }
+  author: { type: select, label: Author, comment: "The page shows what Site details, Authors says about them.", options: { required: true, allow_create: true, values: [Jesse Mitchell] } }
+  categories: { type: multiselect, label: Categories, options: { allow_create: true, values: [3PL, Customs, E-commerce fulfillment, Fulfilment, Logistics, Shipping, Warehouse] } }
+  map: { type: switch, label: "End with the map of SFI in Prescott" }
+  authors: { type: array, label: Authors, options: { structures: _structures.author, min_items: 1 } }
+  role: { type: text, label: "What they do", options: { required: true } }
+  bio: { type: textarea, label: "About them", options: { required: true } }
+
 # What a new item in each list starts as.
 _structures:
   button:
@@ -186,3 +276,12 @@ _structures:
     values:
       - label: Office
         value: { name: "", link: "", country: Canada, address: "", phone: "", fax: "", hours_heading: "Hours of Operation", hours: "" }
+  author:
+    values:
+      - label: Author
+        value: { name: "", role: "", bio: "" }
+
+# How a post's words are saved: plain Markdown, tables included.
+markdown:
+  engine: commonmark
+  options: { table: true }

@@ -101,9 +101,10 @@ for (const f of astro) {
 // ---------- The content files, and CloudCannon's labels for them ----------
 const config = YAML.parse(read('cloudcannon.config.yml'));
 const content = (f) => { const s = read(f); return YAML.parse(f.endsWith('.md') ? s.split(/^---$/m)[1] : s); };
+const labels = new Set([config, ...Object.values(config.collections_config)].flatMap((c) => Object.keys(c._inputs ?? {})));
 for (const f of [...files('src/content', '.md'), ...files('src/content', '.yml')]) (function walk(o) {
   if (Array.isArray(o)) o.forEach(walk);
-  else if (o && typeof o === 'object') for (const k in o) { if (!config._inputs[k]) bad(f, `"${k}" has no label for editors. Add it to _inputs in cloudcannon.config.yml`); walk(o[k]); }
+  else if (o && typeof o === 'object') for (const k in o) { if (k !== '_schema' && !labels.has(k)) bad(f, `"${k}" has no label for editors. Add it to _inputs in cloudcannon.config.yml`); walk(o[k]); }
 })(content(f));
 const icons = new Set([...read('src/components/site/Sprite.astro').matchAll(/<symbol id="i-([\w-]+)"/g)].map((m) => m[1]));
 for (const i of config._inputs.icon?.options?.values ?? []) if (!icons.has(i)) bad('cloudcannon.config.yml', `it offers editors an icon that isn't drawn: "${i}"`);
@@ -111,32 +112,41 @@ for (const i of config._inputs.icon?.options?.values ?? []) if (!icons.has(i)) b
 // ---------- The pages as built ----------
 const BUILT = [...(read('src/data/site.ts').match(/BUILT = new Set<string>\(\[([\s\S]*?)\]\)/)?.[1] ?? '').matchAll(/'([^']+)'/g)].map((m) => m[1]);
 const made = files('dist', '/index.html').map((f) => f.slice('dist'.length, -'index.html'.length));
-for (const p of made) if (!BUILT.includes(p)) bad('src/data/site.ts', `${p} is built, but isn't in BUILT, so links to it still go to the live sfi.ca`);
+// The blog's posts, and its list's second page onwards, make themselves: they need no line in BUILT.
+const itself = (p) => /^\/blog\/[^/]+\/$|^\/blogs\/page\/\d+\/$/.test(p);
+for (const p of made) if (!BUILT.includes(p) && !itself(p)) bad('src/data/site.ts', `${p} is built, but isn't in BUILT, so links to it still go to the live sfi.ca`);
 for (const p of BUILT) if (!made.includes(p)) bad('src/data/site.ts', `BUILT names ${p}, but nothing builds it, so links to it are broken`);
 
+const unclicked = [], clickedElsewhere = new Set();   // words that show on another page than their own file's
 const browser = await puppeteer.launch({ executablePath: chromeLauncher.Launcher.getInstallations()[0], headless: true });
 try {
   const tab = await browser.newPage();
   await tab.setJavaScriptEnabled(false);
   for (const p of made) {
-    const file = `src/content/pages${p.slice(0, -1) || '/index'}.md`;
+    const post = p.startsWith('/blog/');
+    const file = post ? `src/content${p.slice(0, -1)}.md` : `src/content/pages${p.replace(/page\/\d+\/$/, '').slice(0, -1) || '/index'}.md`;
     const words = existsSync(path.join(ROOT, file)) ? content(file) : null;
     if (!words) bad(p, `its words aren't in a content file (${file})`);
     const html = read(`dist${p}index.html`), canonical = html.match(/<link rel="canonical" href="https:\/\/sfi\.ca([^"]*)"/)?.[1];
     if (canonical !== p) bad(p, `its <BaseLayout> says its address is ${canonical}`);
     await tab.setContent(html);
-    const found = await tab.evaluate((words) => {
-      const errors = [], used = new Set(), all = (s, from = document) => [...from.querySelectorAll(s)];
+    // Words the page takes from another page's content file: data-prop="@file[/src/content/pages/blogs.md].closing"
+    const others = Object.fromEntries([...html.matchAll(/data-prop="@file\[\/([^\]]+)\]/g)].map((m) => [m[1], content(m[1])]));
+    const found = await tab.evaluate((words, others) => {
+      const errors = [], unclicked = [], used = new Set(), all = (s, from = document) => [...from.querySelectorAll(s)];
       const ids = all('[id]').map((e) => e.id);
       if (all('h1').length !== 1) errors.push(`it has ${all('h1').length} h1 headings; a page has one`);
       for (const id of new Set(ids.filter((x, i) => ids.indexOf(x) !== i))) errors.push(`the id "${id}" is used twice`);
       for (const e of all('[aria-labelledby]')) if (!ids.includes(e.getAttribute('aria-labelledby'))) errors.push(`aria-labelledby="${e.getAttribute('aria-labelledby')}" names nothing`);
       for (const e of all('use')) if (!ids.includes(e.getAttribute('href').slice(1))) errors.push(`no icon is called "${e.getAttribute('href').replace(/^#(i-)?/, '')}"`);
       for (const e of all('img:not([alt])')) errors.push(`a photo has no alt text: ${e.getAttribute('src')}`);
-      if (!words) return { errors, locked: [] };
+      if (!words) return { errors, unclicked, used: [], locked: [] };
 
       const plain = (s) => s.replace(/\s+/g, ' ').trim();
-      const value = (at) => at.split('.').reduce((v, k) => v?.[k], words);
+      const value = (at) => {
+        const [, other, rest] = at.match(/^@file\[\/([^\]]+)\]\.(.*)$/) ?? [];
+        return (rest ?? at).split('.').reduce((v, k) => v?.[k], other ? others[other] : words);
+      };
       const items = (e) => [...e.children].filter((c) => c.dataset.editable === 'array-item');
       const where = (e) => {   // the mark's full path in the content file, through the lists it sits in
         if (!e || e === document.body) return '';
@@ -145,6 +155,7 @@ try {
         return e.dataset.editable === 'array-item' ? `${up}.${items(e.parentElement).indexOf(e)}` : (up ? `${up}.` : '') + e.dataset.prop;
       };
       for (const e of all('[data-editable]')) {
+        if (e.dataset.prop === '@content') continue;   // a post's own words, which the page dresses up
         const kind = e.dataset.editable, at = where(e), v = value(at), say = (what) => errors.push(`the editable ${kind} "${at}" ${what}`);
         if (kind === 'text') {
           used.add(at);
@@ -160,21 +171,25 @@ try {
           else if (v.length !== items(e).length) say(`shows ${items(e).length} of its ${v.length} items`);
         } else if (kind === 'array-item' && e.parentElement.dataset.editable !== 'array') say('isn\'t directly inside its list');
       }
+      if (words.faq && !words.faq.questions?.length) delete words.faq;   // a post with no questions yet shows no heading for them
       (function walk(o, at) {
-        if (typeof o === 'string') { if (!used.has(at) && !/(^seo\.|(^|\.)(link|icon|src|alt)$)/.test(at)) errors.push(`"${at}" in the content file can't be clicked on the page`); }
+        if (typeof o === 'string') { if (!used.has(at) && !/(^seo\.|(^|\.)(link|icon|src|alt)$|^(_schema|author|date|updated|categories\.\d+)$)/.test(at)) unclicked.push(at); }
         else if (o && typeof o === 'object') for (const k in o) walk(o[k], at ? `${at}.${k}` : k);
       })(words, '');
 
       const locked = new Set(), text = document.createTreeWalker(document.querySelector('main'), NodeFilter.SHOW_TEXT);
-      for (let n = text.nextNode(); n; n = text.nextNode()) if (/\p{L}{3}/u.test(n.data) && !n.parentElement.closest('[data-editable="text"], [aria-hidden="true"], .crumbs, script, style')) locked.add(plain(n.data));
-      return { errors, locked: [...locked] };
-    }, words);
+      for (let n = text.nextNode(); n; n = text.nextNode()) if (/\p{L}{3}/u.test(n.data) && !n.parentElement.closest('[data-editable="text"], [aria-hidden="true"], [data-prop="@content"], .post-card, .crumbs, noscript, script, style')) locked.add(plain(n.data));
+      return { errors, unclicked, used: [...used], locked: [...locked] };
+    }, words, others);
     for (const e of found.errors) bad(p, e);
-    for (const w of found.locked) notes.push(`${p}: editors can't change "${w.length > 70 ? w.slice(0, 70) + '…' : w}"`);
+    for (const at of found.unclicked) unclicked.push([p, file, at]);
+    for (const at of found.used) if (at.startsWith('@file[/')) clickedElsewhere.add(at.slice('@file[/'.length).replace('].', ' '));
+    if (!post) for (const w of found.locked) notes.push(`${p}: editors can't change "${w.length > 70 ? w.slice(0, 70) + '…' : w}"`);
   }
 } finally {
   await browser.close();
 }
+for (const [p, file, at] of unclicked) if (!clickedElsewhere.has(`${file} ${at}`)) bad(p, `"${at}" in the content file can't be clicked on the page`);
 
 for (const x of problems) console.log(`✗ ${x}`);
 for (const x of notes) console.log(`· ${x}`);

@@ -1,20 +1,25 @@
 ---
 // Photo.astro — a photo an editor can swap in CloudCannon. The build makes the small, fast versions visitors get.
 //   photo  { src, alt } from the content file
-//   prop   where it is in the content file, e.g. "why.photo" (inside a list's item: just "photo")
+//   prop   where it is in the content file, e.g. "why.photo" (inside a list's item: just "photo"). Left out, it can't be
+//          changed on this page
 //   sizes  how wide it is shown, so each screen downloads the right one: "(min-width: 980px) 50vw, 100vw"
 //   widths the versions to make, in pixels
+//   first  it shows as soon as the page opens, so it loads straight away
 // The page's own styles set its shape (aspect-ratio).
 import { Picture } from 'astro:assets';
 import './Photo.css';
 
 interface Props {
   photo: { src: ImageMetadata; alt: string };
-  prop: string;
+  prop?: string;
   sizes: string;
   widths?: number[];
+  first?: boolean;
   class?: string;
 }
-const { photo, prop, sizes, widths = [400, 640, 960, 1280], class: className } = Astro.props;
+const { photo, prop, sizes, widths = [400, 640, 960, 1280], first = false, class: className } = Astro.props;
+const editable = prop ? { 'data-editable': 'image', 'data-prop': prop } : {};
+const loading = first ? { loading: 'eager', fetchpriority: 'high' } as const : {};
 ---
-<figure class:list={['photo', className]}><Picture src={photo.src} alt={photo.alt} formats={['avif']} fallbackFormat="webp" widths={widths} sizes={sizes} data-editable="image" data-prop={prop} /></figure>
+<figure class:list={['photo', className]}><Picture src={photo.src} alt={photo.alt} formats={['avif']} fallbackFormat="webp" widths={widths} sizes={sizes} {...editable} {...loading} /></figure>

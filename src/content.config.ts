@@ -51,6 +51,45 @@ const customsBroker = page('customs-broker', (photo) => ({
   faq,
 }));
 
+// The blog's list, /blogs/, and the words every post ends with.
+const blogs = page('blogs', () => ({ hero, recent: z.object({ heading: words }), closing }));
+
+// One blog post: a file in src/content/blog/. The file's name is its address: types-of-logistics.md is /blog/types-of-logistics/.
+// The SEO team adds these without us, so each message says what to do in CloudCannon, which saves an empty box as null.
+const needed = (message: string) => z.string({ error: message }).trim().min(1, message);
+const box = <T extends z.ZodType>(type: T) => z.preprocess((v) => (v === null || v === '' ? undefined : v), type);
+const noPicture = 'This post has no main picture. Open it in CloudCannon and add one under "Main picture".';
+const halfQuestion = 'One of the questions at the end of this post is missing its question or its answer. Open it in CloudCannon and fill in both, or delete it.';
+const noListing = 'This post has no Google listing. Open it in CloudCannon and fill in both boxes under "Google listing".';
+const blog = defineCollection({
+  loader: glob({
+    pattern: '*.md', base: './src/content/blog',
+    generateId: ({ entry }) => {
+      if (/^[a-z0-9-]+\.md$/.test(entry)) return entry.slice(0, -3);
+      throw new Error(`The blog post "${entry}" needs another file name, because its name is its address. Rename it in CloudCannon with small letters, numbers and dashes only, like types-of-logistics.md.`);
+    },
+  }),
+  schema: ({ image }) => z.discriminatedUnion('draft', [z.object({ draft: z.literal(true) }), z.object({   // a draft can be half-written
+    draft: z.literal([false, null]).optional(),   // not a draft: it's on the site
+    heading: needed('This post has no title. Open it in CloudCannon and fill in the "Title" box.'),
+    date: box(z.coerce.date({ error: 'This post has no date. Open it in CloudCannon and fill in the "Date" box.' })),
+    updated: box(z.coerce.date().optional()),
+    author: needed('This post has no author. Open it in CloudCannon and choose one in the "Author" box.'),
+    categories: box(z.array(words).default([])),
+    photo: z.object({
+      src: needed(noPicture).pipe(image()),
+      alt: box(z.string().trim().default('')),   // sfi.ca's older ones have no description
+    }, { error: noPicture }),
+    seo: z.object({ title: needed(noListing), description: needed(noListing) }, { error: noListing }),
+    map: box(z.boolean().default(false)),     // ends with the map of SFI's office in Prescott
+    // The questions at the end. None yet is the same as no list.
+    faq: z.preprocess((v) => ((v as { questions?: unknown[] } | null)?.questions?.length ? v : undefined), z.object({
+      heading: needed('The questions at the end of this post have no heading. Open it in CloudCannon and fill in the "Heading" box above them.'),
+      questions: z.array(z.object({ question: needed(halfQuestion), answer: needed(halfQuestion) })),
+    }).optional()),
+  })]),
+});
+
 // What every page shows: the menu, and the footer's offices and legal line. One file each, so one edit changes every page.
 const shared = (file: string) => glob({ pattern: file, base: './src/content/site' });
 
@@ -74,5 +113,11 @@ const footer = defineCollection({
   }),
 });
 
+// Who writes the blog.
+const authors = defineCollection({
+  loader: shared('authors.yml'),
+  schema: z.object({ authors: z.array(z.object({ name: words, role: words, bio: words })) }),
+});
+
 // A page's collection is named for its address, with a dash for each slash: /customs-broker/nri/ is customs-broker-nri.
-export const collections = { 'customs-broker': customsBroker, menu, footer };
+export const collections = { 'customs-broker': customsBroker, blogs, blog, authors, menu, footer };
