@@ -1,6 +1,6 @@
 # SFI public site — production build guide (Astro)
 
-**v0.5 — 11 December 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
+**v0.6 — 13 December 2026.** Lives at the root of `sfi-public-site`; its `CLAUDE.md` points every build session here
 first. Changes are listed at the end. **How a page is put together, step by step, is in `BUILDING-A-PAGE.md`.**
 
 **Who reads it:** every Claude Code session that builds a production page, and anyone on the team who wants to know
@@ -22,8 +22,16 @@ here for SFI, and the playbook itself is not copied in. Where this guide departs
   built here, this repository is its master copy:** changes to it are made here. After that the mock-ups are for options
   SFI is still comparing.
 - **SFI's editors change words and photos in CloudCannon.** Layouts are fixed (`BUILDING-A-PAGE.md`). While we test,
-  CloudCannon reads this GitHub repository; SFI's own GitLab repository comes later (Scott and Kaden, 11 Dec 2026).
+  CloudCannon reads this GitHub repository, as the site "Prototype Testing" (`sound-xylophone.cloudvent.net`); SFI's
+  own GitLab repository comes later (Scott and Kaden, 11 Dec 2026). Kaden imported this repository into SFI's GitLab on
+  13 Dec 2026; no CloudCannon site reads that copy yet.
   **CloudCannon saves its edits straight to the branch it reads, so pull before starting any work.**
+- **SEO+ practise on a separate copy** (Kaden, 13 Dec 2026): `Kaden-Ferris05/sandbox-for-seo-plus`, a private
+  repository made from this one at `3e1fd29`, with its own CloudCannon site, "sandbox-for-seo-plus"
+  (`humane-ski.cloudvent.net`). It holds the site only: this guide, `BUILDING-A-PAGE.md`, `CLAUDE.md` and `tools/` were
+  taken out of it. **Nothing flows between the two.** A change here doesn't reach the sandbox, and SEO+'s saves there
+  don't reach here. Never push this repository to the sandbox: it would overwrite their saves. A change meant for
+  the sandbox too is made in a clone of the sandbox, on Kaden's word.
 - **The words do not change.** Every page keeps sfi.ca's address, title, description, headings in their order, body
   text, the links inside the text, alt text and structured data, word for word. SFI's SEO team may rewrite copy later;
   we don't.
@@ -579,6 +587,8 @@ SEO is low on every page because the mock-ups are hidden from search on purpose.
 ---
 
 **Changes:**
+- v0.6, 13 Dec 2026 — the CloudCannon site that reads this repository, by name; the GitLab import; SEO+'s sandbox,
+  a separate copy (§1).
 - v0.5, 11 Dec 2026 — three levels of styling and plain CSS files in place of scoped styles (§4); content files and
   CloudCannon (§1, §2); the new order (§1); this repository as a built page's master copy (§1); `BUILDING-A-PAGE.md` and
   `npm run check` (§3); the `/customs-broker/` records (§17).
